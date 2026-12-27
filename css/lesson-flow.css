@@ -32,7 +32,17 @@ a { color: inherit; }
 :focus-visible { outline: 3px solid #365dba; outline-offset: 3px; }
 .flow-heading h1:focus, .flow-result h1:focus { outline: none; }
 
-.flow-header { background: var(--flow-white); border-bottom: 1px solid var(--flow-line); }
+/* Encabezado del reproductor y lectura del progreso. */
+.flow-header {
+  --flow-header-accent: #ffc3ae;
+  color: #fff7f5;
+  background-color: #261820;
+  background-image:
+    radial-gradient(ellipse at 92% 0%, #712a40, transparent 70%),
+    repeating-linear-gradient(135deg, transparent 0 33px, #ffffff0b 33px 34px);
+  border-bottom: 2px solid #ae5360;
+}
+.flow-header :focus-visible { outline-color: var(--flow-header-accent); }
 .flow-toolbar, .flow-progress, .flow-main, .flow-footer-inner {
   width: min(100%, var(--flow-width));
   margin-inline: auto;
@@ -44,14 +54,22 @@ a { color: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  min-height: 66px;
+  min-height: 68px;
 }
 
 .flow-brand { display: flex; align-items: center; gap: 9px; line-height: 1.15; }
-.flow-brand img { border: 1px solid var(--flow-line); border-radius: 10px; object-fit: cover; }
+/* El recorte conserva el símbolo y deja el nombre visible en el texto de Soin. */
+.flow-brand img {
+  flex: 0 0 36px;
+  border: 1px solid #fff4ed;
+  border-radius: 10px;
+  background: #fff;
+  object-fit: cover;
+  object-position: top;
+}
 .flow-brand strong, .flow-brand small { display: block; }
 .flow-brand strong { font-size: 1.13rem; letter-spacing: -.035em; }
-.flow-brand small { margin-top: 3px; color: var(--flow-muted); font-size: .72rem; font-weight: 650; }
+.flow-brand small { margin-top: 3px; color: #f6d7d3; font-size: .72rem; font-weight: 650; }
 .flow-exit {
   display: inline-flex;
   align-items: center;
@@ -65,8 +83,16 @@ a { color: inherit; }
 
 .flow-exit:hover { text-decoration: underline; }
 .flow-exit span { font-size: 1.15em; }
+.flow-toolbar .flow-exit {
+  padding: 0 12px;
+  border: 1px solid #ffffff4d;
+  border-radius: 9px;
+  color: #fff7f5;
+  background: #ffffff12;
+}
+.flow-toolbar .flow-exit:hover { background: #ffffff24; }
 .flow-progress { padding-bottom: 16px; }
-.flow-progress > div { display: flex; justify-content: space-between; gap: 12px; color: var(--flow-muted); font-size: .79rem; font-weight: 720; }
+.flow-progress > div { display: flex; justify-content: space-between; gap: 12px; color: #f6d7d3; font-size: .79rem; font-weight: 720; }
 .flow-progress progress {
   display: block;
   width: 100%;
@@ -75,14 +101,14 @@ a { color: inherit; }
   overflow: hidden;
   border: 0;
   border-radius: 10px;
-  color: var(--flow-red);
-  background: #e8ebe5;
-  accent-color: var(--flow-red);
+  color: var(--flow-header-accent);
+  background: #ffffff2e;
+  accent-color: var(--flow-header-accent);
 }
 
-.flow-progress progress::-webkit-progress-bar { background: #e8ebe5; }
-.flow-progress progress::-webkit-progress-value { border-radius: 10px; background: var(--flow-red); }
-.flow-progress progress::-moz-progress-bar { border-radius: 10px; background: var(--flow-red); }
+.flow-progress progress::-webkit-progress-bar { background: transparent; }
+.flow-progress progress::-webkit-progress-value { border-radius: 10px; background: var(--flow-header-accent); }
+.flow-progress progress::-moz-progress-bar { border-radius: 10px; background: var(--flow-header-accent); }
 .flow-main { flex: 1 0 auto; padding-block: clamp(26px, 5vw, 52px) 30px; }
 .flow-heading { margin-bottom: 20px; }
 .flow-kind {

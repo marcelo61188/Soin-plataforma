@@ -173,16 +173,14 @@ button:focus-visible, a:focus-visible {
   color: #fff;
   border-bottom: 2px solid var(--red);
 }
-.header-start, .header-actions, .breadcrumb, .account-toggle { display: flex; align-items: center; }
+.header-start, .header-actions, .account-toggle { display: flex; align-items: center; }
 .header-start, .header-actions { gap: 14px; }
-.header-start, .breadcrumb { min-width: 0; }
+.header-start, .header-title { min-width: 0; }
 .header-actions, .menu-toggle { flex: 0 0 auto; }
-.breadcrumb { gap: 10px; font-size: 13px; color: #c6c4cb; }
-.breadcrumb > a { text-decoration: none; }
-.breadcrumb > a:hover { text-decoration: underline; }
-.breadcrumb strong {
+.header-title {
   overflow: hidden;
   color: #fff;
+  font-size: 13px;
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -346,9 +344,9 @@ button:focus-visible, a:focus-visible {
 }
 .hero-art img { display: block; width: 100%; height: auto; }
 
-/* Tarjetas de módulos y actividad. */
-.modules-section, .activity-section { margin-top: 27px; }
-.modules-section h2, .activity-section h2, .insight-card h2 {
+/* Tarjetas de los módulos. */
+.modules-section { margin-top: 27px; }
+.modules-section h2, .insight-card h2 {
   margin: 0 0 4px;
   font-size: 20px;
   line-height: 1.25;
@@ -391,16 +389,6 @@ button:focus-visible, a:focus-visible {
 .track { height: 6px; width: 100%; overflow: hidden; border-radius: 99px; background: #eae6e6; }
 .track span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--red); }
 .module-card .track { margin-top: auto; }
-.activity-list { display: grid; gap: 8px; list-style: none; padding: 0; margin: 12px 0 0; }
-.activity-list li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.5;
-}
-.activity-list .icon { width: 17px; height: 17px; color: var(--red); }
 
 /* Resumen de progreso y logro. */
 .insight-card {
@@ -585,8 +573,7 @@ body.panel-open { overflow: hidden; }
   .dashboard-main { padding: 22px 16px 36px; }
 }
 @media (max-width: 520px) {
-  .breadcrumb > a, .breadcrumb > span { display: none; }
-  .breadcrumb strong {
+  .header-title {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;

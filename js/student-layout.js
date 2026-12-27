@@ -66,7 +66,7 @@
       <header class="dashboard-header">
         <div class="header-start">
           <button class="menu-toggle icon-button" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar"><svg class="icon"><use href="#i-menu"/></svg></button>
-          <nav class="breadcrumb" aria-label="Ubicación actual"><a href="./dashboard.html">Inicio</a><span aria-hidden="true">/</span><strong aria-current="page"></strong></nav>
+          <span class="header-title"></span>
         </div>
         <div class="header-actions">
           <button class="icon-button notification-button" type="button" data-destination="notifications" data-panel="notifications-panel" aria-label="Notificaciones" aria-haspopup="dialog" aria-controls="notifications-panel"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></button>
@@ -112,9 +112,8 @@
   </dialog>
   `));
 
-  // Resalta la sección de la página y usa su título en la ruta de navegación.
-  const breadcrumb = document.querySelector('.breadcrumb');
-  breadcrumb.querySelector('strong').textContent = document.title.split(' | ')[0];
+  // Muestra el título de la página y resalta la sección actual del menú.
+  document.querySelector('.header-title').textContent = document.title.split(' | ')[0];
   const sectionLinks = document.querySelectorAll('.side-nav [data-section]');
   function highlightSection() {
     const section = studentSection === 'home' && window.location.hash === '#modules-title' ? 'modules' : studentSection;
