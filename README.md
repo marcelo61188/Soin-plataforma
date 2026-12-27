@@ -30,7 +30,7 @@ Para probar el guardado de Mi perfil y verlo reflejado en el panel, abre ambas p
 - js/profile-data.js: catálogo de avatares y almacenamiento de preferencias del perfil.
 - pages/ayuda.html y css/help.css: guía de uso y espacio para los contactos oficiales de soporte.
 - pages/: secciones del panel y destinos alternativos para chatbot y notificaciones.
-- pages/modulos/: una página provisional para cada uno de los siete módulos académicos.
+- pages/modulos/: una página provisional por cada módulo del catálogo académico.
 - css/pending.css: presentación adaptable de las páginas provisionales.
 - assets/icons/pending.svg: icono compartido de las páginas pendientes.
 - assets/images/mascota.webp: ilustración de la mascota.
