@@ -31,6 +31,7 @@ button { cursor: pointer; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid #365dba; outline-offset: 3px; }
 .flow-heading h1:focus, .flow-result h1:focus { outline: none; }
+.flow-heading .flow-attempt-note { font-size: .88rem; font-weight: 650; }
 
 /* Encabezado del reproductor y lectura del progreso. */
 .flow-header {
@@ -246,7 +247,7 @@ a { color: inherit; }
 .flow-options:disabled .flow-option, .flow-option[aria-disabled="true"] { cursor: default; }
 .flow-option[aria-disabled="true"] { color: var(--flow-muted); background: #edf0eb; }
 .flow-screen[data-checked="correct"] .flow-option:has(input:checked) { border-color: #78a888; background: var(--flow-green); }
-.flow-screen[data-checked="retry"] .flow-option:has(input:checked) { border-color: #df9299; background: var(--flow-pink); }
+.flow-screen[data-checked="incorrect"] .flow-option:has(input:checked) { border-color: #df9299; background: var(--flow-pink); }
 
 .flow-order { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 15px; }
 .flow-order-board { padding: 14px; border: 1px solid #d6e2fb; border-radius: 13px; background: var(--flow-blue); }
@@ -297,7 +298,7 @@ a { color: inherit; }
 .flow-feedback { flex: 1; margin: 0; color: var(--flow-ink); font-size: .91rem; line-height: 1.43; }
 .flow-feedback:not(:empty) { padding: 10px 12px; border-radius: 8px; }
 .flow-feedback[data-kind="correct"] { background: var(--flow-green); }
-.flow-feedback[data-kind="retry"] { background: var(--flow-pink); }
+.flow-feedback[data-kind="incorrect"] { background: var(--flow-pink); }
 .flow-action {
   display: inline-flex;
   flex: 0 0 auto;
@@ -320,6 +321,10 @@ a { color: inherit; }
 .flow-result { max-width: 570px; padding: clamp(20px, 5vw, 38px); border: 1px solid var(--flow-line); border-radius: 17px; background: var(--flow-white); }
 .flow-result-mark { display: grid; width: 57px; height: 57px; margin-bottom: 15px; place-items: center; border-radius: 14px; color: #205c34; background: var(--flow-green); font-size: 1.85rem; font-weight: 800; }
 .flow-result .flow-result-points { color: var(--flow-ink); font-weight: 750; }
+.flow-review { margin-top: 20px; padding: 14px; border-radius: 10px; background: #f9f2ee; }
+.flow-review h2 { margin: 0; font-size: 1.05rem; }
+.flow-review ul { display: grid; gap: 12px; margin: 10px 0 0; padding-left: 20px; }
+.flow-review li p { margin: 3px 0 0; }
 .flow-result .flow-action { margin-top: 15px; }
 .flow-result .flow-exit { margin: 12px 0 0 12px; }
 .flow-order { min-width: 0; margin: 0; padding: 0; border: 0; }

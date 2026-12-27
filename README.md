@@ -18,6 +18,8 @@ Para probar el guardado de Mi perfil y verlo reflejado en el panel, abre ambas p
 
 Sirve la carpeta del proyecto por HTTP, por ejemplo con Live Server o con `python -m http.server 4174 --bind 127.0.0.1`. Abre `/pages/modulos/fundamentos-tic.html` desde ese servidor. La primera lección desbloquea «Impacto y acceso a las TIC». Cada lección otorga 10 puntos la primera vez que se completa en ese navegador.
 
+Cada pregunta admite un envío. El navegador conserva la respuesta enviada al recargar o volver a abrir la lección. Durante la lección solo se indica si la respuesta fue correcta. Al finalizar se muestra el resultado y se explican las respuestas incorrectas. El avance se concede al completar la lección.
+
 Los ocho módulos usan `pages/lecciones/leccion.html?id=…`. El catálogo define el título y el orden de cada lección. El reproductor descarga el JSON de la lección elegida al abrirla.
 
 1. Crea `content/lecciones/<id-del-modulo>/<id-de-la-leccion>.json`. Los dos archivos de `fundamentos-tic` sirven de ejemplo. La propiedad `steps` contiene los pasos en orden. Usa `reading` para leer, `choice` para elegir una respuesta, `order` para ordenar y `match` para asociar. Cada actividad incluye su solución y una explicación.

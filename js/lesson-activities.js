@@ -40,25 +40,27 @@
     }
   }
 
-  function choice(step, group) {
+  function choice(step, group, selections) {
     step.options.forEach((option) => {
       const label = element('label', 'flow-option');
       const input = element('input');
       input.type = 'radio';
       input.name = 'choice';
       input.value = option;
+      input.checked = selections[0] === option;
       label.append(input, option);
       group.append(label);
     });
     return () => [group.querySelector('input:checked')?.value];
   }
 
-  function match(step, group) {
-    const selects = step.matches.map(({ prompt }) => {
+  function match(step, group, selections) {
+    const selects = step.matches.map(({ prompt }, index) => {
       const label = element('label', 'flow-match');
       const select = element('select');
       select.add(new Option('Elige una opción', ''));
       step.options.forEach((option) => select.add(new Option(option, option)));
+      select.value = selections[index] ?? '';
       label.append(element('span', '', prompt), select);
       group.append(label);
       return select;
@@ -66,7 +68,7 @@
     return () => selects.map((select) => select.value);
   }
 
-  function order(step, group, onChange) {
+  function order(step, group, selections, onChange) {
     const choices = element('div', 'flow-order-choices');
     const board = element('div', 'flow-order-board');
     const slots = element('ol', 'flow-order-slots');
@@ -87,6 +89,7 @@
       choices.append(button);
       return button;
     });
+    picked.push(...selections.map((value) => buttons.find((button) => button.textContent === value)));
     function update() {
       slots.replaceChildren(...step.options.map((_, index) => {
         const slot = element('li');
@@ -110,7 +113,16 @@
     return () => picked.map((button) => button.textContent);
   }
 
-  function render(step, body, onChange) {
+  function expectedAnswers(step) {
+    return step.type === 'match' ? step.matches.map((pair) => pair.answer) : [].concat(step.answer);
+  }
+
+  function isCorrect(step, answers) {
+    const expected = expectedAnswers(step);
+    return answers.length === expected.length && answers.every((value, index) => value === expected[index]);
+  }
+
+  function render(step, body, onChange, selections = []) {
     body.replaceChildren();
     if (step.type === 'reading') {
       reading(step, body);
@@ -120,19 +132,16 @@
     group.setAttribute('aria-labelledby', step.intro ? 'step-title step-intro' : 'step-title');
     body.append(group);
     const activities = { choice, order, match };
-    const answers = activities[step.type](step, group, onChange);
-    const expected = step.type === 'match' ? step.matches.map((pair) => pair.answer) : [].concat(step.answer);
+    const answers = activities[step.type](step, group, selections, onChange);
     return {
       ready() {
         const current = answers();
-        return current.length === expected.length && current.every(Boolean);
+        return current.length === expectedAnswers(step).length && current.every(Boolean);
       },
-      correct() {
-        return answers().every((value, index) => value === expected[index]);
-      },
+      answers,
       lock() { group.disabled = true; }
     };
   }
 
-  window.SoinLessonActivities = { render };
+  window.SoinLessonActivities = { render, isCorrect };
 })();

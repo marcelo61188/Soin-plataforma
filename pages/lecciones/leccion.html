@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#261820">
   <title>Lección | Soin</title>
   <link rel="icon" href="../../assets/icons/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="../../css/lesson-flow.css?v=4">
+  <link rel="stylesheet" href="../../css/lesson-flow.css?v=5">
   <script src="../../js/dashboard-data.js?v=436d12dd156f" defer></script>
   <script src="../../js/progress-data.js?v=3" defer></script>
-  <script src="../../js/lesson-activities.js" defer></script>
-  <script src="../../js/lesson-player.js" defer></script>
+  <script src="../../js/lesson-activities.js?v=2" defer></script>
+  <script src="../../js/lesson-player.js?v=2" defer></script>
 </head>
 <body class="lesson-player">
   <header class="flow-header">
@@ -36,6 +36,7 @@
           <p class="flow-kind" id="step-kind"></p>
           <h1 id="step-title" tabindex="-1"></h1>
           <p id="step-intro"></p>
+          <p class="flow-attempt-note" id="attempt-note" hidden>Tienes un intento. Revisa tu respuesta antes de enviarla.</p>
         </header>
         <div id="step-body"></div>
       </section>
@@ -43,8 +44,12 @@
     <section class="flow-result" id="lesson-result" aria-labelledby="result-title" hidden>
       <span class="flow-result-mark" aria-hidden="true">✓</span>
       <h1 id="result-title" tabindex="-1">¡Lección completada!</h1>
-      <p id="result-explanation"></p>
+      <p id="result-score" hidden></p>
       <p class="flow-result-points" id="result-points"></p>
+      <section class="flow-review" id="lesson-review" aria-labelledby="review-title" hidden>
+        <h2 id="review-title">Revisión de respuestas</h2>
+        <ul id="review-list"></ul>
+      </section>
       <a class="flow-action" id="result-link" href="../../dashboard.html">Ver mi avance</a>
       <a class="flow-exit" id="next-link" hidden>Ir a la siguiente lección →</a>
     </section>
