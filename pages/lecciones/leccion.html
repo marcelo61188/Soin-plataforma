@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f3">
+  <title>Lección | Soin</title>
+  <link rel="icon" href="../../assets/icons/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../../css/lesson-flow.css?v=3">
+  <script src="../../js/dashboard-data.js?v=436d12dd156f" defer></script>
+  <script src="../../js/progress-data.js?v=3" defer></script>
+  <script src="../../js/lesson-activities.js" defer></script>
+  <script src="../../js/lesson-player.js" defer></script>
+</head>
+<body class="lesson-player">
+  <header class="flow-header">
+    <div class="flow-toolbar">
+      <div class="flow-brand">
+        <img src="../../assets/images/logo.jpg" width="36" height="36" alt="">
+        <span><strong>Soin</strong><small id="module-name"></small></span>
+      </div>
+      <a class="flow-exit" id="module-link" href="../../dashboard.html#modules-title">← Todos los módulos</a>
+    </div>
+    <div id="flow-progress" class="flow-progress" hidden>
+      <div><label for="lesson-progress" id="lesson-number"></label><span id="lesson-step"></span></div>
+      <progress id="lesson-progress" value="0" max="1" aria-label="Pasos completados"></progress>
+    </div>
+  </header>
+  <main class="flow-main">
+    <noscript>Activa JavaScript para leer la lección y resolver las actividades.</noscript>
+    <p id="lesson-status" role="status"></p>
+    <button class="flow-action" id="reload" type="button" hidden>Volver a intentar</button>
+    <form id="lesson-flow" autocomplete="off" hidden>
+      <section id="screen" class="flow-screen" aria-labelledby="step-title">
+        <header class="flow-heading">
+          <p class="flow-kind" id="step-kind"></p>
+          <h1 id="step-title" tabindex="-1"></h1>
+          <p id="step-intro"></p>
+        </header>
+        <div id="step-body"></div>
+      </section>
+    </form>
+    <section class="flow-result" id="lesson-result" aria-labelledby="result-title" hidden>
+      <span class="flow-result-mark" aria-hidden="true">✓</span>
+      <h1 id="result-title" tabindex="-1">¡Lección completada!</h1>
+      <p id="result-explanation"></p>
+      <p class="flow-result-points" id="result-points"></p>
+      <a class="flow-action" id="result-link" href="../../dashboard.html">Ver mi avance</a>
+      <a class="flow-exit" id="next-link" hidden>Ir a la siguiente lección →</a>
+    </section>
+  </main>
+  <footer class="flow-footer" id="lesson-controls" hidden>
+    <div class="flow-footer-inner">
+      <p class="flow-feedback" id="lesson-feedback" role="status"></p>
+      <button class="flow-action" id="lesson-action" type="submit" form="lesson-flow">Continuar</button>
+    </div>
+  </footer>
+</body>
+</html>

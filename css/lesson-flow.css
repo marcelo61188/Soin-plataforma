@@ -295,6 +295,28 @@ a { color: inherit; }
 .flow-result-mark { display: grid; width: 57px; height: 57px; margin-bottom: 15px; place-items: center; border-radius: 14px; color: #205c34; background: var(--flow-green); font-size: 1.85rem; font-weight: 800; }
 .flow-result .flow-result-points { color: var(--flow-ink); font-weight: 750; }
 .flow-result .flow-action { margin-top: 15px; }
+.flow-result .flow-exit { margin: 12px 0 0 12px; }
+.flow-order { min-width: 0; margin: 0; padding: 0; border: 0; }
+.flow-match {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--flow-line);
+  border-radius: 12px;
+  background: var(--flow-white);
+  font-weight: 650;
+}
+.flow-match select {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid #98a9c4;
+  border-radius: 8px;
+  background: var(--flow-white);
+  color: var(--flow-ink);
+  font: inherit;
+  font-weight: 450;
+}
 
 @media (max-width: 580px) {
   .flow-toolbar, .flow-progress, .flow-main, .flow-footer-inner { padding-inline: 16px; }

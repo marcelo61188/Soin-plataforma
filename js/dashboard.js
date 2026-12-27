@@ -1,6 +1,6 @@
 (() => {
   // Referencias de la interfaz y datos disponibles para esta vista.
-  const { count, summarize, describeModule, formatLessons, firstLesson } = window.SoinProgress;
+  const { count, summarize, describeModule, formatLessons, completedAt, nextLesson, playerPath, pointsPerLesson } = window.SoinProgress;
   const grid = document.getElementById('module-grid');
   const svgNS = 'http://www.w3.org/2000/svg';
   let currentContext = {};
@@ -84,9 +84,15 @@
     const activities = Array.isArray(currentContext.activities) ? currentContext.activities : [];
     const entries = activities.slice(0, 5);
     if (!entries.length) {
-      if (currentContext.moduleProgress == null && firstLesson.isComplete()) {
-        entries.push({ type: 'lesson', description: 'Completaste «' + firstLesson.title + '» y ganaste ' + firstLesson.points + ' puntos.' });
-      } else {
+      if (currentContext.moduleProgress == null) {
+        const local = window.VUFOX_MODULES.flatMap((module) => module.lessons.map((lesson) => ({
+          lesson, time: completedAt(module, lesson)
+        }))).filter(({ time }) => time !== null).sort((a, b) => b.time - a.time);
+        for (const { lesson } of local.slice(0, 5)) {
+          entries.push({ type: 'lesson', description: 'Completaste «' + lesson.title + '» y ganaste ' + pointsPerLesson + ' puntos.' });
+        }
+      }
+      if (!entries.length) {
         entries.push({ description: 'Todavía no tienes actividad. ¡Comienza tu primera lección!' });
       }
     }
@@ -117,6 +123,9 @@
     renderModules(progress.modules);
     renderProgress(progress);
     renderActivity();
+    const next = window.VUFOX_MODULES.map(nextLesson).find(Boolean);
+    const link = document.querySelector('[data-destination="continue"]');
+    link.href = next ? './pages/' + playerPath(next) : '#modules-title';
   }
 
   // La fecha usa el calendario local del dispositivo.
@@ -136,4 +145,5 @@
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) render(currentContext);
   });
+  window.addEventListener('storage', () => render(currentContext));
 })();

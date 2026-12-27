@@ -8,14 +8,16 @@
   <link rel="icon" href="../../assets/icons/favicon.ico" sizes="any">
   <link rel="stylesheet" href="../../css/dashboard.css?v=5">
   <link rel="stylesheet" href="../../css/lesson.css?v=2">
-  <script src="../../js/dashboard-data.js?v=6e3032332586" defer></script>
+  <script src="../../js/dashboard-data.js?v=436d12dd156f" defer></script>
+  <script src="../../js/progress-data.js?v=3" defer></script>
+  <script src="../../js/lesson-route.js" defer></script>
   <script src="../../js/profile-data.js" defer></script>
   <script src="../../js/student-layout.js" defer></script>
 </head>
 <body data-student-section="modules">
   <div class="dashboard-shell">
     <div class="workspace">
-      <main class="lesson-page">
+      <main class="lesson-page" data-module="pensamiento-computacional">
         <a class="lesson-back" href="../../dashboard.html#modules-title" data-destination="modules">
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg> Todos los módulos
         </a>
@@ -24,7 +26,7 @@
           <p class="lesson-overline">Módulo 2</p>
           <h1 id="page-title">Pensamiento Computacional y Resolución de Problemas</h1>
           <p>Pasa de describir un problema a proponer un algoritmo, programarlo y comprobarlo. Usa lógica, conjuntos y sistemas numéricos antes de construir un clasificador de tickets.</p>
-          <a class="lesson-button lesson-button-light" href="#ruta">
+          <a class="lesson-button lesson-button-light" href="#ruta" data-lesson-start>
             <span>Ver la ruta</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
         </header>
@@ -33,8 +35,8 @@
             <h2 id="course-route-title">Ruta del módulo</h2>
             <div class="course-progress">
               <progress value="0" max="10" aria-label="Progreso del módulo"></progress>
-              <span>0 de 10 lecciones completadas</span>
-              <span>Lecciones en preparación</span>
+              <span data-course-count></span>
+              <span data-lesson-points></span>
             </div>
           </div>
           <div class="lesson-card course-route-card">
@@ -50,6 +52,7 @@
               <li><strong>Interfaces con validación y accesibilidad</strong></li>
               <li><strong>Proyecto de clasificación de tickets</strong></li>
             </ol>
+            <noscript>Activa JavaScript para iniciar las lecciones y consultar tu avance.</noscript>
           </div>
         </section>
       </main>

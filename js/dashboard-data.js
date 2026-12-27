@@ -1,51 +1,147 @@
-// Catálogo académico. Las lecciones y su duración se añadirán cuando estén definidas.
+// El orden de las lecciones define la ruta. Un id activa el archivo JSON de la lección.
 window.VUFOX_MODULES = [
   {
     id: 'fundamentos-tic',
     title: 'Fundamentos de las Tecnologías de la Información y la Comunicación',
     icon: 'book',
-    description: 'Componentes, periféricos y su función en un equipo.'
+    description: 'Componentes, periféricos y su función en un equipo.',
+    lessons: [
+      { id: 'de-las-primeras-computadoras-a-la-nube', title: "De las primeras computadoras a la nube" },
+      { id: 'impacto-y-acceso-a-las-tic', title: "Impacto y acceso a las TIC" },
+      { title: "Hardware y flujo de información" },
+      { title: "Software de sistema, aplicación y desarrollo" },
+      { title: "Elegir un equipo según la tarea" },
+      { title: "Archivos y administración básica" },
+      { title: "Electricidad y lógica en el equipo" },
+      { title: "Redes y recorrido de los datos" },
+      { title: "Organizar, proteger y compartir información" },
+      { title: "Caso integrador de una biblioteca escolar" }
+    ]
   },
   {
     id: 'pensamiento-computacional',
     title: 'Pensamiento Computacional y Resolución de Problemas',
     icon: 'brain',
-    description: 'Métodos para dividir problemas y ordenar el diagnóstico.'
+    description: 'Métodos para dividir problemas y ordenar el diagnóstico.',
+    lessons: [
+      { title: "Descomponer un problema" },
+      { title: "Proposiciones y tablas de verdad" },
+      { title: "Conjuntos para organizar incidencias" },
+      { title: "Binario, decimal, octal y hexadecimal" },
+      { title: "Diagramas de flujo y pseudocódigo" },
+      { title: "Programar condiciones y repeticiones" },
+      { title: "Listas, matrices y objetos" },
+      { title: "Casos de prueba y depuración" },
+      { title: "Interfaces con validación y accesibilidad" },
+      { title: "Proyecto de clasificación de tickets" }
+    ]
   },
   {
     id: 'ciudadania-digital',
     title: 'Ética, Legislación y Ciudadanía Digital',
     icon: 'scale',
-    description: 'Privacidad, uso responsable y cuidado de los datos.'
+    description: 'Privacidad, uso responsable y cuidado de los datos.',
+    lessons: [
+      { title: "Decisiones éticas en soporte" },
+      { title: "Huella digital y convivencia" },
+      { title: "Autoría, citas y atribución" },
+      { title: "Licencias de contenidos y software" },
+      { title: "Datos personales y datos sensibles" },
+      { title: "Formularios, permisos e incidentes de privacidad" },
+      { title: "Protección de cuentas y dispositivos" },
+      { title: "Mensajes sospechosos y verificación de fuentes" },
+      { title: "Inclusión, sesgos y participación digital" },
+      { title: "Caso integrador de una campaña escolar" }
+    ]
   },
   {
     id: 'sistemas-operativos',
     title: 'Sistemas operativos y aplicaciones',
     icon: 'monitor',
-    description: 'Instalación, configuración y solución de errores de software.'
+    description: 'Instalación, configuración y solución de errores de software.',
+    lessons: [
+      { title: "Qué hace un sistema operativo" },
+      { title: "Requisitos, versiones y compatibilidad" },
+      { title: "Usuarios, permisos y administración básica" },
+      { title: "Preparar una instalación y un respaldo" },
+      { title: "Particiones y sistemas de archivos" },
+      { title: "Instalar y validar en un entorno de práctica" },
+      { title: "Aplicaciones, paquetes y controladores" },
+      { title: "Actualizar con piloto y recuperación" },
+      { title: "Procesos, registros y rendimiento" },
+      { title: "Caso integrador de migración del aula" }
+    ]
   },
   {
     id: 'electricidad-electronica',
     title: 'Fundamentos básicos de Electricidad y electrónica',
     icon: 'spark',
-    description: 'Magnitudes eléctricas, componentes y principios de los circuitos.'
+    description: 'Magnitudes eléctricas, componentes y principios de los circuitos.',
+    lessons: [
+      { title: "Reconocer riesgos eléctricos" },
+      { title: "Voltaje, corriente y resistencia" },
+      { title: "Circuitos, esquemas y tipos de corriente" },
+      { title: "Serie y paralelo" },
+      { title: "Resistores, diodos, capacitores y transistores" },
+      { title: "Interpretar voltaje y continuidad" },
+      { title: "Potencia, energía y carga de un UPS" },
+      { title: "Protecciones, puesta a tierra e inspección" },
+      { title: "Lógica digital y circuitos de señalización" },
+      { title: "Caso integrador de revisión del laboratorio" }
+    ]
   },
   {
     id: 'mantenimiento',
     title: 'Mantenimiento preventivo y correctivo',
     icon: 'tool',
-    description: 'Cuidado de equipos, prevención y diagnóstico de fallas.'
+    description: 'Cuidado de equipos, prevención y diagnóstico de fallas.',
+    lessons: [
+      { title: "Prevenir fallas y corregir problemas" },
+      { title: "Inspección e inventario del aula" },
+      { title: "Limpieza externa y protección antiestática" },
+      { title: "Ventilación y calentamiento" },
+      { title: "Mantenimiento de software y respaldo" },
+      { title: "Diagnóstico de fallas con hipótesis" },
+      { title: "Energía, video y arranque" },
+      { title: "Almacenamiento, memoria y traslado" },
+      { title: "Reparar, sustituir o escalar" },
+      { title: "Caso integrador de un aula con fallas repetidas" }
+    ]
   },
   {
     id: 'redes',
     title: 'Redes y conectividad',
     icon: 'network',
-    description: 'Conexiones, configuración y diagnóstico de problemas de red.'
+    description: 'Conexiones, configuración y diagnóstico de problemas de red.',
+    lessons: [
+      { title: "Alcance y topología de una red" },
+      { title: "Switch, router y punto de acceso" },
+      { title: "Cableado, medios y estado del enlace" },
+      { title: "IPv4, máscara y puerta de enlace" },
+      { title: "DHCP y DNS en el aula" },
+      { title: "Protocolos y recorrido de una solicitud" },
+      { title: "Cobertura y acceso Wi‑Fi" },
+      { title: "Segmentación y acceso seguro" },
+      { title: "Diagnóstico de conectividad por alcance" },
+      { title: "Caso integrador de red para un laboratorio" }
+    ]
   },
   {
     id: 'soporte-tecnico',
     title: 'Soporte Técnico Informático',
     icon: 'headset',
-    description: 'Registro de incidencias, atención y resolución de problemas.'
+    description: 'Registro de incidencias, atención y resolución de problemas.',
+    lessons: [
+      { title: "Recepción de una solicitud de soporte" },
+      { title: "Registrar y clasificar un ticket" },
+      { title: "Prioridad según impacto y urgencia" },
+      { title: "Guía de diagnóstico y pruebas de bajo impacto" },
+      { title: "Elegir atención presencial o remota" },
+      { title: "Intervención controlada y alternativa temporal" },
+      { title: "Escalar con evidencia y conservar el seguimiento" },
+      { title: "Validar y cerrar con el usuario" },
+      { title: "Documentación útil y prevención de recurrencias" },
+      { title: "Caso integrador de mesa de ayuda escolar" }
+    ]
   }
 ];
