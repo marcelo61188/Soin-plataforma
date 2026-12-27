@@ -1,6 +1,6 @@
 (() => {
   // Referencias de la interfaz y datos disponibles para esta vista.
-  const { count, summarize, describeModule, formatLessons, completedAt, nextLesson, playerPath, pointsPerLesson } = window.SoinProgress;
+  const { count, summarize, describeModule, formatLessons, nextLesson, playerPath } = window.SoinProgress;
   const grid = document.getElementById('module-grid');
   const svgNS = 'http://www.w3.org/2000/svg';
   let currentContext = {};
@@ -77,34 +77,6 @@
     }
   }
 
-  // La actividad se presenta como texto, sin interpretar contenido externo como HTML.
-  function renderActivity() {
-    const list = document.getElementById('activity-list');
-    list.replaceChildren();
-    const activities = Array.isArray(currentContext.activities) ? currentContext.activities : [];
-    const entries = activities.slice(0, 5);
-    if (!entries.length) {
-      if (currentContext.moduleProgress == null) {
-        const local = window.VUFOX_MODULES.flatMap((module) => module.lessons.map((lesson) => ({
-          lesson, time: completedAt(module, lesson)
-        }))).filter(({ time }) => time !== null).sort((a, b) => b.time - a.time);
-        for (const { lesson } of local.slice(0, 5)) {
-          entries.push({ type: 'lesson', description: 'Completaste «' + lesson.title + '» y ganaste ' + pointsPerLesson + ' puntos.' });
-        }
-      }
-      if (!entries.length) {
-        entries.push({ description: 'Todavía no tienes actividad. ¡Comienza tu primera lección!' });
-      }
-    }
-    entries.forEach((activity) => {
-      if (!activity || typeof activity.description !== 'string') return;
-      const item = element('li');
-      const icons = { lesson: 'book', result: 'trophy', available: 'spark' };
-      item.append(createIcon(icons[activity.type] || 'spark'), element('span', '', activity.description));
-      list.append(item);
-    });
-  }
-
   // La identidad local completa el saludo cuando no hay una cuenta conectada.
   function renderIdentity() {
     const name = window.SoinStudentLayout.renderAccount(currentContext);
@@ -122,7 +94,6 @@
     const progress = summarize(currentContext.moduleProgress);
     renderModules(progress.modules);
     renderProgress(progress);
-    renderActivity();
     const next = window.VUFOX_MODULES.map(nextLesson).find(Boolean);
     const link = document.querySelector('[data-destination="continue"]');
     link.href = next ? './pages/' + playerPath(next) : '#modules-title';

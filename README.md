@@ -33,7 +33,7 @@ Los ocho módulos usan `pages/lecciones/leccion.html?id=…`. El catálogo defin
 - css/dashboard.css: diseño adaptable del panel.
 - js/dashboard-data.js: catálogo de módulos académicos.
 - scripts/check-site.cjs: comprobación de rutas y sincronización del catálogo con las pantallas internas.
-- js/dashboard.js: presentación de módulos, progreso y actividad.
+- js/dashboard.js: presentación de módulos y progreso.
 - js/progress-data.js: cálculo compartido del avance por lecciones y los hitos de logros.
 - pages/mis-logros.html, css/achievements.css y js/achievements.js: colección de insignias y avance por módulo.
 - js/student-layout.js: encabezado, menú, iconos y diálogos compartidos por las páginas internas.
@@ -76,7 +76,7 @@ Después de editar `js/dashboard-data.js`, ejecuta `node scripts/check-site.cjs 
 
 ## Datos del panel
 
-El panel y Mis logros usan los mismos datos de avance. La integración puede entregar `window.VufoxDashboardContext` antes de cargar la interfaz o llamar a `VufoxDashboard.render(contexto)` en el panel y `SoinAchievements.render(contexto)` en Mis logros. El contexto del panel también admite `studentName`, `streakDays`, `nextLesson` y `activities`.
+El panel y Mis logros usan los mismos datos de avance. La integración puede entregar `window.VufoxDashboardContext` antes de cargar la interfaz o llamar a `VufoxDashboard.render(contexto)` en el panel y `SoinAchievements.render(contexto)` en Mis logros. El contexto del panel también admite `studentName`, `streakDays` y `nextLesson`.
 
 Cada entrada de `moduleProgress` usa el identificador del catálogo y admite `lessonCount`, `completedCount` y `durationMinutes`. Usa cero como recuento de lecciones completadas si el estudiante todavía no ha terminado ninguna en ese módulo. Si faltan recuentos, se sigue mostrando el avance de los módulos con datos y el resumen general queda pendiente.
 
