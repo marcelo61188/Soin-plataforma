@@ -1,6 +1,6 @@
 (() => {
   // Referencias de la interfaz y datos disponibles para esta vista.
-  const { count, summarize, describeModule, formatLessons } = window.SoinProgress;
+  const { count, summarize, describeModule, formatLessons, firstLesson } = window.SoinProgress;
   const grid = document.getElementById('module-grid');
   const svgNS = 'http://www.w3.org/2000/svg';
   let currentContext = {};
@@ -82,7 +82,14 @@
     const list = document.getElementById('activity-list');
     list.replaceChildren();
     const activities = Array.isArray(currentContext.activities) ? currentContext.activities : [];
-    const entries = activities.length ? activities.slice(0, 5) : [{ description: 'Todavía no tienes actividad. ¡Comienza tu primera lección!' }];
+    const entries = activities.slice(0, 5);
+    if (!entries.length) {
+      if (currentContext.moduleProgress == null && firstLesson.isComplete()) {
+        entries.push({ type: 'lesson', description: 'Completaste «' + firstLesson.title + '» y ganaste ' + firstLesson.points + ' puntos.' });
+      } else {
+        entries.push({ description: 'Todavía no tienes actividad. ¡Comienza tu primera lección!' });
+      }
+    }
     entries.forEach((activity) => {
       if (!activity || typeof activity.description !== 'string') return;
       const item = element('li');
@@ -127,6 +134,6 @@
   window.VufoxDashboard = { render };
   render(window.VufoxDashboardContext);
   window.addEventListener('pageshow', (event) => {
-    if (event.persisted) renderIdentity();
+    if (event.persisted) render(currentContext);
   });
 })();
