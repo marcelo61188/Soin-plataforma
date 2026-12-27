@@ -4,13 +4,15 @@
   const id = new URLSearchParams(location.search).get('id');
   const module = window.VUFOX_MODULES.find((item) => item.lessons.some((lesson) => lesson.id === id));
   const lesson = module?.lessons.find((item) => item.id === id);
+  const { render: renderActivity, isCorrect } = window.SoinLessonActivities;
   const form = byId('lesson-flow');
   const action = byId('lesson-action');
   const feedback = byId('lesson-feedback');
   const progress = byId('lesson-progress');
   let steps;
   let index = 0;
-  let phase = 'answering';
+  let attempts = {};
+  let submitted = false;
   let activity;
 
   function checkpointKey() {
@@ -44,20 +46,64 @@
     }
   }
 
+  // Conserva el primer envío aunque se recargue o se vuelva a abrir la lección.
+  function attemptsKey() {
+    return 'vufox.lesson-attempts.' + module.id + '.' + id + '.v1';
+  }
+
+  function loadAttempts() {
+    try {
+      attempts = { ...attempts, ...JSON.parse(localStorage.getItem(attemptsKey())) };
+    } catch {
+      // Si el almacenamiento está bloqueado, se conserva el intento de esta visita.
+    }
+  }
+
+  function savedAnswer(stepIndex) {
+    const step = steps[stepIndex];
+    const attempt = attempts[stepIndex];
+    const values = attempt?.values;
+    return step.type !== 'reading' && attempt?.title === step.title &&
+      Array.isArray(values) && values.length && values.every((value) => step.options.includes(value))
+      ? values : undefined;
+  }
+
+  function saveAnswer(values) {
+    attempts[index] = { title: steps[index].title, values };
+    try {
+      localStorage.setItem(attemptsKey(), JSON.stringify(attempts));
+    } catch {
+      // La respuesta también queda registrada en memoria.
+    }
+  }
+
   function focusHeading(node) {
     node.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }
 
   function updateAction() {
-    action.disabled = phase === 'answering' && Boolean(activity && !activity.ready());
-    action.textContent = phase === 'retry' ? 'Intentar de nuevo'
-      : phase === 'answering' && activity ? 'Comprobar' : 'Continuar';
+    const answering = Boolean(activity && !submitted);
+    action.disabled = answering && !activity.ready();
+    action.textContent = answering ? 'Enviar respuesta' : 'Continuar';
+    byId('attempt-note').hidden = !answering;
+  }
+
+  function showFeedback(step, values) {
+    const correct = isCorrect(step, values);
+    const result = correct ? 'correct' : 'incorrect';
+    submitted = true;
+    activity.lock();
+    byId('screen').dataset.checked = result;
+    feedback.dataset.kind = result;
+    feedback.textContent = correct ? 'Respuesta correcta.' : 'Respuesta incorrecta. Verás la explicación al finalizar.';
+    progress.value = index + 1;
+    updateAction();
   }
 
   function showStep(focus = true) {
     const step = steps[index];
-    phase = 'answering';
+    submitted = false;
     byId('step-kind').textContent = step.label;
     byId('step-title').textContent = step.title || lesson.title;
     const intro = byId('step-intro');
@@ -67,11 +113,39 @@
     delete byId('screen').dataset.checked;
     delete feedback.dataset.kind;
     feedback.textContent = '';
-    activity = window.SoinLessonActivities.render(step, byId('step-body'), updateAction);
     progress.value = index;
+    const values = savedAnswer(index);
+    activity = renderActivity(step, byId('step-body'), updateAction, values);
+    if (values) showFeedback(step, values);
     byId('lesson-step').textContent = 'Paso ' + (index + 1) + ' de ' + steps.length;
     updateAction();
     if (focus) focusHeading(byId('step-title'));
+  }
+
+  // Las correcciones se muestran después del último paso para evitar pistas durante la lección.
+  function showReview() {
+    const rows = [];
+    let correct = 0;
+    steps.forEach((step, stepIndex) => {
+      const values = savedAnswer(stepIndex);
+      if (!values) return;
+      if (isCorrect(step, values)) {
+        correct++;
+        return;
+      }
+      const row = document.createElement('li');
+      const title = document.createElement('strong');
+      const explanation = document.createElement('p');
+      title.textContent = step.title;
+      explanation.textContent = step.explanation;
+      row.append(title, explanation);
+      rows.push(row);
+    });
+    const answered = correct + rows.length;
+    byId('result-score').hidden = !answered;
+    byId('result-score').textContent = correct + ' de ' + answered + ' respuestas registradas fueron correctas.';
+    byId('lesson-review').hidden = !rows.length;
+    byId('review-list').replaceChildren(...rows);
   }
 
   function finish() {
@@ -83,7 +157,7 @@
     byId('lesson-result').hidden = false;
     progress.value = steps.length;
     byId('lesson-step').textContent = 'Lección completada';
-    byId('result-explanation').textContent = steps[index].explanation || lesson.title;
+    showReview();
     byId('result-points').textContent = !saved ? 'El navegador no pudo guardar tu avance.'
       : alreadyDone ? 'Tus ' + pointsPerLesson + ' puntos ya están registrados.' : 'Ganaste ' + pointsPerLesson + ' puntos.';
     const following = module.lessons[module.lessons.indexOf(lesson) + 1];
@@ -98,21 +172,19 @@
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     if (form.hidden) return;
-    if (phase === 'retry') {
-      showStep();
-      return;
-    }
-    if (activity && phase === 'answering') {
+    if (activity && !submitted) {
+      loadAttempts();
+      if (savedAnswer(index)) {
+        showStep(false);
+        action.focus();
+        return;
+      }
       if (!activity.ready()) return;
-      phase = activity.correct() ? 'correct' : 'retry';
-      activity.lock();
-      byId('screen').dataset.checked = phase;
-      feedback.dataset.kind = phase;
-      feedback.textContent = (phase === 'correct' ? 'Correcto. ' : 'Revisa la respuesta. ') + steps[index].explanation;
-      progress.value = index + Number(phase === 'correct');
-      updateAction();
+      const values = activity.answers();
+      saveAnswer(values);
+      showFeedback(steps[index], values);
       action.focus();
-      if (phase === 'retry' || index + 1 < steps.length) return;
+      return;
     }
     if (index + 1 === steps.length) {
       finish();
@@ -146,6 +218,7 @@
       if (!response.ok) throw Error('Contenido no disponible');
       steps = (await response.json()).steps;
       if (!Array.isArray(steps) || !steps.length) throw Error('Sin pasos');
+      loadAttempts();
       index = resume();
       progress.max = steps.length;
       byId('lesson-number').textContent = 'Lección ' + (module.lessons.indexOf(lesson) + 1) + ' de ' + module.lessons.length;
