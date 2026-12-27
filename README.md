@@ -22,6 +22,7 @@ Para probar el guardado de Mi perfil y verlo reflejado en el panel, abre ambas p
 - dashboard.html: estructura del panel del estudiante.
 - css/dashboard.css: diseño adaptable del panel.
 - js/dashboard-data.js: catálogo de módulos académicos.
+- scripts/check-site.cjs: comprobación de rutas y sincronización del catálogo con las pantallas internas.
 - js/dashboard.js: presentación de módulos, progreso y actividad.
 - js/progress-data.js: cálculo compartido del avance por lecciones y los hitos de logros.
 - pages/mis-logros.html, css/achievements.css y js/achievements.js: colección de insignias y avance por módulo.
@@ -49,6 +50,12 @@ Para probar el guardado de Mi perfil y verlo reflejado en el panel, abre ambas p
 5. Integra los cambios revisados en main y actualiza tu rama antes de continuar.
 
 Usa mensajes de commit en español o inglés, escritos como una acción y con un tema concreto. Ejemplos: feat: mejorar formulario de registro, fix: corregir ruta del favicon y docs: explicar el flujo de trabajo.
+
+### Revisar el catálogo y las rutas
+
+Ejecuta `node scripts/check-site.cjs` antes de integrar cambios. La revisión comprueba que las rutas locales existan, que cada módulo tenga su página y que todas las pantallas internas carguen la misma versión del catálogo.
+
+Después de editar `js/dashboard-data.js`, ejecuta `node scripts/check-site.cjs --sync-catalog`. El comando actualiza las referencias del catálogo con una versión calculada a partir de su contenido, para que el navegador solicite el archivo actualizado.
 
 ## Buenas prácticas
 
