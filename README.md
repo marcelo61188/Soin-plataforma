@@ -40,10 +40,8 @@ Los ocho módulos usan `pages/lecciones/leccion.html?id=…`. El catálogo defin
 - pages/mi-perfil.html, css/profile.css y js/profile.js: edición y vista previa del perfil.
 - js/profile-data.js: catálogo de avatares y almacenamiento de preferencias del perfil.
 - pages/ayuda.html y css/help.css: guía de uso y espacio para los contactos oficiales de soporte.
-- pages/: secciones del panel y destinos alternativos para chatbot y notificaciones.
+- pages/: secciones del panel, módulos y reproductor de lecciones.
 - pages/modulos/: rutas de aprendizaje de los ocho módulos.
-- css/pending.css: presentación adaptable de las páginas provisionales.
-- assets/icons/pending.svg: icono compartido de las páginas pendientes.
 - assets/images/mascota.webp: ilustración de la mascota.
 - assets/images/avatares.jpg: los cuatro avatares en una sola imagen optimizada.
 - assets/images/logo.jpg: imagen original de la mascota usada como emblema de Soin.
@@ -86,11 +84,11 @@ Las insignias se desbloquean con 1, 5, 15 y 30 lecciones completadas. El catálo
 
 El panel y las páginas internas de `pages/` comparten el mismo encabezado y menú lateral. Para añadir una página interna, conserva los contenedores `dashboard-shell` y `workspace`. Carga `css/dashboard.css` y los scripts `dashboard-data.js`, `profile-data.js` y `student-layout.js` en ese orden. Usa `data-student-section` en `body` para marcar la opción activa y escribe el título con el formato «Nombre de página | Soin». La página de acceso usa su propio diseño.
 
-Chatbot y Notificaciones se muestran en barras laterales desde cualquier página interna. Ambas barras se cierran con el botón de cierre, la tecla Escape o un clic fuera de ellas. Sus páginas en pages/ sirven como alternativa si el navegador no admite los diálogos. Las demás páginas pendientes muestran un aviso y un enlace para volver al panel.
+Chatbot y Notificaciones se abren en barras laterales desde el menú del estudiante. Ambas barras se cierran con su botón, con la tecla Escape o con un clic fuera de ellas. Si el navegador carece de soporte para diálogos, muestra el mismo aviso en una ventana del navegador.
 
-Para diseñar una sección, edita su archivo HTML y conserva o reemplaza los estilos compartidos de css/pending.css según sea necesario. Las páginas de módulos están en pages/modulos/. En la vista previa, **Cerrar sesión** vuelve a la pestaña **Crear cuenta**. La gestión de sesiones y la continuación del aprendizaje siguen pendientes de integración.
+Las páginas de módulos están en `pages/modulos/` y comparten `css/lesson.css`. En la vista previa, **Cerrar sesión** vuelve a la pestaña **Crear cuenta**. **Seguir aprendiendo** abre la siguiente lección disponible según el progreso guardado en el navegador o lleva al catálogo cuando no queda una lección disponible.
 
-Las páginas internas emiten el evento cancelable vufox:navigate al activar un enlace. Una futura integración puede llamar a preventDefault() para gestionar la navegación. El evento incluye destination, href, moduleId y nextLesson cuando corresponda. Sin una integración, se abre la página enlazada o la barra lateral correspondiente.
+Las páginas internas emiten el evento cancelable `vufox:navigate` al activar un enlace o un botón del menú. Una futura integración puede llamar a `preventDefault()` para gestionar la navegación. El evento incluye `destination`, `href`, `moduleId` y `nextLesson` cuando corresponda. El campo `href` queda en `null` al abrir una barra lateral.
 
 ## Preferencias del perfil
 
