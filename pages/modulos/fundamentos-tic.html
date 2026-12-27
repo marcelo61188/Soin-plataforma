@@ -7,26 +7,27 @@
   <title>Fundamentos de las Tecnologías de la Información y la Comunicación | Soin</title>
   <link rel="icon" href="../../assets/icons/favicon.ico" sizes="any">
   <link rel="stylesheet" href="../../css/dashboard.css?v=5">
-  <link rel="stylesheet" href="../../css/lesson.css">
-  <script src="../../js/dashboard-data.js?v=6e3032332586" defer></script>
-  <script src="../../js/progress-data.js?v=2" defer></script>
+  <link rel="stylesheet" href="../../css/lesson.css?v=2">
+  <script src="../../js/dashboard-data.js?v=436d12dd156f" defer></script>
+  <script src="../../js/progress-data.js?v=3" defer></script>
+  <script src="../../js/lesson-route.js" defer></script>
   <script src="../../js/profile-data.js" defer></script>
   <script src="../../js/student-layout.js" defer></script>
-  <script src="../../js/first-lesson.js" defer></script>
 </head>
 <body data-student-section="modules">
   <div class="dashboard-shell">
     <div class="workspace">
-      <main class="lesson-page" data-first-lesson-route>
+      <main class="lesson-page" data-module="fundamentos-tic">
         <a class="lesson-back" href="../../dashboard.html#modules-title" data-destination="modules">
           <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg> Todos los módulos
         </a>
         <header class="course-hero" aria-labelledby="page-title">
+          <img class="course-hero-art" src="../../assets/images/modulos/fundamentos-tic.jpg" alt="" width="1672" height="941" fetchpriority="high">
           <p class="lesson-overline">Módulo 1</p>
           <h1 id="page-title">Fundamentos de las Tecnologías de la Información y la Comunicación</h1>
           <p>Explora la evolución de las TIC y aprende cómo funcionan los equipos, las redes y los servicios que usas cada día.</p>
-          <a class="lesson-button lesson-button-light" href="../lecciones/de-las-primeras-computadoras-a-la-nube.html" data-lesson-start>
-            <span>Empezar la lección</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          <a class="lesson-button lesson-button-light" href="#ruta" data-lesson-start>
+            <span>Ver la ruta</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
         </header>
         <section class="lesson-section" id="ruta" aria-labelledby="course-route-title">
@@ -34,24 +35,14 @@
             <h2 id="course-route-title">Ruta del módulo</h2>
             <div class="course-progress">
               <progress value="0" max="10" aria-label="Progreso del módulo"></progress>
-              <span data-course-count>0 de 10 lecciones completadas</span>
-              <span data-lesson-points>0 puntos</span>
+              <span data-course-count></span>
+              <span data-lesson-points></span>
             </div>
           </div>
           <div class="lesson-card course-route-card">
             <ol class="course-route" role="list">
-              <li>
-                <div>
-                  <a href="../lecciones/de-las-primeras-computadoras-a-la-nube.html">De las primeras computadoras a la nube</a>
-                  <span data-course-first-status>Disponible</span>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <strong>Impacto y acceso a las TIC</strong>
-                  <span data-course-next-status>Se desbloquea al aprobar la primera lección</span>
-                </div>
-              </li>
+              <li><strong>De las primeras computadoras a la nube</strong></li>
+              <li><strong>Impacto y acceso a las TIC</strong></li>
               <li><strong>Hardware y flujo de información</strong></li>
               <li><strong>Software de sistema, aplicación y desarrollo</strong></li>
               <li><strong>Elegir un equipo según la tarea</strong></li>
@@ -61,6 +52,7 @@
               <li><strong>Organizar, proteger y compartir información</strong></li>
               <li><strong>Caso integrador de una biblioteca escolar</strong></li>
             </ol>
+            <noscript>Activa JavaScript para iniciar las lecciones y consultar tu avance.</noscript>
           </div>
         </section>
       </main>

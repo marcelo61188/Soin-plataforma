@@ -1,0 +1,117 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Hardware",
+      "intro": "Cada avance permitió hacer más con menos espacio. Sigue los cuatro hitos, desde las válvulas hasta una CPU en un chip.",
+      "timeline": [
+        {
+          "label": "Válvulas",
+          "text": "Ocupaban espacio y generaban calor. Una computadora con muchas válvulas podía llenar una sala."
+        },
+        {
+          "label": "Transistores",
+          "text": "Reemplazaron a las válvulas. Al ser más pequeños, permitieron construir equipos más compactos."
+        },
+        {
+          "label": "Circuitos integrados",
+          "text": "Reunieron en un chip varios componentes que antes se conectaban por separado."
+        },
+        {
+          "label": "Microprocesador",
+          "text": "Reunió en un chip las funciones de la CPU, la unidad que ejecuta instrucciones. Ayudó a extender el uso de las computadoras personales."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "label": "Práctica · Hardware",
+      "title": "Ordena los hitos",
+      "intro": "Selecciona los cuatro avances del más antiguo al más reciente.",
+      "options": [
+        "Transistores",
+        "Microprocesador",
+        "Válvulas",
+        "Circuitos integrados"
+      ],
+      "answer": [
+        "Válvulas",
+        "Transistores",
+        "Circuitos integrados",
+        "Microprocesador"
+      ],
+      "explanation": "Primero se usaron válvulas, luego transistores, circuitos integrados y microprocesadores. Cada paso permitió reunir más en menos espacio."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Conectividad",
+      "title": "Un informe, dos equipos",
+      "intro": "Ana guarda su informe en un servicio en la nube. Luis abre ese mismo archivo desde su casa. Así funciona el recorrido.",
+      "diagram": [
+        {
+          "label": "Equipo de Ana",
+          "text": "Envía el informe"
+        },
+        {
+          "label": "Servidor",
+          "text": "Guarda una copia compartida"
+        },
+        {
+          "label": "Equipo de Luis",
+          "text": "Abre esa copia"
+        }
+      ],
+      "concepts": [
+        {
+          "label": "Red",
+          "text": "Conecta los equipos para que puedan intercambiar datos."
+        },
+        {
+          "label": "Web",
+          "text": "Permite navegar entre documentos que están conectados por enlaces."
+        },
+        {
+          "label": "Nube",
+          "text": "Ofrece archivos y aplicaciones en servidores físicos a los que accedes por la red."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Una aplicación en la nube depende de infraestructura física.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Verdadero",
+      "explanation": "La nube depende de servidores físicos. Esos equipos guardan los archivos y ejecutan aplicaciones a las que accedes por la red."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Un museo exhibe una máquina que integra la CPU en un chip.",
+      "intro": "¿Con qué hito la relacionas?",
+      "options": [
+        "Válvulas",
+        "Microprocesador",
+        "Correo postal"
+      ],
+      "answer": "Microprocesador",
+      "explanation": "El microprocesador integra en un chip las funciones de la unidad central de procesamiento (CPU)."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Dos estudiantes editan la misma versión de un informe desde sus casas.",
+      "intro": "¿Qué avance aprovechan directamente?",
+      "options": [
+        "La miniaturización del teclado",
+        "El almacenamiento local de cada equipo",
+        "La colaboración mediante un servicio en red"
+      ],
+      "answer": "La colaboración mediante un servicio en red",
+      "explanation": "Un servicio en red permite que los dos estudiantes trabajen sobre la misma copia del informe desde equipos distintos."
+    }
+  ]
+}

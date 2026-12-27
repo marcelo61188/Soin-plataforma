@@ -1,8 +1,8 @@
 .lesson-page {
-  --lesson-accent: #af2433;
-  --lesson-accent-dark: #861b29;
+  --lesson-accent: #2563c2;
+  --lesson-accent-dark: #174b9d;
   --lesson-rose: #fbece9;
-  --lesson-border: #e9dfda;
+  --lesson-border: #dfe7f2;
   --lesson-night: #211718;
   width: min(100%, 1240px);
   margin-inline: auto;
@@ -34,7 +34,7 @@
   box-shadow: 0 16px 38px rgba(71, 32, 25, .16);
 }
 
-.lesson-hero-art, .lesson-hero::after, .course-hero::before {
+.lesson-hero-art, .lesson-hero::after, .course-hero-art, .course-hero::before {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -493,20 +493,31 @@
 .lesson-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Portada y recorrido del módulo. */
-.course-hero { padding: clamp(24px, 4.2vw, 52px); }
+.course-hero {
+  --course-background: #07142d;
+  padding: clamp(24px, 4.2vw, 52px);
+  color: #f5f9ff;
+  background: var(--course-background);
+  box-shadow: 0 16px 38px rgba(13, 34, 71, .16);
+}
+
+.course-hero-art { z-index: -2; object-fit: cover; object-position: right 53%; }
 .course-hero::before {
   content: "";
   z-index: -1;
-  background: linear-gradient(90deg, #1a1112 10%, rgba(26, 17, 18, .91) 46%, rgba(26, 17, 18, .18)), url("../assets/images/primeras-computadoras-nube.jpg") 74% 54% / cover;
+  background: linear-gradient(90deg, var(--course-background) 5%, rgba(7, 20, 45, .94) 27%, rgba(7, 20, 45, .78) 47%, transparent 73%);
 }
 
+.course-hero .lesson-overline { color: #9ed5ff; }
 .course-hero h1 { max-width: 19ch; font-size: clamp(1.9rem, 3.8vw, 3.4rem); line-height: 1.06; }
-.course-hero > p:not(.lesson-overline) { max-width: 45ch; }
+.course-hero > p:not(.lesson-overline) { max-width: 45ch; color: #dce9fd; }
 .course-hero .lesson-button { margin-top: 19px; }
+.course-hero .lesson-button-light { color: #10284c; background: #b9dbff; }
+.course-hero .lesson-button-light:hover { background: #d8eaff; }
 .course-route-card { padding-block: 7px; }
-.course-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 14px; margin-top: 10px; color: #625451; font-size: .87rem; font-weight: 650; }
+.course-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 14px; margin-top: 10px; color: #4e5c73; font-size: .87rem; font-weight: 650; }
 .course-progress progress { width: min(190px, 100%); height: 10px; border: 0; border-radius: 10px; accent-color: var(--lesson-accent); }
-.course-progress progress::-webkit-progress-bar { border-radius: 10px; background: #eaded8; }
+.course-progress progress::-webkit-progress-bar { border-radius: 10px; background: #e3eaf5; }
 .course-progress progress::-webkit-progress-value { border-radius: 10px; background: var(--lesson-accent); }
 .course-route { margin: 0; padding: 0; counter-reset: course-route; list-style: none; }
 .course-route li {
@@ -515,7 +526,7 @@
   gap: 12px;
   min-height: 58px;
   padding: 9px 3px;
-  border-bottom: 1px solid #f0e9e5;
+  border-bottom: 1px solid #e8eef6;
   counter-increment: course-route;
 }
 
@@ -527,17 +538,17 @@
   aspect-ratio: 1;
   place-items: center;
   border-radius: 9px;
-  color: #665452;
-  background: #f5eeeb;
+  color: #485873;
+  background: #eff3f9;
   font-size: .78rem;
   font-weight: 740;
 }
 
-.course-route li:first-child::before { color: var(--lesson-accent-dark); background: var(--lesson-rose); }
+.course-route li:first-child::before { color: var(--lesson-accent-dark); background: #e6f1ff; }
 .course-route li div { min-width: 0; }
 .course-route li a, .course-route li strong { font-weight: 730; }
 .course-route li a { color: var(--lesson-accent-dark); text-underline-offset: 3px; }
-.course-route li span { display: block; margin-top: 4px; color: #675754; font-size: .83rem; }
+.course-route li span { display: block; margin-top: 4px; color: #526078; font-size: .83rem; }
 
 @keyframes lesson-enter {
   from { opacity: 0; transform: translateY(7px); }
@@ -562,6 +573,15 @@
 
 @media (max-width: 920px) {
   .lesson-hero-copy { width: 66%; }
+}
+
+@media (max-width: 820px) {
+  .course-hero {
+    --course-art-height: clamp(156px, 47vw, 250px);
+    padding-bottom: calc(var(--course-art-height) + 7px);
+  }
+  .course-hero-art, .course-hero::before { top: auto; height: var(--course-art-height); }
+  .course-hero::before { background: linear-gradient(var(--course-background), rgba(7, 20, 45, .57) 19%, transparent 48%); }
 }
 
 @media (max-width: 640px) {

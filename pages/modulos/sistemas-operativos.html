@@ -7,24 +7,53 @@
   <title>Sistemas operativos y aplicaciones | Soin</title>
   <link rel="icon" href="../../assets/icons/favicon.ico" sizes="any">
   <link rel="stylesheet" href="../../css/dashboard.css?v=5">
-  <link rel="stylesheet" href="../../css/pending.css?v=2">
-  <script src="../../js/dashboard-data.js?v=6e3032332586" defer></script>
+  <link rel="stylesheet" href="../../css/lesson.css?v=2">
+  <script src="../../js/dashboard-data.js?v=436d12dd156f" defer></script>
+  <script src="../../js/progress-data.js?v=3" defer></script>
+  <script src="../../js/lesson-route.js" defer></script>
   <script src="../../js/profile-data.js" defer></script>
   <script src="../../js/student-layout.js" defer></script>
 </head>
 <body data-student-section="modules">
   <div class="dashboard-shell">
     <div class="workspace">
-      <!-- Espacio reservado para el diseño de esta página. -->
-      <main class="pending-main">
-        <section class="pending-card" aria-labelledby="page-title">
-          <div class="pending-icon" aria-hidden="true">
-            <img src="../../assets/icons/pending.svg" alt="">
-          </div>
-          <p class="pending-label">En preparación</p>
+      <main class="lesson-page" data-module="sistemas-operativos">
+        <a class="lesson-back" href="../../dashboard.html#modules-title" data-destination="modules">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg> Todos los módulos
+        </a>
+        <header class="course-hero" aria-labelledby="page-title">
+          <img class="course-hero-art" src="../../assets/images/modulos/sistemas-operativos.jpg" alt="" width="1672" height="941" fetchpriority="high">
+          <p class="lesson-overline">Módulo 4</p>
           <h1 id="page-title">Sistemas operativos y aplicaciones</h1>
-          <p class="pending-message">Esta página todavía no está terminada.</p>
-          <a class="pending-back" href="../../dashboard.html"><span aria-hidden="true">←</span> Volver al inicio</a>
+          <p>Compara sistemas y requisitos, prepara instalaciones en entornos de práctica y valida actualizaciones con pruebas de uso.</p>
+          <a class="lesson-button lesson-button-light" href="#ruta" data-lesson-start>
+            <span>Ver la ruta</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </header>
+        <section class="lesson-section" id="ruta" aria-labelledby="course-route-title">
+          <div class="lesson-section-heading">
+            <h2 id="course-route-title">Ruta del módulo</h2>
+            <div class="course-progress">
+              <progress value="0" max="10" aria-label="Progreso del módulo"></progress>
+              <span data-course-count></span>
+              <span data-lesson-points></span>
+            </div>
+          </div>
+          <div class="lesson-card course-route-card">
+            <ol class="course-route" role="list">
+              <li><strong>Qué hace un sistema operativo</strong></li>
+              <li><strong>Requisitos, versiones y compatibilidad</strong></li>
+              <li><strong>Usuarios, permisos y administración básica</strong></li>
+              <li><strong>Preparar una instalación y un respaldo</strong></li>
+              <li><strong>Particiones y sistemas de archivos</strong></li>
+              <li><strong>Instalar y validar en un entorno de práctica</strong></li>
+              <li><strong>Aplicaciones, paquetes y controladores</strong></li>
+              <li><strong>Actualizar con piloto y recuperación</strong></li>
+              <li><strong>Procesos, registros y rendimiento</strong></li>
+              <li><strong>Caso integrador de migración del aula</strong></li>
+            </ol>
+            <noscript>Activa JavaScript para iniciar las lecciones y consultar tu avance.</noscript>
+          </div>
         </section>
       </main>
     </div>

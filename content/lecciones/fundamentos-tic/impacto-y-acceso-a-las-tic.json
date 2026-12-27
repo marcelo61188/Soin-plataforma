@@ -1,0 +1,106 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Acceso al aula virtual",
+      "intro": "La clase termina y el material sigue disponible en el aula virtual. ¿Puede usarlo todo el curso? Mira qué ocurre cuando tres estudiantes intentan hacer la misma tarea.",
+      "timeline": [
+        {
+          "label": "La conexión se corta",
+          "text": "El video de Nora se detiene a mitad de la explicación. Una guía ligera que pueda descargar en un momento con señal le permite seguir leyendo sin conexión."
+        },
+        {
+          "label": "El audio queda fuera",
+          "text": "Mateo puede ver la demostración, pero no oír las instrucciones. Los subtítulos le permiten seguir cada paso."
+        },
+        {
+          "label": "La herramienta es nueva",
+          "text": "Inés tiene conexión y un equipo, pero nunca ha enviado una tarea. Una demostración breve le enseña a adjuntar el archivo y confirmar la entrega."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "¿Qué cambio ayudaría en cada caso?",
+      "intro": "Elige una adaptación para cada barrera.",
+      "options": [
+        "Demostración breve guiada",
+        "Material descargable",
+        "Subtítulos"
+      ],
+      "matches": [
+        {
+          "prompt": "La conexión a Internet es intermitente.",
+          "answer": "Material descargable"
+        },
+        {
+          "prompt": "El estudiante puede ver el video, pero no oírlo.",
+          "answer": "Subtítulos"
+        },
+        {
+          "prompt": "El estudiante tiene dificultad para usar el sistema.",
+          "answer": "Demostración breve guiada"
+        }
+      ],
+      "explanation": "El material descargable permite trabajar al perder la señal. Los subtítulos hacen visible el diálogo y la demostración enseña a manejar el sistema."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Comparar alternativas",
+      "title": "¿Qué opción le sirve al curso?",
+      "intro": "Una docente puede explicar el mismo tema por videollamada o con una guía. Para decidir, observa qué necesitan sus estudiantes.",
+      "concepts": [
+        {
+          "label": "Horario",
+          "text": "Si varias personas comparten un celular, una guía con un plazo amplio permite trabajar cuando el equipo esté libre."
+        },
+        {
+          "label": "Costo",
+          "text": "Si los estudiantes pagan por cada recarga de datos, una guía ligera consume menos datos que una videollamada larga."
+        },
+        {
+          "label": "Resultado",
+          "text": "Después del cambio, comprueba si los estudiantes consiguen hacer la tarea. En un catálogo escolar, por ejemplo, observa cuántos encuentran el libro que buscaban."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Ofrecer una plataforma en línea garantiza por sí solo el acceso de todo el curso.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "Para participar también hacen falta un equipo disponible, conectividad y materiales que cada estudiante pueda usar."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Diez estudiantes usan un celular compartido por turnos.",
+      "intro": "¿Qué forma de entrega reduce la barrera de horario?",
+      "options": [
+        "Videollamada obligatoria a una hora fija",
+        "Actividad descargable con plazo amplio",
+        "Videos en la resolución máxima"
+      ],
+      "answer": "Actividad descargable con plazo amplio",
+      "explanation": "La actividad descargable con plazo amplio permite que cada estudiante trabaje cuando le toque usar el celular."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Una biblioteca instala un catálogo web.",
+      "intro": "¿Qué indicador muestra si mejora el acceso?",
+      "options": [
+        "Cantidad de colores del sitio",
+        "Peso del monitor del mostrador",
+        "Usuarios que logran localizar un recurso sin ayuda"
+      ],
+      "answer": "Usuarios que logran localizar un recurso sin ayuda",
+      "explanation": "Contar cuántas personas encuentran el recurso sin ayuda permite comprobar si el catálogo facilita la búsqueda."
+    }
+  ]
+}

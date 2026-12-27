@@ -14,6 +14,16 @@ Para explorar el panel del estudiante, abre dashboard.html o elige **Crear cuent
 
 Para probar el guardado de Mi perfil y verlo reflejado en el panel, abre ambas páginas desde un mismo servidor estático local. Al abrir archivos HTML directamente, cada navegador decide cómo aislar el almacenamiento de esos archivos.
 
+### Probar y añadir lecciones
+
+Sirve la carpeta del proyecto por HTTP, por ejemplo con Live Server o con `python -m http.server 4174 --bind 127.0.0.1`. Abre `/pages/modulos/fundamentos-tic.html` desde ese servidor. La primera lección desbloquea «Impacto y acceso a las TIC». Cada lección otorga 10 puntos la primera vez que se completa en ese navegador.
+
+Los ocho módulos usan `pages/lecciones/leccion.html?id=…`. El catálogo define el título y el orden de cada lección. El reproductor descarga el JSON de la lección elegida al abrirla.
+
+1. Crea `content/lecciones/<id-del-modulo>/<id-de-la-leccion>.json`. Los dos archivos de `fundamentos-tic` sirven de ejemplo. La propiedad `steps` contiene los pasos en orden. Usa `reading` para leer, `choice` para elegir una respuesta, `order` para ordenar y `match` para asociar. Cada actividad incluye su solución y una explicación.
+2. En `js/dashboard-data.js`, añade ese `id` a la entrada correspondiente de `lessons`. El identificador debe ser único y estable porque también identifica el progreso guardado. Las entradas que solo tienen título aparecen en la ruta como lecciones en preparación.
+3. Ejecuta `node scripts/check-site.cjs --sync-catalog` para actualizar la versión del catálogo y validar los archivos. La ruta y el reproductor usan el mismo orden para desbloquear la siguiente lección.
+
 ## Estructura
 
 - index.html: contenido y estructura semántica de la página.
@@ -31,7 +41,7 @@ Para probar el guardado de Mi perfil y verlo reflejado en el panel, abre ambas p
 - js/profile-data.js: catálogo de avatares y almacenamiento de preferencias del perfil.
 - pages/ayuda.html y css/help.css: guía de uso y espacio para los contactos oficiales de soporte.
 - pages/: secciones del panel y destinos alternativos para chatbot y notificaciones.
-- pages/modulos/: una página provisional por cada módulo del catálogo académico.
+- pages/modulos/: rutas de aprendizaje de los ocho módulos.
 - css/pending.css: presentación adaptable de las páginas provisionales.
 - assets/icons/pending.svg: icono compartido de las páginas pendientes.
 - assets/images/mascota.webp: ilustración de la mascota.
