@@ -7,7 +7,7 @@
   <title>Pensamiento Computacional y Resolución de Problemas | Soin</title>
   <link rel="icon" href="../../assets/icons/favicon.ico" sizes="any">
   <link rel="stylesheet" href="../../css/dashboard.css?v=5">
-  <link rel="stylesheet" href="../../css/pending.css?v=2">
+  <link rel="stylesheet" href="../../css/lesson.css?v=2">
   <script src="../../js/dashboard-data.js?v=6e3032332586" defer></script>
   <script src="../../js/profile-data.js" defer></script>
   <script src="../../js/student-layout.js" defer></script>
@@ -15,16 +15,42 @@
 <body data-student-section="modules">
   <div class="dashboard-shell">
     <div class="workspace">
-      <!-- Espacio reservado para el diseño de esta página. -->
-      <main class="pending-main">
-        <section class="pending-card" aria-labelledby="page-title">
-          <div class="pending-icon" aria-hidden="true">
-            <img src="../../assets/icons/pending.svg" alt="">
-          </div>
-          <p class="pending-label">En preparación</p>
+      <main class="lesson-page">
+        <a class="lesson-back" href="../../dashboard.html#modules-title" data-destination="modules">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg> Todos los módulos
+        </a>
+        <header class="course-hero" aria-labelledby="page-title">
+          <img class="course-hero-art" src="../../assets/images/modulos/pensamiento-computacional.jpg" alt="" width="1672" height="941" fetchpriority="high">
+          <p class="lesson-overline">Módulo 2</p>
           <h1 id="page-title">Pensamiento Computacional y Resolución de Problemas</h1>
-          <p class="pending-message">Esta página todavía no está terminada.</p>
-          <a class="pending-back" href="../../dashboard.html"><span aria-hidden="true">←</span> Volver al inicio</a>
+          <p>Pasa de describir un problema a proponer un algoritmo, programarlo y comprobarlo. Usa lógica, conjuntos y sistemas numéricos antes de construir un clasificador de tickets.</p>
+          <a class="lesson-button lesson-button-light" href="#ruta">
+            <span>Ver la ruta</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </header>
+        <section class="lesson-section" id="ruta" aria-labelledby="course-route-title">
+          <div class="lesson-section-heading">
+            <h2 id="course-route-title">Ruta del módulo</h2>
+            <div class="course-progress">
+              <progress value="0" max="10" aria-label="Progreso del módulo"></progress>
+              <span>0 de 10 lecciones completadas</span>
+              <span>Lecciones en preparación</span>
+            </div>
+          </div>
+          <div class="lesson-card course-route-card">
+            <ol class="course-route" role="list">
+              <li><strong>Descomponer un problema</strong></li>
+              <li><strong>Proposiciones y tablas de verdad</strong></li>
+              <li><strong>Conjuntos para organizar incidencias</strong></li>
+              <li><strong>Binario, decimal, octal y hexadecimal</strong></li>
+              <li><strong>Diagramas de flujo y pseudocódigo</strong></li>
+              <li><strong>Programar condiciones y repeticiones</strong></li>
+              <li><strong>Listas, matrices y objetos</strong></li>
+              <li><strong>Casos de prueba y depuración</strong></li>
+              <li><strong>Interfaces con validación y accesibilidad</strong></li>
+              <li><strong>Proyecto de clasificación de tickets</strong></li>
+            </ol>
+          </div>
         </section>
       </main>
     </div>
