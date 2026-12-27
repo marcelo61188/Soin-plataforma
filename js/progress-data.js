@@ -7,6 +7,30 @@
     { target: 30, name: 'Constancia técnica', icon: 'trophy' }
   ];
 
+  const firstLessonKey = 'vufox.lesson.fundamentos-tic.de-las-primeras-computadoras-a-la-nube';
+  const firstLesson = {
+    moduleId: 'fundamentos-tic',
+    title: 'De las primeras computadoras a la nube',
+    lessonCount: 10,
+    points: 10,
+    isComplete() {
+      try {
+        return localStorage.getItem(firstLessonKey) === 'complete';
+      } catch {
+        return false;
+      }
+    },
+    complete() {
+      try {
+        // Los puntos se derivan de una marca única de finalización.
+        localStorage.setItem(firstLessonKey, 'complete');
+        return true;
+      } catch {
+        return false;
+      }
+    }
+  };
+
   function count(value) {
     return Number.isSafeInteger(value) && value >= 0 ? value : null;
   }
@@ -23,8 +47,11 @@
 
   // Un recuento ausente representa información pendiente. Cero es un valor válido.
   function summarize(moduleProgress) {
+    const localCount = moduleProgress == null ? Number(firstLesson.isComplete()) : null;
     const modules = window.VUFOX_MODULES.map((module) => {
-      const data = moduleProgress?.[module.id];
+      const data = localCount !== null && module.id === firstLesson.moduleId
+        ? { lessonCount: firstLesson.lessonCount, completedCount: localCount }
+        : moduleProgress?.[module.id];
       const total = count(data?.lessonCount);
       const recorded = count(data?.completedCount);
       const completed = total === 0 ? 0 : total !== null && recorded !== null
@@ -36,7 +63,7 @@
       };
     });
     const total = aggregate(modules, 'total');
-    const completed = aggregate(modules, 'completed');
+    const completed = localCount ?? aggregate(modules, 'completed');
     const achievements = milestones.map((milestone) => ({
       ...milestone,
       earned: completed !== null && completed >= milestone.target
@@ -59,5 +86,5 @@
     return value === 1 ? '1 lección' : value + ' lecciones';
   }
 
-  window.SoinProgress = { count, summarize, describeModule, formatLessons };
+  window.SoinProgress = { count, summarize, describeModule, formatLessons, firstLesson };
 })();

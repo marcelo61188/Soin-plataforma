@@ -4,6 +4,7 @@
   const badgeTemplate = document.getElementById('badge-template');
   const moduleList = document.getElementById('module-progress-list');
   const moduleTemplate = document.getElementById('module-progress-template');
+  let currentContext;
 
   // Tanto las insignias como el avance por módulo se derivan de los datos del panel.
   function renderBadge(milestone, completed, nextAchievement) {
@@ -38,6 +39,7 @@
 
   // La integración puede volver a llamar a render al recibir los datos del estudiante.
   function render(context) {
+    currentContext = context;
     const { modules, completed, achievements, earnedCount, nextAchievement } = summarize(context?.moduleProgress);
     document.getElementById('earned-total').textContent = earnedCount === null ? '—' : earnedCount + ' de ' + achievements.length;
     document.getElementById('achievements-status').textContent = completed === null
@@ -49,4 +51,7 @@
 
   window.SoinAchievements = { render };
   render(window.VufoxDashboardContext);
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) render(currentContext);
+  });
 })();
