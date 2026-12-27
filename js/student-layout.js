@@ -36,7 +36,6 @@
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11a8 8 0 0 1-8 8H8l-5 3v-6a8 8 0 1 1 18-5zM8 11h.01m4 0h.01m4 0h.01"/></symbol>
     <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c-5 0-8-3-8-8 0-4 3-7 6-10 0 4 2 5 3 6 2-2 3-5 3-8 3 4 5 8 5 12 0 5-4 8-9 8z"/></symbol>
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   </svg>
   `));
   workspace.before(layoutFragment(`
@@ -51,8 +50,8 @@
         <a class="nav-item" href="./dashboard.html" data-destination="home" data-section="home"><svg class="icon"><use href="#i-home"/></svg>Inicio</a>
         <a class="nav-item" href="./dashboard.html#modules-title" data-destination="modules" data-section="modules"><svg class="icon"><use href="#i-book"/></svg>Módulos</a>
         <a class="nav-item" href="./pages/mis-logros.html" data-destination="achievements" data-section="achievements"><svg class="icon"><use href="#i-trophy"/></svg>Mis logros</a>
-        <a class="nav-item" href="./pages/chatbot.html" data-destination="chatbot" data-section="chatbot" data-panel="chatbot-panel" aria-haspopup="dialog" aria-controls="chatbot-panel"><svg class="icon"><use href="#i-chat"/></svg>Chatbot</a>
-        <a class="nav-item" href="./pages/notificaciones.html" data-destination="notifications" data-section="notifications" data-panel="notifications-panel" aria-haspopup="dialog" aria-controls="notifications-panel"><svg class="icon"><use href="#i-bell"/></svg>Notificaciones</a>
+        <button class="nav-item" type="button" data-destination="chatbot" data-panel="chatbot-panel" aria-haspopup="dialog" aria-controls="chatbot-panel"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Chatbot</button>
+        <button class="nav-item" type="button" data-destination="notifications" data-panel="notifications-panel" aria-haspopup="dialog" aria-controls="notifications-panel"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>Notificaciones</button>
         <a class="nav-item" href="./pages/mi-perfil.html" data-destination="profile" data-section="profile"><svg class="icon"><use href="#i-user"/></svg>Mi perfil</a>
         <a class="nav-item" href="./pages/ayuda.html" data-destination="help" data-section="help"><svg class="icon"><use href="#i-help"/></svg>Ayuda</a>
       </nav>
@@ -70,7 +69,7 @@
           <nav class="breadcrumb" aria-label="Ubicación actual"><a href="./dashboard.html">Inicio</a><span aria-hidden="true">/</span><strong aria-current="page"></strong></nav>
         </div>
         <div class="header-actions">
-          <a class="icon-button notification-button" href="./pages/notificaciones.html" data-destination="notifications" data-panel="notifications-panel" aria-label="Notificaciones" aria-haspopup="dialog" aria-controls="notifications-panel"><svg class="icon"><use href="#i-bell"/></svg></a>
+          <button class="icon-button notification-button" type="button" data-destination="notifications" data-panel="notifications-panel" aria-label="Notificaciones" aria-haspopup="dialog" aria-controls="notifications-panel"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></button>
           <div class="account">
             <button class="account-toggle" type="button" aria-expanded="false" aria-controls="account-menu">
               <span class="avatar avatar-art" id="account-avatar" data-avatar="fox" aria-hidden="true"></span>
@@ -191,6 +190,11 @@
     }
   });
 
+  function restorePanelFocus(trigger) {
+    const focusTarget = mobileLayout.matches && trigger.closest('.sidebar') ? menuToggle : trigger;
+    focusTarget.focus();
+  }
+
   // Los paneles usan diálogos nativos para mantener el foco dentro al abrirse.
   document.querySelectorAll('.side-panel').forEach((panel) => {
     panel.querySelector('[data-close-panel]').addEventListener('click', () => panel.close());
@@ -202,21 +206,22 @@
     });
     panel.addEventListener('close', () => {
       document.body.classList.remove('panel-open');
-      if (panelTrigger) {
-        const focusTarget = mobileLayout.matches && panelTrigger.closest('.sidebar') ? menuToggle : panelTrigger;
-        focusTarget.focus();
-      }
+      if (panelTrigger) restorePanelFocus(panelTrigger);
       panelTrigger = null;
     });
   });
 
   function openSidePanel(trigger) {
     const panel = document.getElementById(trigger.dataset.panel);
-    if (!panel || typeof panel.showModal !== 'function') return false;
+    // Los navegadores sin soporte para diálogos muestran el mismo aviso.
+    if (typeof panel.showModal !== 'function') {
+      window.alert(panel.querySelector('.panel-empty p').textContent);
+      restorePanelFocus(trigger);
+      return;
+    }
     panelTrigger = trigger;
     panel.showModal();
     document.body.classList.add('panel-open');
-    return true;
   }
 
   // La navegación usa enlaces reales. Una integración futura puede cancelar
@@ -229,7 +234,7 @@
       detail: {
         destination,
         moduleId,
-        href: trigger.href,
+        href: trigger.href ?? null,
         nextLesson: destination === 'continue' ? accountContext.nextLesson ?? null : null
       }
     });
@@ -245,8 +250,7 @@
       event.preventDefault();
       return;
     }
-    // Si el navegador no admite diálogos, el enlace abre la página provisional.
-    if (trigger.dataset.panel && openSidePanel(trigger)) event.preventDefault();
+    if (trigger.dataset.panel) openSidePanel(trigger);
   });
 
   window.SoinStudentLayout = { renderAccount };
