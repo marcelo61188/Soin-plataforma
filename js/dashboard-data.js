@@ -25,6 +25,12 @@ window.VUFOX_MODULES = [
     description: 'Instalación, configuración y solución de errores de software.'
   },
   {
+    id: 'electricidad-electronica',
+    title: 'Fundamentos básicos de Electricidad y electrónica',
+    icon: 'spark',
+    description: 'Magnitudes eléctricas, componentes y principios de los circuitos.'
+  },
+  {
     id: 'mantenimiento',
     title: 'Mantenimiento preventivo y correctivo',
     icon: 'tool',

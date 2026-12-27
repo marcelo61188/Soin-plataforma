@@ -25,6 +25,7 @@
 
   // Cada tarjeta puede solicitar su destino cuando exista la sección del módulo.
   function renderModules(modules) {
+    document.getElementById('module-count').textContent = modules.length;
     grid.replaceChildren();
     modules.forEach((module) => {
       const card = element('a', 'module-card');
