@@ -1,0 +1,101 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Caso de la biblioteca",
+      "intro": "La biblioteca quiere publicar guías aprobadas para el curso. Algunos estudiantes tienen una conexión lenta y solo necesitan consultar los archivos.",
+      "concepts": [
+        {
+          "label": "Equipo y software",
+          "text": "Elige un escáner compatible con el sistema y una aplicación que exporte a PDF. Confirma que hay espacio para los archivos."
+        },
+        {
+          "label": "Responsables",
+          "text": "La biblioteca verifica la autorización, el equipo digitaliza y revisa el archivo, y la persona responsable publica con los permisos adecuados."
+        },
+        {
+          "label": "Acceso",
+          "text": "Una versión descargable y liviana ayuda cuando la conexión es irregular. Revisa que el texto siga legible después de exportar."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "label": "Práctica · Ordenamiento",
+      "title": "Organiza la publicación de una guía",
+      "intro": "Ordena desde la selección del material hasta la prueba de acceso.",
+      "options": [
+        "Asignar lectura al curso",
+        "Probar con una cuenta de estudiante",
+        "Comprobar la autorización del material",
+        "Digitalizar y revisar la legibilidad"
+      ],
+      "answer": [
+        "Comprobar la autorización del material",
+        "Digitalizar y revisar la legibilidad",
+        "Asignar lectura al curso",
+        "Probar con una cuenta de estudiante"
+      ],
+      "explanation": "Primero comprueba que puedes compartir el material. Después prepara y revisa la copia, asigna permisos y valida lo que verá el curso."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Prueba del servicio",
+      "title": "Sigue el recorrido desde el escáner hasta el estudiante",
+      "intro": "Prueba con un documento autorizado antes de difundir el enlace. Registra qué probaste, qué falló y qué cambió tras corregirlo.",
+      "concepts": [
+        {
+          "label": "Archivo",
+          "text": "Abre el PDF guardado desde la carpeta de destino. Revisa que el documento esté completo y que el texto se pueda leer."
+        },
+        {
+          "label": "Permisos",
+          "text": "Comprueba que una cuenta de estudiante autorizada puede abrir la guía con permiso de lectura y que los archivos internos siguen restringidos."
+        },
+        {
+          "label": "Conexión",
+          "text": "Prueba la descarga con una conexión parecida a la que usa el curso y confirma que el archivo abre después de descargarlo."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Control de acceso",
+      "title": "La guía abre con la cuenta administradora.",
+      "intro": "¿Qué prueba verifica el acceso previsto para el curso?",
+      "options": [
+        "Abrirla otra vez con la misma cuenta desde otro navegador",
+        "Abrir el enlace con una cuenta de estudiante autorizada y comprobar que solo puede leer",
+        "Abrir el archivo local antes de compartirlo"
+      ],
+      "answer": "Abrir el enlace con una cuenta de estudiante autorizada y comprobar que solo puede leer",
+      "explanation": "La cuenta administradora tiene más permisos. La prueba con una cuenta de estudiante confirma si el enlace cumple las condiciones de acceso del curso."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Las guías tardan demasiado en descargarse.",
+      "intro": "En el aula se leen bien, pero varias personas usan datos móviles. ¿Qué ajuste atiende el problema y permite validar el resultado?",
+      "options": [
+        "Dividir cada guía en páginas sin reducir el tamaño total y probar solo la portada",
+        "Publicar ambas versiones con el mismo nombre y probar desde la red más rápida",
+        "Exportar una copia más ligera y comprobar su descarga y legibilidad"
+      ],
+      "answer": "Exportar una copia más ligera y comprobar su descarga y legibilidad",
+      "explanation": "Un archivo más pequeño requiere transferir menos datos. Probar la descarga y leer el archivo confirma que el cambio mantiene su utilidad."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Una ficha interna aparece en la carpeta compartida.",
+      "intro": "Las guías deben seguir accesibles. ¿Qué acción corrige la exposición y confirma que el servicio sigue funcionando?",
+      "options": [
+        "Restringir el acceso a la ficha y probar con una cuenta de estudiante que la ficha esté bloqueada y las guías abran",
+        "Cambiar el nombre de la ficha y comprobar desde la cuenta administradora que las guías abren",
+        "Quitar el acceso a toda la carpeta y comprobar que la cuenta administradora aún puede consultarla"
+      ],
+      "answer": "Restringir el acceso a la ficha y probar con una cuenta de estudiante que la ficha esté bloqueada y las guías abran",
+      "explanation": "La restricción protege la ficha específica. La prueba con la cuenta de estudiante verifica tanto el bloqueo del archivo interno como el acceso a las guías."
+    }
+  ]
+}

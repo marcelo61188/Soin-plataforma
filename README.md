@@ -16,13 +16,13 @@ Para probar el guardado de Mi perfil y verlo reflejado en el panel, abre ambas p
 
 ### Probar y añadir lecciones
 
-Sirve la carpeta del proyecto por HTTP, por ejemplo con Live Server o con `python -m http.server 4174 --bind 127.0.0.1`. Abre `/pages/modulos/fundamentos-tic.html` desde ese servidor. La primera lección desbloquea «Impacto y acceso a las TIC». Cada lección otorga 10 puntos la primera vez que se completa en ese navegador.
+Sirve la carpeta del proyecto por HTTP, por ejemplo con Live Server o con `python -m http.server 4174 --bind 127.0.0.1`. Abre `/pages/modulos/fundamentos-tic.html` desde ese servidor. Fundamentos TIC tiene 10 lecciones. Al completar una por primera vez, ganas 10 puntos y se habilita la siguiente si está disponible.
 
 Cada pregunta admite un envío. El navegador conserva la respuesta enviada al recargar o volver a abrir la lección. Durante la lección solo se indica si la respuesta fue correcta. Al finalizar se muestra el resultado y se explican las respuestas incorrectas. El avance se concede al completar la lección.
 
 Los ocho módulos usan `pages/lecciones/leccion.html?id=…`. El catálogo define el título y el orden de cada lección. El reproductor descarga el JSON de la lección elegida al abrirla.
 
-1. Crea `content/lecciones/<id-del-modulo>/<id-de-la-leccion>.json`. Los dos archivos de `fundamentos-tic` sirven de ejemplo. La propiedad `steps` contiene los pasos en orden. Usa `reading` para leer, `choice` para elegir una respuesta, `order` para ordenar y `match` para asociar. Cada actividad incluye su solución y una explicación.
+1. Crea `content/lecciones/<id-del-modulo>/<id-de-la-leccion>.json`. Usa los archivos de `fundamentos-tic` como ejemplo. La propiedad `steps` contiene los pasos en orden. Usa `reading` para leer, `choice` para elegir una respuesta, `order` para ordenar y `match` para asociar. Cada actividad incluye su solución y una explicación.
 2. En `js/dashboard-data.js`, añade ese `id` a la entrada correspondiente de `lessons`. El identificador debe ser único y estable porque también identifica el progreso guardado. Las entradas que solo tienen título aparecen en la ruta como lecciones en preparación.
 3. Ejecuta `node scripts/check-site.cjs --sync-catalog` para actualizar la versión del catálogo y validar los archivos. La ruta y el reproductor usan el mismo orden para desbloquear la siguiente lección.
 
@@ -83,6 +83,23 @@ El panel y Mis logros usan los mismos datos de avance. La integración puede ent
 Cada entrada de `moduleProgress` usa el identificador del catálogo y admite `lessonCount`, `completedCount` y `durationMinutes`. Usa cero como recuento de lecciones completadas si el estudiante todavía no ha terminado ninguna en ese módulo. Si faltan recuentos, se sigue mostrando el avance de los módulos con datos y el resumen general queda pendiente.
 
 Las insignias se desbloquean con 1, 5, 15 y 30 lecciones completadas. El catálogo de insignias está en el código y se comparte entre estudiantes. Cuando se conecte la base de datos, basta con registrar una vez cada lección completada por estudiante y contar esas lecciones por módulo. Las insignias, el porcentaje general y el próximo objetivo se calculan a partir de esos recuentos.
+
+### Conectar el progreso a una base de datos
+
+`js/lesson-storage.js` separa el reproductor, las rutas y el panel del almacenamiento. Hoy usa las claves de progreso e intentos del navegador. Para activar la base de datos, carga un script que defina `window.SoinLessonAdapter` antes de `lesson-storage.js` en las páginas que lo usan. El adaptador puede devolver promesas y usa la sesión autenticada para operar sobre el estudiante actual.
+
+| Método del adaptador | Resultado |
+| --- | --- |
+| `listCompletions()` | Lista de objetos `{ lessonId, completedAt }` del estudiante. |
+| `complete({ moduleId, lessonId })` | `{ completedAt, created }`. El servidor devuelve la fecha original si la lección ya estaba completada. `created` vale `true` solo al crear el registro. |
+| `listAttempts({ moduleId, lessonId })` | Objeto con los intentos de la lección, indexados por paso desde 0. Devuelve `{}` cuando todavía no hay intentos. |
+| `recordAttempt({ moduleId, lessonId }, stepIndex, { title, values })` | Devuelve el primer intento persistido, `{ title, values }`, incluso cuando llegan dos solicitudes o se reenvía tras un error. `values` es la lista de opciones elegidas en orden. |
+
+Usa milisegundos Unix para `completedAt`. Deriva el estudiante de la sesión en el servidor y verifica que la lección y el paso existan en el catálogo publicado. El servidor debe aplicar el desbloqueo en orden y validar que se registraron las actividades obligatorias antes de marcar una lección como completada. Mantén estables los identificadores y el orden de los pasos publicados. Si cambia el significado de una actividad, usa una versión de contenido y actualiza el contrato de intentos antes de publicar.
+
+El esquema mínimo tiene dos tablas. `lesson_completions` usa la clave única `(student_id, lesson_id)` y guarda `completed_at`. `lesson_attempts` usa `(student_id, lesson_id, step_index)` y guarda el título y las opciones elegidas. Aplica la unicidad y la validación en el servidor para que los reenvíos no sumen puntos ni reemplacen el primer intento. Los puntos y las insignias se calculan con las finalizaciones. Los contenidos siguen en los JSON del sitio.
+
+Una vez configurado el adaptador, un error remoto deja el avance pendiente y permite volver a intentar. El reproductor retoma el avance remoto a partir del último intento guardado. El progreso antiguo del navegador sigue disponible en modo local. Si se quiere llevar ese progreso a una cuenta, la importación será un paso explícito de la integración.
 
 El panel y las páginas internas de `pages/` comparten el mismo encabezado y menú lateral. Para añadir una página interna, conserva los contenedores `dashboard-shell` y `workspace`. Carga `css/dashboard.css` y los scripts `dashboard-data.js`, `profile-data.js` y `student-layout.js` en ese orden. Usa `data-student-section` en `body` para marcar la opción activa y escribe el título con el formato «Nombre de página | Soin». La página de acceso usa su propio diseño.
 

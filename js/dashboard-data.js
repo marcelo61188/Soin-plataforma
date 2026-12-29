@@ -8,14 +8,14 @@ window.VUFOX_MODULES = [
     lessons: [
       { id: 'de-las-primeras-computadoras-a-la-nube', title: "De las primeras computadoras a la nube" },
       { id: 'impacto-y-acceso-a-las-tic', title: "Impacto y acceso a las TIC" },
-      { title: "Hardware y flujo de información" },
-      { title: "Software de sistema, aplicación y desarrollo" },
-      { title: "Elegir un equipo según la tarea" },
-      { title: "Archivos y administración básica" },
-      { title: "Electricidad y lógica en el equipo" },
-      { title: "Redes y recorrido de los datos" },
-      { title: "Organizar, proteger y compartir información" },
-      { title: "Caso integrador de una biblioteca escolar" }
+      { id: 'hardware-y-flujo-de-informacion', title: "Hardware y flujo de información" },
+      { id: 'software-de-sistema-aplicacion-y-desarrollo', title: "Software de sistema, aplicación y desarrollo" },
+      { id: 'elegir-un-equipo-segun-la-tarea', title: "Elegir un equipo según la tarea" },
+      { id: 'archivos-y-administracion-basica', title: "Archivos y administración básica" },
+      { id: 'electricidad-y-logica-en-el-equipo', title: "Electricidad y lógica en el equipo" },
+      { id: 'redes-y-recorrido-de-los-datos', title: "Redes y recorrido de los datos" },
+      { id: 'organizar-proteger-y-compartir-informacion', title: "Organizar, proteger y compartir información" },
+      { id: 'caso-integrador-de-una-biblioteca-escolar', title: "Caso integrador de una biblioteca escolar" }
     ]
   },
   {

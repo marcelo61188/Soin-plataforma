@@ -78,14 +78,19 @@ for (const file of internalPages) {
   const catalogIndex = names.indexOf('dashboard-data.js');
   assert(catalogIndex >= 0 && catalogIndex === names.lastIndexOf('dashboard-data.js'), file + ' debe cargar el catálogo una vez');
   assert(sources[catalogIndex].endsWith('?v=' + version), file + ' tiene una versión anterior del catálogo. Ejecuta la revisión con --sync-catalog');
-  for (const consumer of ['profile-data.js', 'progress-data.js', 'profile.js', 'dashboard.js', 'achievements.js', 'lesson-player.js', 'lesson-route.js']) {
+  for (const consumer of ['profile-data.js', 'lesson-storage.js', 'progress-data.js', 'profile.js', 'dashboard.js', 'achievements.js', 'lesson-player.js', 'lesson-route.js']) {
     const consumerIndex = names.indexOf(consumer);
     assert(consumerIndex === -1 || consumerIndex > catalogIndex, file + ' carga ' + consumer + ' antes del catálogo');
   }
+  const progressIndex = names.indexOf('progress-data.js');
+  const storageIndex = names.indexOf('lesson-storage.js');
+  assert(progressIndex < 0 || (storageIndex >= 0 && storageIndex < progressIndex), file + ' debe cargar el almacenamiento antes del progreso');
 }
 
 // Las fichas, el avance y el perfil toman sus módulos del mismo catálogo.
-vm.runInContext(read('js/progress-data.js'), context, { filename: 'js/progress-data.js' });
+for (const file of ['js/lesson-storage.js', 'js/progress-data.js']) {
+  vm.runInContext(read(file), context, { filename: file });
+}
 const catalogIds = modules.map(({ id }) => id);
 const modulePages = pageFiles(path.join('pages', 'modulos'));
 const pageIds = modulePages.map((file) => path.basename(file, '.html'));

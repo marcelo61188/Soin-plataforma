@@ -1,6 +1,6 @@
 (() => {
   // Referencias de la interfaz y datos disponibles para esta vista.
-  const { count, summarize, describeModule, formatLessons, nextLesson, playerPath } = window.SoinProgress;
+  const { count, summarize, describeModule, formatLessons, nextLesson, playerPath, observe } = window.SoinProgress;
   const grid = document.getElementById('module-grid');
   const svgNS = 'http://www.w3.org/2000/svg';
   let currentContext = {};
@@ -112,9 +112,6 @@
   document.getElementById('registration-preview').hidden = !preview;
 
   window.VufoxDashboard = { render };
-  render(window.VufoxDashboardContext);
-  window.addEventListener('pageshow', (event) => {
-    if (event.persisted) render(currentContext);
-  });
-  window.addEventListener('storage', () => render(currentContext));
+  currentContext = window.VufoxDashboardContext;
+  observe(() => render(currentContext));
 })();

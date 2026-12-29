@@ -1,5 +1,5 @@
 (() => {
-  const { summarize, describeModule, formatLessons } = window.SoinProgress;
+  const { summarize, describeModule, formatLessons, observe } = window.SoinProgress;
   const badgeList = document.getElementById('badge-list');
   const badgeTemplate = document.getElementById('badge-template');
   const moduleList = document.getElementById('module-progress-list');
@@ -50,8 +50,6 @@
   }
 
   window.SoinAchievements = { render };
-  render(window.VufoxDashboardContext);
-  window.addEventListener('pageshow', (event) => {
-    if (event.persisted) render(currentContext);
-  });
+  currentContext = window.VufoxDashboardContext;
+  observe(() => render(currentContext));
 })();

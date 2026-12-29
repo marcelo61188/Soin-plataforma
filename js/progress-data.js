@@ -8,33 +8,47 @@
   ];
 
   const pointsPerLesson = 10;
+  const { adapter, isLocal } = window.SoinLessonStorage;
+  let completions;
+  let loading;
 
-  function completionKey(module, lesson) {
-    return 'vufox.lesson.' + module.id + '.' + lesson.id;
+  async function refresh() {
+    if (loading) return loading;
+    loading = Promise.resolve().then(async () => {
+      const rows = await adapter.listCompletions();
+      completions = new Map(rows.map(({ lessonId, completedAt }) => [lessonId, completedAt]));
+    }).catch((error) => {
+      completions = undefined;
+      throw error;
+    }).finally(() => { loading = undefined; });
+    return loading;
   }
 
   function completedAt(module, lesson) {
-    if (!lesson.id) return null;
-    try {
-      const value = localStorage.getItem(completionKey(module, lesson));
-      if (value === 'complete') return 0; // La primera versión guardaba la marca sin fecha.
-      return Number(value) > 0 ? Number(value) : null;
-    } catch {
-      return null;
-    }
+    return completions?.get(lesson.id) ?? null;
   }
 
-  function complete(module, lesson) {
-    if (completedAt(module, lesson) !== null) return true;
-    try {
-      localStorage.setItem(completionKey(module, lesson), String(Date.now()));
-      return true;
-    } catch {
-      return false;
+  async function complete(module, lesson) {
+    const result = await adapter.complete({ moduleId: module.id, lessonId: lesson.id });
+    completions.set(lesson.id, result.completedAt);
+    return result;
+  }
+
+  function observe(render) {
+    function update() {
+      refresh().then(() => render(true), () => render(false));
+    }
+    update();
+    window.addEventListener('pageshow', (event) => { if (event.persisted) update(); });
+    if (isLocal) {
+      window.addEventListener('storage', (event) => {
+        if (event.key === null || event.key.startsWith('vufox.lesson.')) update();
+      });
     }
   }
 
   function nextLesson(module) {
+    if (!completions) return null;
     const next = module.lessons.find((lesson) => completedAt(module, lesson) === null);
     return next?.id ? next : null;
   }
@@ -61,7 +75,7 @@
   function summarize(moduleProgress) {
     const modules = window.VUFOX_MODULES.map((module) => {
       const data = moduleProgress == null
-        ? { lessonCount: module.lessons.length, completedCount: module.lessons.filter((lesson) => completedAt(module, lesson) !== null).length }
+        ? { lessonCount: module.lessons.length, completedCount: completions && module.lessons.filter((lesson) => completedAt(module, lesson) !== null).length }
         : moduleProgress?.[module.id];
       const total = count(data?.lessonCount);
       const recorded = count(data?.completedCount);
@@ -97,5 +111,5 @@
     return value === 1 ? '1 lección' : value + ' lecciones';
   }
 
-  window.SoinProgress = { count, summarize, describeModule, formatLessons, pointsPerLesson, completedAt, complete, nextLesson, playerPath };
+  window.SoinProgress = { count, summarize, describeModule, formatLessons, pointsPerLesson, completedAt, complete, nextLesson, playerPath, refresh, observe };
 })();

@@ -1,0 +1,103 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Requisitos",
+      "intro": "Para elegir un equipo, empieza por las condiciones de uso. Detecta qué requisito puede impedir la tarea aunque el resto del equipo sea adecuado.",
+      "concepts": [
+        {
+          "label": "Aula",
+          "text": "Para trabajar lejos de una toma, importa la autonomía. En el aula también cuentan la accesibilidad y la facilidad de mantenimiento."
+        },
+        {
+          "label": "Edición",
+          "text": "La RAM mantiene los datos en uso y el almacenamiento guarda proyectos. Un SSD con mucho espacio no sustituye la RAM que exige el programa."
+        },
+        {
+          "label": "Industria",
+          "text": "Si hay polvo o vibraciones, consulta la ficha para saber si el equipo está diseñado para esas condiciones."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Cuello de botella",
+      "title": "El programa necesita 8 GB de RAM y 40 GB libres.",
+      "intro": "El equipo tiene 4 GB de RAM y 500 GB libres en el SSD. ¿Qué mejora atiende el requisito que falta?",
+      "options": [
+        "Cambiar a un SSD con más espacio libre",
+        "Aumentar la memoria RAM a 8 GB como mínimo",
+        "Añadir un adaptador de red"
+      ],
+      "answer": "Aumentar la memoria RAM a 8 GB como mínimo",
+      "explanation": "El espacio libre ya supera los 40 GB. El recurso por debajo del mínimo es la RAM."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Comparar fichas",
+      "title": "Incluye accesorios y mantenimiento en la decisión",
+      "intro": "Dos equipos con el mismo procesador pueden servir para trabajos distintos. Compara los requisitos uno por uno.",
+      "concepts": [
+        {
+          "label": "Puertos",
+          "text": "Comprueba que el puerto, el cable y el adaptador permiten la función requerida. Un adaptador de carga no necesariamente transmite datos o video."
+        },
+        {
+          "label": "Costo total",
+          "text": "Considera el precio del equipo, los adaptadores que necesita y lo fácil que será conseguir repuestos o repararlo."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Vincula la tarea con su criterio de compra",
+      "options": [
+        "Salida de video compatible",
+        "Autonomía de la batería",
+        "Espacio de almacenamiento"
+      ],
+      "matches": [
+        {
+          "prompt": "Usar el equipo dos horas lejos de una toma",
+          "answer": "Autonomía de la batería"
+        },
+        {
+          "prompt": "Conservar proyectos de video grandes",
+          "answer": "Espacio de almacenamiento"
+        },
+        {
+          "prompt": "Conectar el proyector que ya tiene el aula",
+          "answer": "Salida de video compatible"
+        }
+      ],
+      "explanation": "Trabajar sin toma depende de la batería. Guardar proyectos exige espacio y conectar el proyector exige una salida de video compatible."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Los portátiles solo tienen USB-C y el lector tiene USB-A.",
+      "intro": "¿Qué comprobación reduce el riesgo de comprar un lector que el curso no pueda usar?",
+      "options": [
+        "Confirmar que el adaptador USB-C a USB-A admite carga",
+        "Confirmar que el lector cabe junto al portátil",
+        "Probar una conexión USB-C a USB-A que transmita datos con el lector"
+      ],
+      "answer": "Probar una conexión USB-C a USB-A que transmita datos con el lector",
+      "explanation": "El lector necesita intercambiar datos. La forma del conector y la capacidad de carga no bastan para confirmar esa función."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Dos portátiles cuestan lo mismo y tienen el mismo procesador.",
+      "intro": "El A tiene 8 GB de RAM, 1 TB libre y HDMI. El B tiene 16 GB de RAM, 200 GB libres y salida de video USB-C. La tarea exige 16 GB de RAM, 100 GB libres y un proyector HDMI. ¿Qué opción cumple si el adaptador de video ya está probado?",
+      "options": [
+        "El B con el adaptador de video a HDMI",
+        "El A usando HDMI directo",
+        "El A con una unidad externa de almacenamiento"
+      ],
+      "answer": "El B con el adaptador de video a HDMI",
+      "explanation": "El B cumple los requisitos de memoria y espacio. El adaptador probado resuelve la salida de video. El A sigue por debajo de la RAM requerida."
+    }
+  ]
+}
