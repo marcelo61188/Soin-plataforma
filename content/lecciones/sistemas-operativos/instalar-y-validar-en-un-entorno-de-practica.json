@@ -1,0 +1,99 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Preparar la máquina virtual",
+      "intro": "Usa el entorno de laboratorio asignado. Identifica los recursos y el disco virtual antes de iniciar la práctica.",
+      "concepts": [
+        {
+          "label": "Recursos",
+          "text": "Comprueba CPU, RAM y espacio asignado frente a los requisitos del sistema."
+        },
+        {
+          "label": "Medio y destino",
+          "text": "Distingue el medio oficial que inicia el asistente del disco virtual en el que quedará el sistema."
+        },
+        {
+          "label": "Recuperación",
+          "text": "Una instantánea permite volver a un estado previo de la máquina virtual cuando la plataforma lo admite."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "label": "Práctica · Ordenamiento",
+      "title": "Ordena la práctica de despliegue",
+      "intro": "El objetivo es entregar una máquina virtual que cumpla la tarea prevista.",
+      "options": [
+        "Iniciar desde el sistema instalado",
+        "Registrar la prueba de uso",
+        "Preparar el entorno virtual",
+        "Instalar en el destino previsto"
+      ],
+      "answer": [
+        "Preparar el entorno virtual",
+        "Instalar en el destino previsto",
+        "Iniciar desde el sistema instalado",
+        "Registrar la prueba de uso"
+      ],
+      "explanation": "Primero se prepara el entorno. La validación de las tareas se hace después de arrancar desde el sistema instalado."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Pruebas posteriores",
+      "title": "Comprueba el uso real después del arranque",
+      "intro": "Llegar al escritorio indica que el sistema inició. Aún falta verificar que permite trabajar.",
+      "concepts": [
+        {
+          "label": "Inicio",
+          "text": "Verifica que el sistema arranca sin volver al asistente de instalación."
+        },
+        {
+          "label": "Configuración",
+          "text": "Revisa la cuenta prevista, los dispositivos de práctica, el espacio, la fecha y la conexión si la actividad la necesita."
+        },
+        {
+          "label": "Uso",
+          "text": "Ejecuta la tarea habitual y registra qué funcionó con esa versión."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Llegar al escritorio todavía deja pendientes las pruebas de uso.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Verdadero",
+      "explanation": "El arranque no prueba que funcionen todas las aplicaciones, periféricos o permisos que necesita la persona usuaria."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "La máquina virtual acaba de instalar el sistema y vuelve al asistente.",
+      "intro": "¿Qué revisas primero en la configuración del laboratorio?",
+      "options": [
+        "Si todavía inicia desde el medio de instalación",
+        "Si la cuenta tiene una imagen de perfil",
+        "Si el disco está casi lleno por informes guardados"
+      ],
+      "answer": "Si todavía inicia desde el medio de instalación",
+      "explanation": "Un medio aún montado o priorizado puede iniciar otra vez el asistente en lugar del sistema instalado."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "El aula necesita entregar hojas digitalizadas.",
+      "intro": "El sistema ya inicia. ¿Qué prueba verifica el flujo completo?",
+      "options": [
+        "Abrir la aplicación y contar los menús disponibles",
+        "Consultar la lista de puertos sin usar el escáner",
+        "Escanear una muestra, guardar el archivo y volver a abrirlo"
+      ],
+      "answer": "Escanear una muestra, guardar el archivo y volver a abrirlo",
+      "explanation": "La prueba reproduce la tarea del aula y comprueba tanto la captura como el guardado y la recuperación del archivo."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Preparación de una práctica supervisada",
+      "intro": "La limpieza externa de un equipo en buen estado se realiza con autorización y según la guía del fabricante.",
+      "concepts": [
+        {
+          "label": "Preparar",
+          "text": "Guarda el trabajo. Para apagar y desconectar el equipo de práctica, sigue las indicaciones del instructor y del modelo."
+        },
+        {
+          "label": "Superficies",
+          "text": "Usa únicamente el método y el material aprobados para cada superficie. Evita aplicar líquido directamente al equipo."
+        },
+        {
+          "label": "Interrumpir",
+          "text": "Si detectas humedad dentro del equipo o daño eléctrico, detén la práctica y avisa al responsable."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "label": "Práctica · Ordenamiento",
+      "title": "Ordena la limpieza externa autorizada",
+      "intro": "El instructor confirmó que el equipo y el puesto están en condiciones de práctica.",
+      "options": [
+        "Limpiar con el material aprobado",
+        "Inspeccionar y verificar la función",
+        "Guardar el trabajo y apagar el equipo",
+        "Seguir el procedimiento de desconexión"
+      ],
+      "answer": [
+        "Guardar el trabajo y apagar el equipo",
+        "Seguir el procedimiento de desconexión",
+        "Limpiar con el material aprobado",
+        "Inspeccionar y verificar la función"
+      ],
+      "explanation": "Primero se guarda el trabajo y se prepara el equipo con el procedimiento indicado. La verificación se realiza al terminar."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Descarga electrostática y validación",
+      "title": "Distingue limpieza externa y trabajo interno",
+      "intro": "Una descarga electrostática puede afectar componentes sensibles sin que la persona la perciba.",
+      "concepts": [
+        {
+          "label": "Puesto antiestático",
+          "text": "En las demostraciones internas, observa el puesto y la protección que selecciona el instructor para el equipo."
+        },
+        {
+          "label": "Alcance",
+          "text": "La limpieza externa no exige abrir el equipo. Las intervenciones internas corresponden a personal formado y autorizado."
+        },
+        {
+          "label": "Prueba final",
+          "text": "Cuando el instructor autorice el uso, verifica la función que motivó la limpieza y registra el resultado."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Puedes aplicar líquido limpiador directamente sobre el teclado.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "El líquido puede entrar por las aberturas. Utiliza el método externo aprobado para ese modelo."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Durante la inspección ves líquido en el interior del equipo.",
+      "intro": "¿Qué haces?",
+      "options": [
+        "Detener la práctica, dejar el equipo fuera de uso y avisar al responsable",
+        "Encenderlo brevemente para comprobar si responde",
+        "Completar la limpieza externa y probarlo al final"
+      ],
+      "answer": "Detener la práctica, dejar el equipo fuera de uso y avisar al responsable",
+      "explanation": "Volver a energizar un equipo con humedad interna puede aumentar el daño y el riesgo. La revisión corresponde a personal autorizado."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Tras la limpieza autorizada, algunas teclas habían sido objeto del reporte.",
+      "intro": "¿Qué prueba muestra que el teclado está listo para la tarea?",
+      "options": [
+        "Revisar si cambió el brillo de la pantalla",
+        "Fotografiar el teclado desde el mismo ángulo",
+        "Escribir un texto de prueba que use las teclas reportadas"
+      ],
+      "answer": "Escribir un texto de prueba que use las teclas reportadas",
+      "explanation": "La prueba de escritura comprueba la función que había fallado y permite registrar el resultado."
+    }
+  ]
+}

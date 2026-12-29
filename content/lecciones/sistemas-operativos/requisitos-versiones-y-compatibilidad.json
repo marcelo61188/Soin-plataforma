@@ -1,0 +1,93 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Comparar requisitos",
+      "intro": "Antes de cambiar el sistema de un aula, compara los requisitos de cada tarea con las especificaciones del equipo.",
+      "concepts": [
+        {
+          "label": "Arquitectura",
+          "text": "Comprueba que la versión disponible admita la arquitectura del procesador del equipo."
+        },
+        {
+          "label": "Recursos",
+          "text": "Compara por separado RAM y espacio libre. Revisa también los dispositivos y las funciones requeridas."
+        },
+        {
+          "label": "Versión y edición",
+          "text": "Consulta la ficha oficial para confirmar la compatibilidad y las herramientas de administración necesarias."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Detectar un requisito faltante",
+      "title": "El editor exige 8 GB de RAM y 40 GB libres.",
+      "intro": "El equipo tiene 4 GB de RAM y 200 GB libres. ¿Qué dato impide darlo por compatible?",
+      "options": [
+        "El espacio libre en la unidad",
+        "La cantidad de memoria RAM",
+        "El número de archivos guardados"
+      ],
+      "answer": "La cantidad de memoria RAM",
+      "explanation": "El disco supera el mínimo de espacio, pero el equipo tiene menos RAM de la requerida."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Prueba piloto",
+      "title": "Prueba la tarea que importa",
+      "intro": "Dos equipos pueden cumplir los mínimos y rendir de forma distinta. Haz la misma tarea en ambos y registra el resultado.",
+      "concepts": [
+        {
+          "label": "Aplicaciones",
+          "text": "Comprueba la edición, formatos y funciones que se usan en clase."
+        },
+        {
+          "label": "Periféricos",
+          "text": "Verifica compatibilidad de los controladores para el modelo y la versión del sistema."
+        },
+        {
+          "label": "Comparación",
+          "text": "Usa el mismo archivo y las mismas opciones. Registra si la tarea se completa y cuánto tarda."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Una impresora que funciona en el sistema actual merece una prueba cuando cambias de versión.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Verdadero",
+      "explanation": "La versión nueva puede requerir otro controlador. La prueba confirma si el flujo de impresión sigue disponible."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "El programa del aula no admite la arquitectura del equipo.",
+      "intro": "¿Qué decisión permite evaluar la instalación con evidencia?",
+      "options": [
+        "Cambiar el nombre del instalador para que coincida con el modelo",
+        "Instalarlo y aumentar la RAM si no abre",
+        "Buscar una versión compatible o evaluar otro equipo"
+      ],
+      "answer": "Buscar una versión compatible o evaluar otro equipo",
+      "explanation": "La RAM adicional no cambia la arquitectura. Hace falta una versión compatible o un equipo que cumpla el requisito."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Dos portátiles cumplen los mínimos del editor de video.",
+      "intro": "¿Qué prueba permite comparar cuál conviene para el aula?",
+      "options": [
+        "Editar y exportar el mismo video con los mismos ajustes",
+        "Abrir archivos de tamaños distintos para ahorrar tiempo",
+        "Comparar solo el tiempo de encendido en cada portátil"
+      ],
+      "answer": "Editar y exportar el mismo video con los mismos ajustes",
+      "explanation": "La misma carga permite comparar el rendimiento en la tarea real y descubrir problemas que no aparecen al encender."
+    }
+  ]
+}

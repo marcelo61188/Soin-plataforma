@@ -16,7 +16,7 @@ Para probar el guardado de Mi perfil y verlo reflejado en el panel, abre ambas p
 
 ### Probar y añadir lecciones
 
-Sirve la carpeta del proyecto por HTTP, por ejemplo con Live Server o con `python -m http.server 4174 --bind 127.0.0.1`. Abre `/dashboard.html` y elige Fundamentos TIC, Pensamiento Computacional o Ética, Legislación y Ciudadanía Digital. Cada uno tiene 10 lecciones. Al completar una por primera vez, ganas 10 puntos y se habilita la siguiente del módulo si está disponible.
+Sirve la carpeta del proyecto por HTTP, por ejemplo con Live Server o con `python -m http.server 4174 --bind 127.0.0.1`. Abre `/dashboard.html` y elige uno de los módulos con lecciones disponibles. Al completar una por primera vez, ganas 10 puntos y se habilita la siguiente lección publicada del módulo.
 
 Cada pregunta admite un envío. El navegador conserva la respuesta enviada al recargar o volver a abrir la lección. Durante la lección solo se indica si la respuesta fue correcta. Al finalizar se muestra el resultado y se explican las respuestas incorrectas. El avance se concede al completar la lección.
 
@@ -31,6 +31,12 @@ Fuentes complementarias del Módulo 3.
 - Tipos de licencias y condiciones de atribución, adaptación y uso comercial. [Creative Commons](https://wiki.creativecommons.org/Es%3APreguntas_frecuentes)
 - Definición de datos personales, categorías especiales y minimización. [Ley Orgánica de Protección de Datos Personales de Ecuador](https://www.spdp.gob.ec/docs/normativa/lopdp/lopdp/)
 - Contraseñas, autenticación multifactor, actualizaciones y mensajes sospechosos. [CISA](https://www.cisa.gov/sites/default/files/2024-09/Secure-Our-World-4-Easy-Ways-Stay-Safe-Online-Tip-Sheet.pdf)
+
+Fuentes complementarias de Sistemas Operativos y Mantenimiento.
+
+- Comparación de NTFS, exFAT y FAT32. [Microsoft Learn](https://learn.microsoft.com/en-us/windows/win32/fileio/filesystem-functionality-comparison)
+- Verificación de respaldos y pruebas de restauración. [CISA](https://www.cisa.gov/sites/default/files/publications/protecting_your_networks_from_ransomware.pdf#page=5)
+- Limpieza externa de equipos, ventilación y descarga electrostática. [Guía de limpieza de Dell](https://www.dell.com/support/kbdoc/en-us/000133659/guidance-for-keeping-your-dell-technologies-equipment-clean), [guía de seguridad de Dell](https://www.dell.com/support/kbdoc/en-sk/000137973/safety-precautions-when-working-with-electrical-equipment?lang=en)
 
 ## Estructura
 

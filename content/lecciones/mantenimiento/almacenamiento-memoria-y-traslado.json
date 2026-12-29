@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Preservación y compatibilidad",
+      "intro": "Antes de intervenir, identifica qué puede perderse y qué cambios admite el equipo.",
+      "concepts": [
+        {
+          "label": "Unidad con alertas",
+          "text": "Los errores repetidos de lectura son una señal de riesgo. Avisa al responsable y prioriza preservar los datos antes de seguir probando."
+        },
+        {
+          "label": "RAM",
+          "text": "Para evaluar una ampliación, consulta el tipo, formato y capacidad que admite el modelo."
+        },
+        {
+          "label": "Trazabilidad",
+          "text": "Registra el activo y sus accesorios antes de trasladarlo."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Elige la decisión según la situación",
+      "options": [
+        "Preservar datos",
+        "Consultar compatibilidad",
+        "Actualizar el inventario"
+      ],
+      "matches": [
+        {
+          "prompt": "Hay errores recurrentes al leer archivos.",
+          "answer": "Preservar datos"
+        },
+        {
+          "prompt": "Se estudia una ampliación de RAM.",
+          "answer": "Consultar compatibilidad"
+        },
+        {
+          "prompt": "Se mueve una estación a otra aula.",
+          "answer": "Actualizar el inventario"
+        }
+      ],
+      "explanation": "Una alerta de disco pone en riesgo datos. Una ampliación requiere compatibilidad. Un traslado exige que el registro siga indicando dónde está el activo."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Recepción del equipo",
+      "title": "Valida el equipo en su nueva ubicación",
+      "intro": "El traslado se completa cuando el inventario refleja la ubicación y se comprueba que el equipo sirve para la tarea prevista.",
+      "concepts": [
+        {
+          "label": "Origen y destino",
+          "text": "Registra dónde estaba, a dónde va y quién recibe el equipo."
+        },
+        {
+          "label": "Accesorios y condición",
+          "text": "Documenta qué se entregó y el estado observable."
+        },
+        {
+          "label": "Prueba de uso",
+          "text": "Verifica el arranque y una tarea real desde el nuevo lugar, como imprimir una página de prueba."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Dos módulos de RAM con la misma capacidad son intercambiables en cualquier equipo.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "La capacidad es un requisito. También importan el tipo, el formato y el soporte del fabricante."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Una unidad emite alertas y contiene archivos que no tienen otra copia.",
+      "intro": "¿Cuál es la prioridad antes de hacer cambios?",
+      "options": [
+        "Ejecutar pruebas repetidas para contar los fallos",
+        "Avisar al responsable y acordar cómo preservar los archivos",
+        "Instalar otro sistema operativo para descartar un error de software"
+      ],
+      "answer": "Avisar al responsable y acordar cómo preservar los archivos",
+      "explanation": "La unidad puede empeorar. El siguiente paso debe proteger los datos y acordarse con quien está autorizado a intervenir."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "La estación de impresión de la biblioteca cambió de aula.",
+      "intro": "¿Qué evidencia completa el traslado?",
+      "options": [
+        "Probar la impresión autorizada desde la nueva aula y actualizar el registro",
+        "Anotar solo la mesa de destino y esperar al primer reporte",
+        "Encender la pantalla y dar por completo el traslado"
+      ],
+      "answer": "Probar la impresión autorizada desde la nueva aula y actualizar el registro",
+      "explanation": "La prueba confirma el servicio en su nueva ubicación y el registro permite localizar el equipo y sus accesorios."
+    }
+  ]
+}

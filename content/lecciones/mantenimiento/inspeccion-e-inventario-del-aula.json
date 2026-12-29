@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Estado inicial e identificación",
+      "intro": "Antes de revisar un equipo, registra de cuál se trata y qué puedes observar en el puesto.",
+      "concepts": [
+        {
+          "label": "Inventario",
+          "text": "Anota el código de activo, ubicación, modelo, accesorios y condición observable."
+        },
+        {
+          "label": "Entorno",
+          "text": "Comprueba visualmente que el área esté seca y estable y que las rejillas tengan espacio libre."
+        },
+        {
+          "label": "Riesgo visible",
+          "text": "Si ves un cable dañado o detectas olor a quemado, detén el uso, evita tocar el componente y avisa al responsable."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Relaciona cada hallazgo con su uso",
+      "options": [
+        "Identificar el equipo",
+        "Detectar recurrencia",
+        "Detener uso y avisar"
+      ],
+      "matches": [
+        {
+          "prompt": "Código individual de activo.",
+          "answer": "Identificar el equipo"
+        },
+        {
+          "prompt": "Fechas de avisos por el mismo síntoma.",
+          "answer": "Detectar recurrencia"
+        },
+        {
+          "prompt": "Cubierta dañada en un cable de alimentación.",
+          "answer": "Detener uso y avisar"
+        }
+      ],
+      "explanation": "El código identifica el activo, las fechas muestran patrones y el daño visible merece retirar el puesto de uso y reportarlo."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Inventario y bitácora",
+      "title": "Construye evidencia que otra persona pueda usar",
+      "intro": "Un registro útil permite ubicar el activo y reconstruir lo que ocurrió sin repetir observaciones.",
+      "concepts": [
+        {
+          "label": "Inventario",
+          "text": "Responde qué equipo es, dónde está y qué accesorios tiene."
+        },
+        {
+          "label": "Bitácora",
+          "text": "Anota fecha, tarea, síntoma exacto, prioridad y quién dio seguimiento."
+        },
+        {
+          "label": "Comparación",
+          "text": "Usa la bitácora para ver si el mismo activo falla con una actividad determinada."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Un cable con el aislamiento roto es seguro si el equipo todavía enciende.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "Un encendido normal no descarta el riesgo del daño visible. Detén el uso y comunícalo al responsable."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Dos equipos son del mismo modelo y están en mesas contiguas.",
+      "intro": "Solo uno está en el ticket. ¿Qué dato compruebas para evitar intervenir el otro?",
+      "options": [
+        "El tamaño de la pantalla",
+        "El modelo que ambos comparten",
+        "El código individual de inventario"
+      ],
+      "answer": "El código individual de inventario",
+      "explanation": "El código identifica al equipo de manera individual aunque el modelo y la ubicación sean parecidos."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Hay varios avisos que solo dicen «equipo caliente».",
+      "intro": "¿Qué registro permite comprobar si se repite la misma falla?",
+      "options": [
+        "Activo, fecha, tarea y síntoma observable",
+        "Cantidad de estudiantes, pasillo y nombre del curso",
+        "Modelo de monitor y versión del editor de texto"
+      ],
+      "answer": "Activo, fecha, tarea y síntoma observable",
+      "explanation": "Con esa evidencia se pueden comparar el activo, el momento y la actividad en la que aparece el problema."
+    }
+  ]
+}

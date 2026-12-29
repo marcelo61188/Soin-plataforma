@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Prevenir o corregir",
+      "intro": "En un aula pueden convivir tareas planeadas y reparaciones. El motivo de la intervención permite distinguirlas.",
+      "concepts": [
+        {
+          "label": "Preventivo",
+          "text": "Busca reducir fallas antes de que ocurran. Incluye revisar la ventilación y comprobar los respaldos."
+        },
+        {
+          "label": "Correctivo",
+          "text": "Responde a una falla observada. Primero documenta el síntoma, luego comprueba una causa y verifica la solución."
+        },
+        {
+          "label": "Frecuencia",
+          "text": "Ajusta el calendario al uso, el polvo y el historial de cada equipo."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Clasifica las acciones de mantenimiento",
+      "options": [
+        "Prevención pasiva",
+        "Corrección",
+        "Prevención activa"
+      ],
+      "matches": [
+        {
+          "prompt": "Programar la limpieza externa aprobada.",
+          "answer": "Prevención activa"
+        },
+        {
+          "prompt": "Mantener espacio libre frente a las rejillas.",
+          "answer": "Prevención pasiva"
+        },
+        {
+          "prompt": "Sustituir un teclado cuya falla ya se comprobó.",
+          "answer": "Corrección"
+        }
+      ],
+      "explanation": "La prevención activa realiza una tarea programada. La pasiva mejora el entorno. La corrección atiende una falla existente."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Plan de revisión",
+      "title": "Usa el historial para decidir cuándo revisar",
+      "intro": "Dos aulas iguales pueden necesitar intervalos distintos. Una tiene más horas de uso y acumula polvo con mayor rapidez.",
+      "concepts": [
+        {
+          "label": "Observación",
+          "text": "Consulta el último mantenimiento y anota condiciones que puedan afectar al equipo."
+        },
+        {
+          "label": "Plan",
+          "text": "Programa acciones verificables para las condiciones del aula."
+        },
+        {
+          "label": "Resultado",
+          "text": "Registra el trabajo realizado y si el equipo cumple la tarea prevista."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "El polvo y el uso frecuente pueden justificar revisiones más seguidas.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Verdadero",
+      "explanation": "El entorno y el uso influyen en el estado del equipo. El historial ayuda a decidir la frecuencia apropiada."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Un teclado falla en dos puertos que sí funcionan con otro teclado.",
+      "intro": "La falla se confirmó. ¿Cómo clasificas su sustitución autorizada?",
+      "options": [
+        "Prevención pasiva",
+        "Mantenimiento correctivo",
+        "Revisión rutinaria de compatibilidad"
+      ],
+      "answer": "Mantenimiento correctivo",
+      "explanation": "La sustitución responde a un problema observado y comprobado, por eso corresponde al mantenimiento correctivo."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Los equipos funcionan, pero quedaron con las rejillas contra la pared.",
+      "intro": "¿Qué medida previene una falla sin sustituir componentes?",
+      "options": [
+        "Aumentar el espacio de ventilación según la guía del equipo",
+        "Registrar solo la cantidad de equipos y mantener su ubicación",
+        "Programar la sustitución de las unidades de almacenamiento"
+      ],
+      "answer": "Aumentar el espacio de ventilación según la guía del equipo",
+      "explanation": "Liberar el espacio previsto para ventilación reduce una condición de riesgo antes de que se produzca un apagado."
+    }
+  ]
+}

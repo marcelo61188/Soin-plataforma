@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Regiones y organización",
+      "intro": "Una unidad puede dividirse en regiones con fines distintos. En una práctica, identifica la región antes de modificarla.",
+      "concepts": [
+        {
+          "label": "Partición",
+          "text": "Delimita una región de una unidad. Puede destinarse al arranque, al sistema, a los datos o a la recuperación."
+        },
+        {
+          "label": "Sistema de archivos",
+          "text": "Define cómo se guardan y recuperan los archivos y sus metadatos en una región."
+        },
+        {
+          "label": "Formatear",
+          "text": "Prepara un sistema de archivos. Puede eliminar el acceso a los datos anteriores."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Identifica qué función cumple cada elemento",
+      "options": [
+        "Organizar archivos",
+        "Apoyar la recuperación",
+        "Delimitar una región"
+      ],
+      "matches": [
+        {
+          "prompt": "Partición.",
+          "answer": "Delimitar una región"
+        },
+        {
+          "prompt": "Sistema de archivos.",
+          "answer": "Organizar archivos"
+        },
+        {
+          "prompt": "Partición de recuperación.",
+          "answer": "Apoyar la recuperación"
+        }
+      ],
+      "explanation": "La partición delimita el espacio, el sistema de archivos lo organiza y una partición de recuperación puede contener recursos para recuperar el sistema."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Compatibilidad de formatos",
+      "title": "Elige un formato según el uso",
+      "intro": "Una unidad de intercambio necesita un sistema de archivos que los equipos puedan leer y escribir.",
+      "concepts": [
+        {
+          "label": "FAT32",
+          "text": "Se usa en muchos dispositivos. Un archivo individual debe ocupar menos de 4 GiB."
+        },
+        {
+          "label": "exFAT",
+          "text": "Admite archivos individuales más grandes. Comprueba que ambos equipos lo soporten."
+        },
+        {
+          "label": "NTFS y ext4",
+          "text": "Son habituales en distintas plataformas. Verifica qué puede leer y escribir cada equipo antes de elegir."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Otra partición del mismo disco sustituye un respaldo externo.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "Si el dispositivo tiene una avería física, ambas particiones pueden quedar inaccesibles."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Debes trasladar un video de 6 GiB entre dos equipos.",
+      "intro": "Los dos admiten exFAT. ¿Qué opción permite copiar el archivo completo?",
+      "options": [
+        "Una unidad FAT32 con suficiente espacio libre",
+        "Una unidad aprobada con exFAT",
+        "Cambiar la extensión del archivo antes de copiarlo"
+      ],
+      "answer": "Una unidad aprobada con exFAT",
+      "explanation": "exFAT admite el tamaño indicado. En FAT32 el límite se aplica a cada archivo, aunque la unidad tenga espacio libre."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "El instalador muestra una zona de datos y otra de recuperación.",
+      "intro": "¿Qué comprobación reduce el riesgo antes de formatear en la práctica?",
+      "options": [
+        "Elegir la región más pequeña para que el cambio sea menor",
+        "Aplicar el formato a ambas regiones para empezar de cero",
+        "Confirmar el destino de práctica y verificar el respaldo previsto"
+      ],
+      "answer": "Confirmar el destino de práctica y verificar el respaldo previsto",
+      "explanation": "Identificar la región evita alterar otra por error. Un respaldo comprobado permite recuperar los datos que deban conservarse."
+    }
+  ]
+}

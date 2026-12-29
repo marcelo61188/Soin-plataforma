@@ -1,0 +1,101 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Inventario y piloto",
+      "intro": "El aula debe adoptar una versión nueva del sistema y mantener las tareas docentes, incluida la proyección.",
+      "concepts": [
+        {
+          "label": "Inventario",
+          "text": "Registra requisitos, modelos, aplicaciones, periféricos y archivos que deben conservarse."
+        },
+        {
+          "label": "Equipo piloto",
+          "text": "Incluye un equipo entre los menos potentes que cumplen los requisitos y los dispositivos representativos."
+        },
+        {
+          "label": "Criterios",
+          "text": "Acuerda qué resultados se esperan y qué falla obliga a frenar la migración."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "label": "Práctica · Ordenamiento",
+      "title": "Organiza una migración comprobable",
+      "intro": "Ubica el respaldo, el piloto y la decisión en su orden de trabajo.",
+      "options": [
+        "Migrar el equipo piloto",
+        "Preparar respaldos y recuperación",
+        "Validar y decidir si ampliar",
+        "Inventariar requisitos y datos"
+      ],
+      "answer": [
+        "Inventariar requisitos y datos",
+        "Preparar respaldos y recuperación",
+        "Migrar el equipo piloto",
+        "Validar y decidir si ampliar"
+      ],
+      "explanation": "El inventario define qué conservar y probar. El respaldo permite recuperar la operación. El piloto aporta evidencia para la decisión."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Validar y entregar",
+      "title": "Prueba la clase en el equipo migrado",
+      "intro": "El informe del piloto debe permitir repetir la migración y explicar la decisión de seguir o detenerse.",
+      "concepts": [
+        {
+          "label": "Pruebas",
+          "text": "Comprueba arranque, acceso con cuenta estándar, conexión, proyección y las tareas académicas acordadas."
+        },
+        {
+          "label": "Comparación",
+          "text": "Mide tiempos con los mismos archivos y ajustes antes y después."
+        },
+        {
+          "label": "Entrega",
+          "text": "Anota versiones, equipos, pasos, resultados y el plan de recuperación."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Comparar tiempos",
+      "title": "El aula quiere saber si la exportación se volvió más lenta.",
+      "intro": "¿Cuál es la referencia adecuada?",
+      "options": [
+        "Usar archivos y ajustes equivalentes antes y después",
+        "Medir un archivo corto antes y uno largo después",
+        "Comparar la exportación con el tiempo de inicio de sesión"
+      ],
+      "answer": "Usar archivos y ajustes equivalentes antes y después",
+      "explanation": "Las condiciones equivalentes ayudan a atribuir la diferencia al cambio evaluado."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "El equipo piloto supera todo salvo la prueba del proyector requerido.",
+      "intro": "¿Qué decide el equipo responsable?",
+      "options": [
+        "Retirar el proyector de los requisitos y continuar",
+        "Migrar todos los equipos porque el sistema inicia",
+        "Pausar la ampliación hasta resolver y volver a probar el proyector"
+      ],
+      "answer": "Pausar la ampliación hasta resolver y volver a probar el proyector",
+      "explanation": "La proyección es un requisito crítico. Debe funcionar antes de extender el cambio."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Otro equipo deberá reproducir la migración el próximo mes.",
+      "intro": "¿Qué registro le permite hacerlo y volver atrás si hay un problema?",
+      "options": [
+        "Versiones, equipos, pasos comprobados, resultados y plan de recuperación",
+        "Una captura del escritorio y la fecha del trabajo",
+        "El número de equipos migrados y quién recibió la entrega"
+      ],
+      "answer": "Versiones, equipos, pasos comprobados, resultados y plan de recuperación",
+      "explanation": "Ese registro documenta el contexto, el procedimiento y la forma de recuperar el servicio."
+    }
+  ]
+}

@@ -60,16 +60,16 @@ window.VUFOX_MODULES = [
     icon: 'monitor',
     description: 'Instalación, configuración y solución de errores de software.',
     lessons: [
-      { title: "Qué hace un sistema operativo" },
-      { title: "Requisitos, versiones y compatibilidad" },
-      { title: "Usuarios, permisos y administración básica" },
-      { title: "Preparar una instalación y un respaldo" },
-      { title: "Particiones y sistemas de archivos" },
-      { title: "Instalar y validar en un entorno de práctica" },
-      { title: "Aplicaciones, paquetes y controladores" },
-      { title: "Actualizar con piloto y recuperación" },
-      { title: "Procesos, registros y rendimiento" },
-      { title: "Caso integrador de migración del aula" }
+      { id: 'que-hace-un-sistema-operativo', title: "Qué hace un sistema operativo" },
+      { id: 'requisitos-versiones-y-compatibilidad', title: "Requisitos, versiones y compatibilidad" },
+      { id: 'usuarios-permisos-y-administracion-basica', title: "Usuarios, permisos y administración básica" },
+      { id: 'preparar-una-instalacion-y-un-respaldo', title: "Preparar una instalación y un respaldo" },
+      { id: 'particiones-y-sistemas-de-archivos', title: "Particiones y sistemas de archivos" },
+      { id: 'instalar-y-validar-en-un-entorno-de-practica', title: "Instalar y validar en un entorno de práctica" },
+      { id: 'aplicaciones-paquetes-y-controladores', title: "Aplicaciones, paquetes y controladores" },
+      { id: 'actualizar-con-piloto-y-recuperacion', title: "Actualizar con piloto y recuperación" },
+      { id: 'procesos-registros-y-rendimiento', title: "Procesos, registros y rendimiento" },
+      { id: 'caso-integrador-de-migracion-del-aula', title: "Caso integrador de migración del aula" }
     ]
   },
   {
@@ -96,16 +96,16 @@ window.VUFOX_MODULES = [
     icon: 'tool',
     description: 'Cuidado de equipos, prevención y diagnóstico de fallas.',
     lessons: [
-      { title: "Prevenir fallas y corregir problemas" },
-      { title: "Inspección e inventario del aula" },
-      { title: "Limpieza externa y protección antiestática" },
-      { title: "Ventilación y calentamiento" },
-      { title: "Mantenimiento de software y respaldo" },
-      { title: "Diagnóstico de fallas con hipótesis" },
-      { title: "Energía, video y arranque" },
-      { title: "Almacenamiento, memoria y traslado" },
-      { title: "Reparar, sustituir o escalar" },
-      { title: "Caso integrador de un aula con fallas repetidas" }
+      { id: 'prevenir-fallas-y-corregir-problemas', title: "Prevenir fallas y corregir problemas" },
+      { id: 'inspeccion-e-inventario-del-aula', title: "Inspección e inventario del aula" },
+      { id: 'limpieza-externa-y-proteccion-antiestatica', title: "Limpieza externa y protección antiestática" },
+      { id: 'ventilacion-y-calentamiento', title: "Ventilación y calentamiento" },
+      { id: 'mantenimiento-de-software-y-respaldo', title: "Mantenimiento de software y respaldo" },
+      { id: 'diagnostico-de-fallas-con-hipotesis', title: "Diagnóstico de fallas con hipótesis" },
+      { id: 'energia-video-y-arranque', title: "Energía, video y arranque" },
+      { id: 'almacenamiento-memoria-y-traslado', title: "Almacenamiento, memoria y traslado" },
+      { id: 'reparar-sustituir-o-escalar', title: "Reparar, sustituir o escalar" },
+      { id: 'caso-integrador-de-un-aula-con-fallas-repetidas', title: "Caso integrador de un aula con fallas repetidas" }
     ]
   },
   {

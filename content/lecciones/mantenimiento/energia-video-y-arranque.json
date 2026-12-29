@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Clasificar el síntoma inicial",
+      "intro": "Cuando un equipo falla al iniciar, describe la etapa que alcanzó. Anota luces, mensajes y lo que muestra la pantalla.",
+      "concepts": [
+        {
+          "label": "Energía",
+          "text": "Distingue si hay señales de encendido. Si observas daño o detectas olor a quemado, detén el uso y avisa."
+        },
+        {
+          "label": "Video",
+          "text": "Si hay luces y el monitor muestra «sin señal», investiga primero el recorrido de video."
+        },
+        {
+          "label": "Arranque",
+          "text": "Si aparece un mensaje que indica que no se encuentra un sistema, registra el texto exacto y consulta la guía del modelo."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Clasifica la primera evidencia del ticket",
+      "options": [
+        "Arranque",
+        "Video",
+        "Riesgo que se deriva"
+      ],
+      "matches": [
+        {
+          "prompt": "Equipo con luces y monitor sin señal.",
+          "answer": "Video"
+        },
+        {
+          "prompt": "Mensaje de que no se encuentra un sistema de inicio.",
+          "answer": "Arranque"
+        },
+        {
+          "prompt": "Sin luces y con olor a quemado.",
+          "answer": "Riesgo que se deriva"
+        }
+      ],
+      "explanation": "La primera evidencia orienta el diagnóstico. Ante un posible riesgo eléctrico, se detiene el uso y se deriva."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Diagnóstico externo",
+      "title": "Verifica lo visible y consulta el modelo",
+      "intro": "En un puesto de práctica sin indicios de daño, empieza por pruebas externas y reversibles.",
+      "concepts": [
+        {
+          "label": "Pantalla",
+          "text": "Comprueba la entrada seleccionada y observa la conexión externa de video cuando sea seguro."
+        },
+        {
+          "label": "Documentación",
+          "text": "Consulta el manual del equipo para interpretar el código exacto. Los indicadores pueden variar por fabricante y modelo."
+        },
+        {
+          "label": "Alcance del rol",
+          "text": "Las fuentes cerradas y las instalaciones eléctricas las atiende personal autorizado."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "El mismo patrón de luces tiene siempre el mismo significado en cualquier equipo.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "El significado depende del equipo. Usa el modelo y el patrón exacto para buscar en la guía correspondiente."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "El equipo enciende y el monitor indica «sin señal».",
+      "intro": "El puesto no presenta daños visibles. ¿Qué comprobación inicial corresponde al síntoma?",
+      "options": [
+        "Confirmar la entrada seleccionada y revisar visualmente la conexión externa de video",
+        "Iniciar una reinstalación del sistema operativo",
+        "Cambiar un disco para descartar un error de arranque"
+      ],
+      "answer": "Confirmar la entrada seleccionada y revisar visualmente la conexión externa de video",
+      "explanation": "La prueba se enfoca en el recorrido de video y evita alterar los datos o el sistema antes de identificar el fallo."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Un equipo se detiene y muestra un código durante el inicio.",
+      "intro": "¿Qué información ayuda a interpretarlo?",
+      "options": [
+        "Un listado de códigos de una marca cualquiera",
+        "El código exacto y la documentación del modelo",
+        "El número de personas que estaban en el laboratorio"
+      ],
+      "answer": "El código exacto y la documentación del modelo",
+      "explanation": "Los códigos dependen del fabricante y del modelo. Registrar el mensaje exacto evita interpretar otra señal."
+    }
+  ]
+}
