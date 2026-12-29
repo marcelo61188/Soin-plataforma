@@ -1,0 +1,99 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Señal en el lugar de uso",
+      "intro": "Dos mesas del mismo salón pueden tener calidad de señal distinta. Distancia, paredes y actividad de otras redes afectan el enlace.",
+      "concepts": [
+        {
+          "label": "2,4 GHz",
+          "text": "En condiciones comparables suele cubrir más distancia que 5 GHz, aunque puede compartir un entorno más ocupado."
+        },
+        {
+          "label": "5 GHz",
+          "text": "Puede ofrecer más capacidad según el equipo y el entorno. Las paredes y la distancia también afectan su cobertura."
+        },
+        {
+          "label": "Comparar",
+          "text": "Usa el mismo dispositivo y la misma tarea en puntos distintos. Registra el lugar, la señal observada y el resultado."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "label": "Práctica · Ordenamiento",
+      "title": "Ordena la revisión en una zona de señal débil",
+      "intro": "El procedimiento usa la red y el servicio de práctica autorizados.",
+      "options": [
+        "Confirmar los parámetros de conexión",
+        "Identificar la red autorizada",
+        "Probar la tarea que se necesita",
+        "Comprobar asociación y señal"
+      ],
+      "answer": [
+        "Identificar la red autorizada",
+        "Comprobar asociación y señal",
+        "Confirmar los parámetros de conexión",
+        "Probar la tarea que se necesita"
+      ],
+      "explanation": "Elegir la red y comprobar la asociación precede a validar los parámetros. La última prueba verifica la tarea de uso real."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Asociación y servicio",
+      "title": "Distingue ver una red de poder trabajar",
+      "intro": "El nombre de red visible indica que se detectó una señal. La conexión útil depende de varias etapas.",
+      "concepts": [
+        {
+          "label": "Asociación",
+          "text": "Verifica que el dispositivo se conectó a la red aprobada para el aula."
+        },
+        {
+          "label": "Configuración",
+          "text": "Comprueba si obtuvo los parámetros IP esperados antes de probar un servicio."
+        },
+        {
+          "label": "Tarea",
+          "text": "Repite la actividad en el punto donde se reportó el fallo. Documenta cualquier cambio para que lo evalúe el responsable."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Ver el nombre del Wi-Fi garantiza que una videollamada funcionará.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "También influyen la asociación, los parámetros, la calidad de la señal y el funcionamiento del servicio."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "La misma aplicación funciona cerca del punto de acceso y falla con señal débil tras dos paredes.",
+      "intro": "¿Qué hipótesis apoya mejor la comparación?",
+      "options": [
+        "Un problema de cobertura en el segundo lugar",
+        "Un error de nombre del servidor en todos los puestos",
+        "Un fallo de disco que afecta al portátil en cualquier sitio"
+      ],
+      "answer": "Un problema de cobertura en el segundo lugar",
+      "explanation": "Cambiar la ubicación alteró la señal y el resultado. Eso apoya revisar cobertura antes de modificar la aplicación."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "El portátil se asocia con buena señal, pero no recibe parámetros.",
+      "intro": "¿Qué comprobación corresponde al punto donde se detuvo?",
+      "options": [
+        "Cambiar el ancho de pantalla para ver más redes",
+        "Revisar la IP esperada y la asignación para esa red",
+        "Probar un sitio externo sin verificar la conexión"
+      ],
+      "answer": "Revisar la IP esperada y la asignación para esa red",
+      "explanation": "La asociación ya está confirmada. Corresponde revisar la configuración IP y el servicio que debería entregarla."
+    }
+  ]
+}

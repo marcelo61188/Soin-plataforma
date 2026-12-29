@@ -38,6 +38,11 @@ Fuentes complementarias de Sistemas Operativos y Mantenimiento.
 - Verificación de respaldos y pruebas de restauración. [CISA](https://www.cisa.gov/sites/default/files/publications/protecting_your_networks_from_ransomware.pdf#page=5)
 - Limpieza externa de equipos, ventilación y descarga electrostática. [Guía de limpieza de Dell](https://www.dell.com/support/kbdoc/en-us/000133659/guidance-for-keeping-your-dell-technologies-equipment-clean), [guía de seguridad de Dell](https://www.dell.com/support/kbdoc/en-sk/000137973/safety-precautions-when-working-with-electrical-equipment?lang=en)
 
+Fuentes complementarias de Redes y conectividad.
+
+- Asignación de parámetros y funciones de transporte. [Opciones de DHCP (RFC 2132)](https://www.rfc-editor.org/info/rfc2132/), [TCP (RFC 9293)](https://www.rfc-editor.org/info/rfc9293/), [UDP (RFC 768)](https://www.rfc-editor.org/info/rfc768/)
+- Cobertura inalámbrica y separación del acceso de invitados. [Referencia Wi-Fi de Cisco](https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/wireless-rf-reference-guide.html), [diseño de redes de invitados de Cisco](https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/cisco-validated-solution-profiles/validated_profile_ites_vertical.html)
+
 ## Estructura
 
 - index.html: contenido y estructura semántica de la página.

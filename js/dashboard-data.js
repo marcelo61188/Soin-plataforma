@@ -114,16 +114,16 @@ window.VUFOX_MODULES = [
     icon: 'network',
     description: 'Conexiones, configuración y diagnóstico de problemas de red.',
     lessons: [
-      { title: "Alcance y topología de una red" },
-      { title: "Switch, router y punto de acceso" },
-      { title: "Cableado, medios y estado del enlace" },
-      { title: "IPv4, máscara y puerta de enlace" },
-      { title: "DHCP y DNS en el aula" },
-      { title: "Protocolos y recorrido de una solicitud" },
-      { title: "Cobertura y acceso Wi‑Fi" },
-      { title: "Segmentación y acceso seguro" },
-      { title: "Diagnóstico de conectividad por alcance" },
-      { title: "Caso integrador de red para un laboratorio" }
+      { id: 'alcance-y-topologia-de-una-red', title: "Alcance y topología de una red" },
+      { id: 'switch-router-y-punto-de-acceso', title: "Switch, router y punto de acceso" },
+      { id: 'cableado-medios-y-estado-del-enlace', title: "Cableado, medios y estado del enlace" },
+      { id: 'ipv4-mascara-y-puerta-de-enlace', title: "IPv4, máscara y puerta de enlace" },
+      { id: 'dhcp-y-dns-en-el-aula', title: "DHCP y DNS en el aula" },
+      { id: 'protocolos-y-recorrido-de-una-solicitud', title: "Protocolos y recorrido de una solicitud" },
+      { id: 'cobertura-y-acceso-wi-fi', title: "Cobertura y acceso Wi‑Fi" },
+      { id: 'segmentacion-y-acceso-seguro', title: "Segmentación y acceso seguro" },
+      { id: 'diagnostico-de-conectividad-por-alcance', title: "Diagnóstico de conectividad por alcance" },
+      { id: 'caso-integrador-de-red-para-un-laboratorio', title: "Caso integrador de red para un laboratorio" }
     ]
   },
   {
@@ -132,16 +132,16 @@ window.VUFOX_MODULES = [
     icon: 'headset',
     description: 'Registro de incidencias, atención y resolución de problemas.',
     lessons: [
-      { title: "Recepción de una solicitud de soporte" },
-      { title: "Registrar y clasificar un ticket" },
-      { title: "Prioridad según impacto y urgencia" },
-      { title: "Guía de diagnóstico y pruebas de bajo impacto" },
-      { title: "Elegir atención presencial o remota" },
-      { title: "Intervención controlada y alternativa temporal" },
-      { title: "Escalar con evidencia y conservar el seguimiento" },
-      { title: "Validar y cerrar con el usuario" },
-      { title: "Documentación útil y prevención de recurrencias" },
-      { title: "Caso integrador de mesa de ayuda escolar" }
+      { id: 'recepcion-de-una-solicitud-de-soporte', title: "Recepción de una solicitud de soporte" },
+      { id: 'registrar-y-clasificar-un-ticket', title: "Registrar y clasificar un ticket" },
+      { id: 'prioridad-segun-impacto-y-urgencia', title: "Prioridad según impacto y urgencia" },
+      { id: 'guia-de-diagnostico-y-pruebas-de-bajo-impacto', title: "Guía de diagnóstico y pruebas de bajo impacto" },
+      { id: 'elegir-atencion-presencial-o-remota', title: "Elegir atención presencial o remota" },
+      { id: 'intervencion-controlada-y-alternativa-temporal', title: "Intervención controlada y alternativa temporal" },
+      { id: 'escalar-con-evidencia-y-conservar-el-seguimiento', title: "Escalar con evidencia y conservar el seguimiento" },
+      { id: 'validar-y-cerrar-con-el-usuario', title: "Validar y cerrar con el usuario" },
+      { id: 'documentacion-util-y-prevencion-de-recurrencias', title: "Documentación útil y prevención de recurrencias" },
+      { id: 'caso-integrador-de-mesa-de-ayuda-escolar', title: "Caso integrador de mesa de ayuda escolar" }
     ]
   }
 ];

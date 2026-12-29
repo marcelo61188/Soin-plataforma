@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Escuchar y confirmar",
+      "intro": "Cuando alguien dice «el sistema no sirve», empieza por entender qué tarea necesita completar.",
+      "concepts": [
+        {
+          "label": "Tarea",
+          "text": "Pregunta qué intentaba hacer y qué resultado esperaba."
+        },
+        {
+          "label": "Evidencia",
+          "text": "Pide el mensaje exacto o una descripción de lo observado, evitando datos privados que no hagan falta."
+        },
+        {
+          "label": "Contexto",
+          "text": "Pregunta cuándo funcionó por última vez y si hubo algún cambio antes del fallo."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Identifica qué aclara cada pregunta",
+      "options": [
+        "Síntoma observado",
+        "Tarea esperada",
+        "Contexto temporal"
+      ],
+      "matches": [
+        {
+          "prompt": "¿Qué querías hacer en la plataforma?",
+          "answer": "Tarea esperada"
+        },
+        {
+          "prompt": "¿Qué aviso apareció al enviar?",
+          "answer": "Síntoma observado"
+        },
+        {
+          "prompt": "¿Cuándo te funcionó por última vez?",
+          "answer": "Contexto temporal"
+        }
+      ],
+      "explanation": "Las tres preguntas separan el objetivo, el resultado observado y el momento del problema."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Próximo contacto",
+      "title": "Confirma lo entendido y fija una actualización",
+      "intro": "Repite el problema con palabras que la persona reconozca. «Al enviar el informe desde el aula, aparece un aviso y el archivo queda sin entregar» es una descripción que puede confirmar.",
+      "concepts": [
+        {
+          "label": "Qué revisarás",
+          "text": "Indica qué observación o prueba harás primero."
+        },
+        {
+          "label": "Cuándo avisarás",
+          "text": "Si no conoces el tiempo de resolución, acuerda un momento para informar el avance."
+        },
+        {
+          "label": "Por dónde",
+          "text": "Mantén el seguimiento mediante el canal de contacto aprobado."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "El mensaje «no sirve» permite reproducir la falla sin pedir más datos.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "Para reproducir el problema hace falta conocer la acción, las condiciones y el resultado observado."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Una estudiante dice que la plataforma la bloquea.",
+      "intro": "¿Qué pregunta ayuda a entender qué falla?",
+      "options": [
+        "¿Qué acción realizaste y qué mensaje apareció?",
+        "¿Con qué frecuencia usas la plataforma en casa?",
+        "¿Quién crees que cambió tu cuenta?"
+      ],
+      "answer": "¿Qué acción realizaste y qué mensaje apareció?",
+      "explanation": "Conocer la acción y el mensaje ayuda a distinguir un fallo de acceso, una restricción o un problema de otra función."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Aún no puedes estimar cuándo quedará resuelto el caso.",
+      "intro": "¿Qué compromiso puedes comunicar?",
+      "options": [
+        "Una hora aproximada de resolución aunque todavía no tengas evidencia",
+        "Qué revisarás y cuándo darás la próxima actualización",
+        "Que el usuario vuelva a describir el caso cada vez que pregunte"
+      ],
+      "answer": "Qué revisarás y cuándo darás la próxima actualización",
+      "explanation": "Un momento de actualización y un paso concreto permiten hacer seguimiento sin prometer una solución todavía incierta."
+    }
+  ]
+}

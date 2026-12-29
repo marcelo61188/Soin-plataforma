@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Asignación de parámetros",
+      "intro": "Al incorporar un equipo al aula, la conexión física o inalámbrica es solo el comienzo. El equipo también necesita parámetros de red válidos.",
+      "concepts": [
+        {
+          "label": "DHCP",
+          "text": "Puede asignar dirección IP y entregar otros parámetros, como máscara, puerta de enlace y servidores DNS."
+        },
+        {
+          "label": "Dirección fija",
+          "text": "Requiere planificación para evitar que dos equipos usen la misma dirección."
+        },
+        {
+          "label": "Comprobación",
+          "text": "Si faltan parámetros, compara el estado con un puesto funcional del mismo segmento antes de modificar la configuración."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Relaciona cada función con su servicio",
+      "options": [
+        "DNS",
+        "Puerta de enlace",
+        "DHCP"
+      ],
+      "matches": [
+        {
+          "prompt": "Entregar parámetros de red automáticamente.",
+          "answer": "DHCP"
+        },
+        {
+          "prompt": "Resolver el nombre de un servicio.",
+          "answer": "DNS"
+        },
+        {
+          "prompt": "Reenviar tráfico fuera de la red local.",
+          "answer": "Puerta de enlace"
+        }
+      ],
+      "explanation": "DHCP configura los clientes, DNS resuelve nombres y la puerta de enlace se usa para llegar a destinos externos."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Resolución de nombres",
+      "title": "Compara el nombre con la conectividad",
+      "intro": "DNS permite consultar registros que pueden asociar un nombre a una dirección. Una falla de consulta no significa que el enlace esté caído.",
+      "concepts": [
+        {
+          "label": "Nombre",
+          "text": "Registra el nombre que se intentó resolver y el error que devuelve la simulación."
+        },
+        {
+          "label": "Dirección",
+          "text": "Contrasta la conectividad con un destino de prueba autorizado del laboratorio."
+        },
+        {
+          "label": "Interpretación",
+          "text": "Si el destino de prueba responde pero el nombre esperado no se resuelve, revisa la configuración de DNS."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Cambiar el servidor DNS asigna por sí solo una dirección IPv4 nueva al puesto.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "La resolución de nombres y la asignación de direcciones son funciones distintas."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Tres equipos nuevos tienen enlace, pero no reciben los parámetros esperados.",
+      "intro": "La asignación es automática en esa red. ¿Qué servicio revisa el responsable?",
+      "options": [
+        "DHCP del segmento",
+        "El servicio web del aula",
+        "El sistema de archivos de los puestos"
+      ],
+      "answer": "DHCP del segmento",
+      "explanation": "El síntoma afecta la entrega automática de parámetros. Eso orienta la revisión a DHCP."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "La dirección de prueba responde, pero el nombre devuelve un error de resolución.",
+      "intro": "¿Qué dato aporta evidencia más directa?",
+      "options": [
+        "El estado de enlace de otra sala",
+        "La cantidad de equipos del segmento",
+        "El servidor DNS configurado y la respuesta de la consulta"
+      ],
+      "answer": "El servidor DNS configurado y la respuesta de la consulta",
+      "explanation": "La consulta prueba la función que falló: traducir el nombre en datos útiles para llegar al servicio."
+    }
+  ]
+}

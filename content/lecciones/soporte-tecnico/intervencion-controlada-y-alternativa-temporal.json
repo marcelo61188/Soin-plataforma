@@ -1,0 +1,99 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Acordar el cambio",
+      "intro": "Antes de aplicar un ajuste, define qué cambiará, quién lo autoriza, cuánto puede durar la interrupción y cómo recuperar el estado anterior.",
+      "concepts": [
+        {
+          "label": "Estado inicial",
+          "text": "Registra el ajuste vigente y la tarea que se probará."
+        },
+        {
+          "label": "Ventana",
+          "text": "Acuerda cuándo se puede intervenir sin bloquear una actividad urgente."
+        },
+        {
+          "label": "Retorno",
+          "text": "Define qué resultado obliga a volver atrás y cómo hacerlo con el procedimiento aprobado."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "label": "Práctica · Ordenamiento",
+      "title": "Ordena un cambio aprobado",
+      "intro": "El cambio se probará en un entorno controlado.",
+      "options": [
+        "Aplicar y probar el cambio",
+        "Registrar el estado inicial y el retorno",
+        "Registrar el resultado o recuperar el estado anterior",
+        "Confirmar la ventana de intervención"
+      ],
+      "answer": [
+        "Registrar el estado inicial y el retorno",
+        "Confirmar la ventana de intervención",
+        "Aplicar y probar el cambio",
+        "Registrar el resultado o recuperar el estado anterior"
+      ],
+      "explanation": "Preparar el retorno antes del cambio permite responder si la prueba falla. El registro conserva lo que ocurrió."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Continuidad del trabajo",
+      "title": "Usa una alternativa mientras se investiga",
+      "intro": "Una impresora autorizada en otra estación permite seguir entregando trabajos mientras se investiga la falla original.",
+      "concepts": [
+        {
+          "label": "Límites",
+          "text": "Explica a quién sirve la alternativa y durante cuánto tiempo estará disponible."
+        },
+        {
+          "label": "Registro",
+          "text": "Distingue el servicio temporal de la corrección definitiva en el ticket."
+        },
+        {
+          "label": "Seguimiento",
+          "text": "Mantén responsable y próximo paso hasta resolver o transferir la causa pendiente."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Una alternativa temporal permite continuar mientras la causa sigue pendiente.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Verdadero",
+      "explanation": "La alternativa recupera la tarea inmediata. El diagnóstico de la falla original puede seguir abierto."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "La docente imprime desde otra estación y la impresora original sigue fallando.",
+      "intro": "¿Cómo registras el caso?",
+      "options": [
+        "Cierre definitivo confirmado",
+        "Continuidad temporal disponible y causa original pendiente",
+        "Caso nuevo sin relación con el anterior"
+      ],
+      "answer": "Continuidad temporal disponible y causa original pendiente",
+      "explanation": "El registro debe distinguir la solución alternativa del problema que aún requiere atención."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Un ajuste nuevo interrumpe otra función crítica.",
+      "intro": "El retorno estaba acordado. ¿Qué corresponde?",
+      "options": [
+        "Aplicar el retorno aprobado y documentar el resultado",
+        "Hacer más cambios simultáneos antes de registrar lo observado",
+        "Cerrar la prueba porque el primer ajuste ya está aplicado"
+      ],
+      "answer": "Aplicar el retorno aprobado y documentar el resultado",
+      "explanation": "Restaurar la configuración aprobada recupera la operación y conserva evidencia para investigar el efecto del cambio."
+    }
+  ]
+}

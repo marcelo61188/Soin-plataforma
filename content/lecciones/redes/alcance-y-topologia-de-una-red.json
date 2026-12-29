@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Alcance de las redes",
+      "intro": "Una red permite que los equipos compartan recursos. Para dibujarla, distingue qué equipos están cerca, cómo se conectan y qué necesita salir del aula.",
+      "concepts": [
+        {
+          "label": "LAN",
+          "text": "Red local de un lugar, como un laboratorio que comparte una impresora."
+        },
+        {
+          "label": "WLAN",
+          "text": "Red local inalámbrica. Un portátil se integra a la LAN del aula mediante Wi-Fi."
+        },
+        {
+          "label": "WAN",
+          "text": "Interconecta redes a mayor distancia. Por ejemplo, una red que une dos sedes de una institución."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Identifica el alcance de cada ejemplo",
+      "options": [
+        "WAN",
+        "LAN cableada",
+        "WLAN"
+      ],
+      "matches": [
+        {
+          "prompt": "Computadoras conectadas por cable dentro del laboratorio.",
+          "answer": "LAN cableada"
+        },
+        {
+          "prompt": "Portátiles conectados al Wi-Fi de la biblioteca.",
+          "answer": "WLAN"
+        },
+        {
+          "prompt": "Red que enlaza sedes ubicadas en ciudades distintas.",
+          "answer": "WAN"
+        }
+      ],
+      "explanation": "El cable o Wi-Fi distingue cómo se accede a la red local. La conexión entre sedes es de alcance amplio."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Topología en estrella",
+      "title": "Encuentra el punto que comparten los equipos",
+      "intro": "Una topología describe cómo se conectan los elementos. En una estrella cableada cada equipo tiene su propio enlace con un switch central.",
+      "concepts": [
+        {
+          "label": "Enlace de un puesto",
+          "text": "Si un cable falla, los demás pueden seguir conectados por sus propios enlaces."
+        },
+        {
+          "label": "Equipo central",
+          "text": "Si varios puestos fallan al mismo tiempo, revisa qué punto o enlace comparten antes de revisar cada equipo por separado."
+        },
+        {
+          "label": "Servicio local",
+          "text": "Una impresora del aula puede seguir accesible por la LAN durante un corte de Internet."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "En una estrella, un cable dañado de un puesto puede dejar conectados a los demás.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Verdadero",
+      "explanation": "Cada puesto tiene su propio enlace al switch. El fallo de uno no interrumpe los demás enlaces."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Todos los puestos de un switch fallan al mismo tiempo.",
+      "intro": "En otros salones el servicio sigue disponible. ¿Qué segmento conviene revisar primero?",
+      "options": [
+        "El cable de cada puesto, de forma independiente",
+        "El switch de esa sala y su enlace compartido",
+        "El punto de acceso Wi-Fi de otro salón"
+      ],
+      "answer": "El switch de esa sala y su enlace compartido",
+      "explanation": "El alcance de la falla coincide con el tramo compartido por los puestos afectados."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "El proveedor reporta un corte, pero dos puestos siguen imprimiendo.",
+      "intro": "¿Qué confirma la impresión en esos puestos?",
+      "options": [
+        "Que esos puestos todavía llegan a la impresora por la red local",
+        "Que se recuperaron todos los servicios externos",
+        "Que sus equipos dejaron de necesitar la LAN"
+      ],
+      "answer": "Que esos puestos todavía llegan a la impresora por la red local",
+      "explanation": "El trabajo puede viajar al recurso local sin pasar por el proveedor."
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Dispositivos de acceso",
+      "intro": "Un mismo equipo puede combinar varias funciones. En un diagrama de red conviene representarlas por separado para entender el recorrido.",
+      "concepts": [
+        {
+          "label": "Switch",
+          "text": "Conecta puestos Ethernet dentro de la red local."
+        },
+        {
+          "label": "Router",
+          "text": "Reenvía tráfico IP de una red a otra. Puede comunicar la LAN con una red externa."
+        },
+        {
+          "label": "Punto de acceso",
+          "text": "Permite que clientes Wi-Fi se incorporen a la red local."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Relaciona cada dispositivo con su función",
+      "options": [
+        "Reenviar entre redes IP",
+        "Conectar puestos Ethernet",
+        "Dar acceso Wi-Fi a la LAN"
+      ],
+      "matches": [
+        {
+          "prompt": "Switch del aula.",
+          "answer": "Conectar puestos Ethernet"
+        },
+        {
+          "prompt": "Router de salida.",
+          "answer": "Reenviar entre redes IP"
+        },
+        {
+          "prompt": "Punto de acceso inalámbrico.",
+          "answer": "Dar acceso Wi-Fi a la LAN"
+        }
+      ],
+      "explanation": "El switch reúne enlaces cableados, el router comunica redes y el punto de acceso incorpora equipos inalámbricos."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Representar el recorrido",
+      "title": "Dibuja clientes, acceso y salida",
+      "intro": "Empieza por los puestos, conecta cada uno a su equipo de acceso y añade después el router y la red externa.",
+      "concepts": [
+        {
+          "label": "Puesto cableado",
+          "text": "Su primer enlace llega al switch. Si el destino está fuera de la red local, la entrega continúa hacia el router."
+        },
+        {
+          "label": "Puesto inalámbrico",
+          "text": "Se incorpora mediante el punto de acceso. Desde allí utiliza los servicios que su red tenga permitidos."
+        },
+        {
+          "label": "Diagnóstico",
+          "text": "Marca en el diagrama los elementos que comparten los usuarios afectados."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "label": "Práctica · Ordenamiento",
+      "title": "Ordena el trayecto de un puesto cableado",
+      "intro": "La solicitud del aula se dirige a un servicio de otra red.",
+      "options": [
+        "Red externa",
+        "Switch local",
+        "Equipo del aula",
+        "Router de salida"
+      ],
+      "answer": [
+        "Equipo del aula",
+        "Switch local",
+        "Router de salida",
+        "Red externa"
+      ],
+      "explanation": "El equipo entra al tramo local por el switch. El router entrega el tráfico a la otra red."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Varios portátiles no se asocian al Wi-Fi.",
+      "intro": "El cableado de la sala funciona. ¿Qué equipo está más relacionado con el fallo observado?",
+      "options": [
+        "El router de otra sede",
+        "El switch de los puestos cableados que funcionan",
+        "El punto de acceso que atiende a esos portátiles"
+      ],
+      "answer": "El punto de acceso que atiende a esos portátiles",
+      "explanation": "La asociación inalámbrica ocurre en el punto de acceso. La red cableada funcional ayuda a acotar el alcance."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Dos aulas están en redes IP diferentes.",
+      "intro": "Necesitan intercambiar datos mediante la infraestructura aprobada. ¿Qué función permite el intercambio?",
+      "options": [
+        "Enrutamiento entre redes",
+        "Más puertos Ethernet en cada puesto",
+        "Asociación de más clientes al mismo Wi-Fi"
+      ],
+      "answer": "Enrutamiento entre redes",
+      "explanation": "La función de enrutamiento entrega los datos entre redes IP diferentes."
+    }
+  ]
+}

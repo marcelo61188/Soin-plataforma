@@ -1,0 +1,101 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Diseño a partir de requisitos",
+      "intro": "La red simulada del laboratorio debe conectar puestos fijos y portátiles, permitir la impresión interna al aula y dar a las visitas solo el acceso externo previsto.",
+      "concepts": [
+        {
+          "label": "Topología",
+          "text": "Identifica el switch, el punto de acceso, el router y los enlaces de los distintos puestos."
+        },
+        {
+          "label": "Segmentos",
+          "text": "Relaciona el grupo de equipos, los parámetros suministrados y el permiso de acceso aprobado."
+        },
+        {
+          "label": "Responsables",
+          "text": "Anota qué equipo administra cada cambio y qué pruebas tiene asignadas cada rol."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "label": "Práctica · Ordenamiento",
+      "title": "Ordena el diseño y la validación de la red",
+      "intro": "El diseño y los cambios se realizan en la maqueta autorizada.",
+      "options": [
+        "Probar los roles y registrar resultados",
+        "Aplicar la configuración aprobada",
+        "Recoger requisitos y roles",
+        "Dibujar la topología y definir segmentos"
+      ],
+      "answer": [
+        "Recoger requisitos y roles",
+        "Dibujar la topología y definir segmentos",
+        "Aplicar la configuración aprobada",
+        "Probar los roles y registrar resultados"
+      ],
+      "explanation": "Los requisitos orientan el diseño, el diseño guía la configuración y las pruebas comprueban el resultado por rol."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Pruebas por rol",
+      "title": "Verifica los recorridos acordados",
+      "intro": "La entrega incluye tres puestos de prueba: uno cableado, uno por Wi-Fi y uno de invitado. Prueba solo los servicios definidos en la maqueta.",
+      "concepts": [
+        {
+          "label": "Aula",
+          "text": "Comprueba parámetros y el trabajo de impresión desde las dos formas de acceso previstas."
+        },
+        {
+          "label": "Visita",
+          "text": "Comprueba el servicio externo permitido y la restricción esperada del recurso interno de prueba."
+        },
+        {
+          "label": "Evidencia",
+          "text": "Registra origen, hora, recorrido esperado y resultado. Si falla un requisito, reporta antes de proponer cambios."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Validación completa",
+      "title": "El puesto autorizado imprime desde Wi-Fi.",
+      "intro": "El diseño también permite imprimir a los puestos cableados. ¿Qué falta?",
+      "options": [
+        "Repetir la prueba solo desde el puesto inalámbrico",
+        "Dar por válida la impresión para todos los roles",
+        "Comprobar la impresión desde el puesto cableado autorizado"
+      ],
+      "answer": "Comprobar la impresión desde el puesto cableado autorizado",
+      "explanation": "Una prueba inalámbrica confirma ese recorrido. El puesto cableado necesita su propia verificación."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "La maqueta muestra que el rol invitado accede al recurso interno de impresión.",
+      "intro": "¿Qué resultado debe revisar el responsable?",
+      "options": [
+        "La discrepancia entre el acceso observado y la separación prevista",
+        "La cantidad de papel cargado en la impresora",
+        "El idioma de la aplicación del puesto cableado"
+      ],
+      "answer": "La discrepancia entre el acceso observado y la separación prevista",
+      "explanation": "El acceso observado no coincide con el requisito de la red de invitados. La observación debe quedar registrada para revisar la regla autorizada."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Otro técnico debe repetir la verificación del laboratorio.",
+      "intro": "¿Qué entrega le permite reconstruir las pruebas?",
+      "options": [
+        "Una foto general y la fecha de instalación",
+        "Diagrama, configuración esperada, pruebas por rol y resultados",
+        "Una lista de nombres de equipos sin conexiones"
+      ],
+      "answer": "Diagrama, configuración esperada, pruebas por rol y resultados",
+      "explanation": "Los datos muestran qué se diseñó y cómo se verificó. Eso permite reproducir los recorridos y comparar el resultado."
+    }
+  ]
+}

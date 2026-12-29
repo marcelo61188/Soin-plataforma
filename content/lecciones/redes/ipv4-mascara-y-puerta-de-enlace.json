@@ -1,0 +1,93 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Dirección y prefijo",
+      "intro": "Una dirección IPv4 identifica una interfaz en el diseño de red. El prefijo indica qué parte de la dirección corresponde a su red.",
+      "concepts": [
+        {
+          "label": "Ejemplo /24",
+          "text": "Con 192.168.20.10/24, los primeros 24 bits identifican la red. En este caso son los tres primeros grupos: 192.168.20."
+        },
+        {
+          "label": "Destino local",
+          "text": "192.168.20.18 pertenece a la misma red del ejemplo."
+        },
+        {
+          "label": "Destino de otra red",
+          "text": "192.168.21.18 pertenece a otra red /24, aunque su último grupo sea igual."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Reconocer una subred",
+      "title": "El puesto tiene 192.168.20.10/24.",
+      "intro": "¿Cuál de estas direcciones es local para ese puesto?",
+      "options": [
+        "192.168.21.10",
+        "192.168.2.25",
+        "192.168.20.25"
+      ],
+      "answer": "192.168.20.25",
+      "explanation": "Con /24 coinciden los primeros tres grupos para los equipos de la misma red. En este caso son 192.168.20."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Puerta de enlace",
+      "title": "Sigue el tráfico que sale de la red local",
+      "intro": "Para llegar a destinos fuera de la subred, un equipo suele enviar el tráfico a la puerta de enlace definida para su puesto.",
+      "concepts": [
+        {
+          "label": "Comunicación local",
+          "text": "Dos equipos de la misma subred pueden comunicarse sin utilizar la puerta de enlace."
+        },
+        {
+          "label": "Comunicación externa",
+          "text": "Una puerta de enlace incorrecta puede impedir que el tráfico llegue a otras redes."
+        },
+        {
+          "label": "Configuración",
+          "text": "Compara la dirección, el prefijo y la puerta de enlace con la ficha del laboratorio antes de sugerir un cambio."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Un fallo de la puerta de enlace puede dejar funcionando la comunicación dentro de la subred.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Verdadero",
+      "explanation": "Los equipos de la misma red pueden comunicarse directamente, aunque fallen los destinos externos."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Un puesto llega a sus vecinos de la LAN, pero no a otras redes.",
+      "intro": "Su puerta de enlace no coincide con la ficha del aula. ¿Qué dato revisas primero?",
+      "options": [
+        "El nombre de la impresora local",
+        "La puerta de enlace autorizada para esa subred",
+        "La versión del editor de documentos"
+      ],
+      "answer": "La puerta de enlace autorizada para esa subred",
+      "explanation": "El acceso local funciona y la configuración de salida no coincide con el diseño. Corresponde verificar ese parámetro."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Cada equipo usa un prefijo /24.",
+      "intro": "¿Qué par representa dos redes diferentes?",
+      "options": [
+        "192.168.5.10 y 192.168.5.11",
+        "192.168.7.30 y 192.168.7.40",
+        "192.168.5.10 y 192.168.6.10"
+      ],
+      "answer": "192.168.5.10 y 192.168.6.10",
+      "explanation": "Los primeros tres grupos difieren. Los equipos pertenecen a 192.168.5.0/24 y 192.168.6.0/24."
+    }
+  ]
+}

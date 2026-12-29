@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Cuándo derivar",
+      "intro": "Escalar permite que el caso llegue a quien tiene autorización, especialidad o capacidad para resolverlo.",
+      "concepts": [
+        {
+          "label": "Permisos",
+          "text": "Si un cambio solo puede hacerlo el administrador central, deriva con las observaciones disponibles."
+        },
+        {
+          "label": "Especialidad",
+          "text": "Un riesgo visible requiere detener la revisión y comunicarlo al personal responsable."
+        },
+        {
+          "label": "Dependencia",
+          "text": "Si el proveedor debe corregir un servicio institucional, coordina la transferencia y sigue el estado."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Asocia el caso con el motivo de la derivación",
+      "options": [
+        "Riesgo y especialidad",
+        "Dependencia externa",
+        "Límite de autorización"
+      ],
+      "matches": [
+        {
+          "prompt": "Modificar una regla requiere permiso del administrador.",
+          "answer": "Límite de autorización"
+        },
+        {
+          "prompt": "Se detecta daño eléctrico visible.",
+          "answer": "Riesgo y especialidad"
+        },
+        {
+          "prompt": "Un fallo del servicio debe atenderlo su proveedor.",
+          "answer": "Dependencia externa"
+        }
+      ],
+      "explanation": "El motivo orienta a quién debe recibir el caso y cómo se mantiene el seguimiento."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Entrega y seguimiento",
+      "title": "Envía evidencia que permita continuar",
+      "intro": "Una derivación útil permite retomar el trabajo desde la última prueba realizada.",
+      "concepts": [
+        {
+          "label": "Entrega técnica",
+          "text": "Incluye ticket, alcance, hora, configuración pertinente y pruebas con sus resultados."
+        },
+        {
+          "label": "Pendientes",
+          "text": "Distingue lo descartado de lo que aún debe comprobarse. Evita adjuntar credenciales o datos ajenos."
+        },
+        {
+          "label": "Comunicación",
+          "text": "Informa quién revisa el problema, en qué estado está y cuándo habrá otra actualización."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Si ya hiciste pruebas, basta con copiar al escalar el primer mensaje del usuario.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "Las pruebas y sus resultados ayudan al equipo receptor a conservar evidencia y evitar comprobaciones repetidas."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Un servicio central presenta un error persistente.",
+      "intro": "¿Qué entrega permite seguir el diagnóstico?",
+      "options": [
+        "Un enlace al panel y una suposición de causa sin pruebas",
+        "Descripción, alcance, hora de la falla y resultados de las pruebas",
+        "Una captura sin fecha ni indicación de qué puesto se probó"
+      ],
+      "answer": "Descripción, alcance, hora de la falla y resultados de las pruebas",
+      "explanation": "Los registros con condiciones y resultados permiten reproducir el caso y comprobar el alcance reportado."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "El usuario pregunta por qué todavía no se ha cerrado su caso escalado.",
+      "intro": "¿Qué información le das?",
+      "options": [
+        "Estado actual, quién lo revisa y cuándo recibirá una actualización",
+        "El nombre del proveedor sin indicar qué queda pendiente",
+        "Una fecha definitiva de solución sin confirmación"
+      ],
+      "answer": "Estado actual, quién lo revisa y cuándo recibirá una actualización",
+      "explanation": "El seguimiento aclara la responsabilidad y el próximo contacto aunque el trabajo técnico siga en curso."
+    }
+  ]
+}
