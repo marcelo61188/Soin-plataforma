@@ -270,12 +270,20 @@ button:focus-visible, a:focus-visible {
 .welcome h1 span { color: var(--red); }
 .welcome p, .section-subtitle { margin: 0; color: var(--muted); line-height: 1.5; }
 .welcome p { font-size: 15px; }
-.dashboard-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, 290px); align-items: start; gap: 22px; }
-.primary-content, .insights { min-width: 0; }
-.insights { display: grid; gap: 20px; }
+.dashboard-grid {
+  display: grid;
+  grid-template:
+    "hero insights" min-content
+    "modules insights" 1fr
+    / minmax(0, 1fr) minmax(245px, 290px);
+  align-items: start;
+  gap: 27px 22px;
+}
+.insights { grid-area: insights; min-width: 0; display: grid; gap: 20px; }
 
 /* Presentación de soporte informático con una cuadrícula y la mascota. */
 .hero {
+  grid-area: hero;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -345,7 +353,7 @@ button:focus-visible, a:focus-visible {
 .hero-art img { display: block; width: 100%; height: auto; }
 
 /* Tarjetas de los módulos. */
-.modules-section { margin-top: 27px; }
+.modules-section { grid-area: modules; }
 .modules-section h2, .insight-card h2 {
   margin: 0 0 4px;
   font-size: 20px;
@@ -521,14 +529,14 @@ body.panel-open { overflow: hidden; }
 /* Adaptación a pantallas pequeñas. */
 @media (max-width: 1180px) {
   :root { --sidebar-width: 205px; }
-  .dashboard-grid { grid-template-columns: minmax(0, 1fr) 245px; gap: 16px; }
+  .dashboard-grid { grid-template-columns: minmax(0, 1fr) 245px; column-gap: 16px; }
   .insight-card { padding: 17px; }
   .progress-summary { gap: 9px; }
   .progress-ring { width: 76px; height: 76px; flex-basis: 76px; }
   .progress-ring span { width: 62px; height: 62px; font-size: 18px; }
 }
 @media (max-width: 980px) {
-  .dashboard-grid { grid-template-columns: minmax(0, 1fr); }
+  .dashboard-grid { grid-template: "hero" "insights" "modules" / minmax(0, 1fr); row-gap: 16px; }
   .insights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {

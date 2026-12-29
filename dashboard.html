@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#171719">
   <title>Mi espacio de aprendizaje | Soin</title>
   <link rel="icon" href="./assets/icons/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="./css/dashboard.css?v=6">
+  <link rel="stylesheet" href="./css/dashboard.css?v=7">
   <script src="./js/dashboard-data.js?v=ad0e913d7a1c" defer></script>
   <script src="./js/lesson-storage.js?v=1" defer></script>
   <script src="./js/progress-data.js?v=4" defer></script>
@@ -29,26 +29,16 @@
         </section>
 
         <div class="dashboard-grid">
-          <div class="primary-content">
-            <!-- Presentación del itinerario de soporte informático. -->
-            <section class="hero" aria-labelledby="hero-title">
-              <div class="hero-copy">
-                <p class="hero-label">Soporte técnico informático</p>
-                <h2 id="hero-title">Aprende a resolver fallas informáticas</h2>
-                <p>Explora cómo diagnosticar equipos, mantener sistemas y solucionar problemas de red.</p>
-                <a class="primary-button" href="#modules-title" data-destination="continue">Seguir aprendiendo <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              </div>
-              <div class="hero-art"><img src="./assets/images/mascota.webp" alt="Mascota de Soin"></div>
-            </section>
-
-            <!-- Catálogo de módulos del proyecto. -->
-            <section class="modules-section" aria-labelledby="modules-title">
-              <h2 id="modules-title" tabindex="-1">Módulos de soporte informático</h2>
-              <p class="section-subtitle">Elige un área para explorar sus contenidos.</p>
-              <div class="module-grid" id="module-grid"></div>
-            </section>
-
-          </div>
+          <!-- Presentación del itinerario de soporte informático. -->
+          <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+              <p class="hero-label">Soporte técnico informático</p>
+              <h2 id="hero-title">Aprende a resolver fallas informáticas</h2>
+              <p>Explora cómo diagnosticar equipos, mantener sistemas y solucionar problemas de red.</p>
+              <a class="primary-button" href="#modules-title" data-destination="continue">Seguir aprendiendo <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="hero-art"><img src="./assets/images/mascota.webp" alt="Mascota de Soin"></div>
+          </section>
 
           <!-- Resumen del progreso y próxima meta. -->
           <aside class="insights" aria-label="Resumen del aprendizaje">
@@ -75,6 +65,13 @@
               <a class="goal-link" href="./pages/mis-logros.html" data-destination="achievements">Ver mis logros <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </section>
           </aside>
+
+          <!-- Catálogo de módulos del proyecto. -->
+          <section class="modules-section" aria-labelledby="modules-title">
+            <h2 id="modules-title" tabindex="-1">Módulos de soporte informático</h2>
+            <p class="section-subtitle">Elige un área para explorar sus contenidos.</p>
+            <div class="module-grid" id="module-grid"></div>
+          </section>
         </div>
       </main>
     </div>
