@@ -1,0 +1,93 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Acceso y responsabilidad",
+      "intro": "Una cuenta de soporte puede abrir carpetas de muchas personas. Antes de usarla, confirma qué revisión te autorizaron y para qué.",
+      "concepts": [
+        {
+          "label": "Alcance",
+          "text": "Para resolver un problema de impresión, empieza con la configuración y un documento de prueba. Deja cerradas las carpetas ajenas a la tarea."
+        },
+        {
+          "label": "Autorización",
+          "text": "Si necesitas un archivo concreto, explica por qué y pide a la persona que indique qué archivo autoriza usar."
+        },
+        {
+          "label": "Evidencia",
+          "text": "Anota la acción y el mensaje de error. Un ejemplo ficticio puede reproducir la falla sin incluir datos reales."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Alcance del diagnóstico",
+      "title": "Aparece una carpeta personal durante la reparación.",
+      "intro": "La falla de impresión se reproduce con un archivo de prueba autorizado. ¿Cómo continúas?",
+      "options": [
+        "Revisar los nombres de la carpeta por si aparece una pista",
+        "Usar el archivo de prueba y anotar el error de impresión",
+        "Guardar una copia de la carpeta para revisar después"
+      ],
+      "answer": "Usar el archivo de prueba y anotar el error de impresión",
+      "explanation": "El archivo autorizado aporta la evidencia necesaria y mantiene la tarea dentro del alcance acordado."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Evidencia y privacidad",
+      "title": "Registra lo necesario para resolver la falla",
+      "intro": "Antes de adjuntar información a un ticket, piensa quién la verá y qué detalle necesita para actuar.",
+      "concepts": [
+        {
+          "label": "Reproducir",
+          "text": "Si puedes, repite el problema con una cuenta de prueba y captura ese resultado."
+        },
+        {
+          "label": "Reducir",
+          "text": "Si necesitas la captura original, conserva el mensaje de error y elimina de la copia los elementos ajenos a la falla."
+        },
+        {
+          "label": "Compartir",
+          "text": "Entrega la evidencia al equipo autorizado mediante el canal de soporte."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "El acceso técnico autoriza revisar cualquier archivo que se pueda abrir.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "El acceso describe lo que la cuenta permite hacer. La autorización depende de la tarea y de los permisos acordados."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Una captura muestra el error y el nombre de otra persona.",
+      "intro": "Necesitas conservar evidencia para el ticket. ¿Qué haces?",
+      "options": [
+        "Repetir la falla con datos ficticios o recortar lo ajeno al error",
+        "Adjuntar la captura completa con una nota de que es privada",
+        "Copiar el documento original para que se vea todo el contexto"
+      ],
+      "answer": "Repetir la falla con datos ficticios o recortar lo ajeno al error",
+      "explanation": "La prueba conserva el mensaje relevante. Quitar el nombre evita exponer información que no aporta al diagnóstico."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Un compañero pide ver carpetas ajenas durante la reparación.",
+      "intro": "¿Qué respuesta respeta tu rol y permite seguir trabajando?",
+      "options": [
+        "Mostrar los nombres de archivo sin abrir los documentos",
+        "Dar acceso temporal mientras termina la prueba",
+        "Explicar el alcance autorizado y continuar con el archivo de prueba"
+      ],
+      "answer": "Explicar el alcance autorizado y continuar con el archivo de prueba",
+      "explanation": "El permiso para solucionar la incidencia no incluye mostrar carpetas ajenas. Puedes continuar con los datos que sí fueron autorizados."
+    }
+  ]
+}

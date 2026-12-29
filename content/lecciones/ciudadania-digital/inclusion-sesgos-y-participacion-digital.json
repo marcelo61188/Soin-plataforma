@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Barreras de participación",
+      "intro": "Dos estudiantes pueden intentar la misma actividad con dispositivos, conexión o formas de interacción distintas. Revisa qué barreras aparecen al completar la tarea.",
+      "concepts": [
+        {
+          "label": "Teclado",
+          "text": "Verifica que se pueda recorrer la interfaz, identificar el foco y activar los controles sin ratón."
+        },
+        {
+          "label": "Texto y audio",
+          "text": "Nombra los controles con claridad. Ofrece subtítulos en videos o una transcripción cuando el contenido sea solo de audio."
+        },
+        {
+          "label": "Acceso móvil",
+          "text": "Prueba una versión ligera o descargable para conexiones irregulares."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Elige una mejora para cada barrera",
+      "options": [
+        "Etiqueta descriptiva",
+        "Solicitar revisión humana",
+        "Ofrecer una transcripción"
+      ],
+      "matches": [
+        {
+          "prompt": "Un audio incluye las instrucciones y no hay versión de texto.",
+          "answer": "Ofrecer una transcripción"
+        },
+        {
+          "prompt": "Un botón tiene solo un símbolo y su propósito no se entiende.",
+          "answer": "Etiqueta descriptiva"
+        },
+        {
+          "prompt": "Una decisión automática deja fuera una respuesta válida.",
+          "answer": "Solicitar revisión humana"
+        }
+      ],
+      "explanation": "Cada mejora resuelve una barrera concreta. La transcripción da acceso al contenido, la etiqueta explica el control y la revisión permite corregir una decisión."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Revisar sesgos",
+      "title": "Compara casos equivalentes",
+      "intro": "Una regla automática puede generar resultados injustos si se apoya en un dato que no mide lo que interesa, como usar la velocidad de conexión para valorar el esfuerzo.",
+      "concepts": [
+        {
+          "label": "Criterio",
+          "text": "Define qué debería medir la regla y comprueba si el dato elegido lo representa."
+        },
+        {
+          "label": "Evidencia",
+          "text": "Compara casos equivalentes cambiando solo la característica que sospechas que afecta el resultado."
+        },
+        {
+          "label": "Corrección",
+          "text": "Permite que la persona reporte el problema y que alguien revise el caso."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Usar la calidad de conexión como indicador de esfuerzo puede perjudicar a quien tiene acceso irregular.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Verdadero",
+      "explanation": "Una conexión irregular puede retrasar el envío aunque la persona haya trabajado lo mismo que sus compañeros."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "El portal exige arrastrar fichas con el ratón para continuar.",
+      "intro": "¿Qué cambio permite completar esa misma tarea desde el teclado?",
+      "options": [
+        "Cambiar el color de las fichas al seleccionarlas",
+        "Aumentar el tiempo disponible para arrastrar",
+        "Añadir controles para seleccionar y mover las fichas con el teclado"
+      ],
+      "answer": "Añadir controles para seleccionar y mover las fichas con el teclado",
+      "explanation": "Una alternativa operable con teclado ofrece la misma tarea sin depender de un movimiento con el ratón."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "El buscador escolar acepta «fisica» y rechaza «física».",
+      "intro": "El requisito indica que ambas formas deben encontrar el mismo libro. ¿Qué prueba aísla el fallo?",
+      "options": [
+        "Comparar consultas que solo cambien en la tilde y registrar sus resultados",
+        "Probar títulos distintos en cada dispositivo",
+        "Medir el tiempo de respuesta de una consulta que sí funciona"
+      ],
+      "answer": "Comparar consultas que solo cambien en la tilde y registrar sus resultados",
+      "explanation": "Al cambiar solo la tilde se puede observar si esa característica explica la diferencia de resultados."
+    }
+  ]
+}

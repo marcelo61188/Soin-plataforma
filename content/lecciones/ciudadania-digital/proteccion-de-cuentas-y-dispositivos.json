@@ -1,0 +1,101 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Capas de protección",
+      "intro": "En el aula se usan cuentas y equipos distintos. Cada medida reduce un riesgo concreto.",
+      "concepts": [
+        {
+          "label": "Contraseñas",
+          "text": "Usa una contraseña larga y única para cada cuenta. Un gestor aprobado por la institución puede ayudarte a guardarlas."
+        },
+        {
+          "label": "Multifactor",
+          "text": "Activa una comprobación adicional si el servicio la ofrece. Revisa que tú hayas iniciado la solicitud antes de aprobarla."
+        },
+        {
+          "label": "Equipos compartidos",
+          "text": "Bloquea la pantalla cuando te alejes y aplica las actualizaciones aprobadas desde los canales oficiales."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Relaciona cada riesgo con la medida más directa",
+      "options": [
+        "Contraseñas distintas",
+        "Bloquear la pantalla",
+        "Aplicar la actualización"
+      ],
+      "matches": [
+        {
+          "prompt": "Dejas una sesión abierta al alejarte del equipo del aula.",
+          "answer": "Bloquear la pantalla"
+        },
+        {
+          "prompt": "Tienes la misma contraseña en dos servicios.",
+          "answer": "Contraseñas distintas"
+        },
+        {
+          "prompt": "Hay una corrección aprobada para una falla del equipo.",
+          "answer": "Aplicar la actualización"
+        }
+      ],
+      "explanation": "Bloquear protege una sesión abierta, separar las contraseñas limita el impacto de una filtración y actualizar aplica correcciones disponibles."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Alertas inesperadas",
+      "title": "Verifica una solicitud antes de actuar",
+      "intro": "Puede llegar una aprobación de inicio de sesión que tú no pediste. Si aparece, recházala y contacta al soporte oficial por una vía conocida.",
+      "concepts": [
+        {
+          "label": "Códigos",
+          "text": "Escribe un código de verificación solo en el servicio oficial y en un inicio que tú hayas solicitado. Evita dictarlo por teléfono o enviarlo por chat."
+        },
+        {
+          "label": "Canal oficial",
+          "text": "Accede a la cuenta o al soporte desde el portal que ya conoces. Consulta allí si hubo un inicio de sesión inesperado."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Es adecuado dictar un código de acceso a alguien que llama diciendo ser soporte.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "El código se usa para verificar tu acceso. Si alguien lo solicita por teléfono, verifica la situación por el canal oficial."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Tu teléfono pide aprobar un inicio que no solicitaste.",
+      "intro": "¿Qué haces primero?",
+      "options": [
+        "Aprobarlo una vez y revisar la cuenta más tarde",
+        "Responder a la alerta enviando el código por chat a soporte",
+        "Rechazar la solicitud y comunicarlo por el canal oficial"
+      ],
+      "answer": "Rechazar la solicitud y comunicarlo por el canal oficial",
+      "explanation": "La aprobación permitiría continuar un acceso que no iniciaste. Rechazarla y reportarla ayuda a proteger la cuenta."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Quieres limitar el impacto si se filtra una contraseña.",
+      "intro": "¿Qué configuración protege mejor tus dos cuentas del curso?",
+      "options": [
+        "Contraseñas distintas y autenticación multifactor donde esté disponible",
+        "Una contraseña larga compartida y una misma pista para recordarla",
+        "Cambiar los nombres visibles y conservar la contraseña compartida"
+      ],
+      "answer": "Contraseñas distintas y autenticación multifactor donde esté disponible",
+      "explanation": "Con contraseñas distintas, la credencial filtrada no sirve en la otra cuenta. El multifactor añade una comprobación al acceso."
+    }
+  ]
+}

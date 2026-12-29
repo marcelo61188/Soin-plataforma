@@ -1,0 +1,97 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Verificación independiente",
+      "intro": "Un aviso inesperado puede exigir que abras un archivo o que entres a tu cuenta de inmediato. Antes de actuar, comprueba el aviso desde una vía que conozcas.",
+      "concepts": [
+        {
+          "label": "Señales",
+          "text": "La presión de tiempo y la solicitud de datos de acceso merecen verificación. Un logotipo familiar no confirma quién envió el mensaje."
+        },
+        {
+          "label": "Comprobación",
+          "text": "Abre el portal oficial desde una dirección conocida o consulta al soporte mediante un contacto institucional que ya tenías."
+        },
+        {
+          "label": "Reporte",
+          "text": "Si parece sospechoso, usa el canal institucional de reporte. Evita reenviarlo al grupo o abrir sus enlaces."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "label": "Práctica · Ordenamiento",
+      "title": "Decide cómo responder a un correo inesperado",
+      "intro": "El mensaje pide iniciar sesión mediante un enlace. El colegio tiene un canal de verificación y otro de reporte.",
+      "options": [
+        "Reportar por el canal institucional",
+        "Pausar y evitar el enlace recibido",
+        "Consultar por una vía oficial conocida"
+      ],
+      "answer": [
+        "Pausar y evitar el enlace recibido",
+        "Consultar por una vía oficial conocida",
+        "Reportar por el canal institucional"
+      ],
+      "explanation": "Primero evita actuar mediante el correo. La vía oficial permite comprobar el aviso y el reporte ayuda a que la institución atienda el mensaje sospechoso."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Antes de difundir",
+      "title": "Comprueba fecha, autor y contexto",
+      "intro": "En el chat del curso aparece una captura que anuncia una suspensión. Puede estar incompleta o corresponder a otra fecha.",
+      "concepts": [
+        {
+          "label": "Autor",
+          "text": "Busca quién emitió el aviso en el canal oficial del colegio."
+        },
+        {
+          "label": "Fecha y alcance",
+          "text": "Comprueba a qué día, sede y grupos aplica."
+        },
+        {
+          "label": "Confirmación",
+          "text": "Si falta el aviso oficial, espera una confirmación antes de compartir la información con otras personas."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Un logotipo familiar permite confirmar el origen de un mensaje.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "La apariencia no demuestra quién envió el mensaje. Consulta la fuente oficial desde una vía independiente."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Circula un aviso de suspensión sin fecha ni fuente.",
+      "intro": "¿Qué paso permite verificar si corresponde a tu curso?",
+      "options": [
+        "Confirmar si varias personas reenviaron la misma captura",
+        "Consultar el canal oficial y comprobar fecha y grupos afectados",
+        "Preguntar en el mismo chat si el mensaje parece reciente"
+      ],
+      "answer": "Consultar el canal oficial y comprobar fecha y grupos afectados",
+      "explanation": "La fuente oficial permite confirmar si el aviso sigue vigente y a quién aplica."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Un mensaje asegura que tu cuenta se cerrará en cinco minutos.",
+      "intro": "¿Qué vía te permite comprobarlo sin depender del mensaje?",
+      "options": [
+        "Abrir el portal oficial siguiendo una dirección que ya conocías",
+        "Revisar el aviso en el enlace incluido",
+        "Responder al remitente para pedir otra dirección"
+      ],
+      "answer": "Abrir el portal oficial siguiendo una dirección que ya conocías",
+      "explanation": "El portal conocido permite revisar el estado de tu cuenta sin seguir las indicaciones de un mensaje dudoso."
+    }
+  ]
+}

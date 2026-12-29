@@ -1,0 +1,101 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Huella digital",
+      "intro": "En el chat del curso compartes archivos, comentas y reaccionas. Esas acciones dejan rastros que pueden llegar a más personas de las que imaginabas.",
+      "concepts": [
+        {
+          "label": "Copias",
+          "text": "Alguien puede guardar una captura o reenviar un mensaje. Borrar el original no elimina esas copias."
+        },
+        {
+          "label": "Público",
+          "text": "Antes de enviar, comprueba quién tiene acceso al chat y si las personas que aparecen aceptaron esa difusión."
+        },
+        {
+          "label": "Propósito",
+          "text": "Si quieres mostrar un error técnico, recorta nombres y fotos que no aportan al ejemplo."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Elige una respuesta para cada situación",
+      "options": [
+        "Revisar el permiso",
+        "Preguntar con respeto",
+        "Reportar y pedir apoyo"
+      ],
+      "matches": [
+        {
+          "prompt": "No sabes si el archivo del grupo es la versión correcta.",
+          "answer": "Preguntar con respeto"
+        },
+        {
+          "prompt": "Quieres publicar una foto en la que aparece otra persona.",
+          "answer": "Revisar el permiso"
+        },
+        {
+          "prompt": "Una persona recibe burlas repetidas en el chat.",
+          "answer": "Reportar y pedir apoyo"
+        }
+      ],
+      "explanation": "Una duda se puede aclarar con una pregunta. La foto requiere revisar el permiso. Ante hostigamiento, el canal de reporte y una persona adulta de confianza pueden ayudar."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Convivencia",
+      "title": "Elige el canal según el problema",
+      "intro": "Una versión equivocada y una publicación humillante requieren respuestas distintas.",
+      "concepts": [
+        {
+          "label": "Desacuerdo",
+          "text": "Describe lo que viste y propón una acción concreta. Un mensaje privado puede facilitar que la otra persona corrija el archivo."
+        },
+        {
+          "label": "Hostigamiento",
+          "text": "Usa el canal de reporte y pide apoyo a una persona adulta de confianza. Evita ampliar la difusión de la publicación."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Borrar la publicación original elimina también todas las copias.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "Las capturas o reenvíos que hicieron otras personas pueden seguir disponibles aunque se borre el original."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Circula una captura humillante en el chat del curso.",
+      "intro": "¿Qué opción ayuda a atender el problema con menor difusión?",
+      "options": [
+        "Reenviarla al grupo para preguntar quién la publicó",
+        "Reportarla por el canal previsto y pedir apoyo a una persona adulta de confianza",
+        "Responder a la publicación citando la captura completa"
+      ],
+      "answer": "Reportarla por el canal previsto y pedir apoyo a una persona adulta de confianza",
+      "explanation": "El reporte permite que alguien responsable revise la situación. Evitar nuevos envíos reduce la difusión de la captura."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Una compañera compartió la versión anterior del informe.",
+      "intro": "¿Qué mensaje facilita resolver la confusión?",
+      "options": [
+        "«Abrí el archivo del martes. ¿Revisamos cuál se debe entregar?»",
+        "«Borra todo de la carpeta para que no vuelva a pasar».",
+        "«Que otra persona se encargue de subirlo desde ahora»."
+      ],
+      "answer": "«Abrí el archivo del martes. ¿Revisamos cuál se debe entregar?»",
+      "explanation": "El mensaje identifica el archivo y propone comprobar la versión correcta sin convertir el error en un ataque personal."
+    }
+  ]
+}

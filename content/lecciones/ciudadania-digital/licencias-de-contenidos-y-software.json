@@ -1,0 +1,109 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Condiciones de Creative Commons",
+      "intro": "Antes de usar un recurso en una campaña, lee la licencia exacta. Las siglas indican condiciones que pueden combinarse.",
+      "concepts": [
+        {
+          "label": "BY · Atribución",
+          "text": "Da crédito de la forma requerida e indica si hiciste cambios cuando corresponda."
+        },
+        {
+          "label": "SA · CompartirIgual",
+          "text": "Si publicas una adaptación, usa la misma licencia o una compatible admitida."
+        },
+        {
+          "label": "NC · NoComercial",
+          "text": "La licencia limita el uso a fines no comerciales."
+        },
+        {
+          "label": "ND · SinDerivados",
+          "text": "La licencia no permite compartir adaptaciones de la obra."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Interpreta las condiciones de reutilización",
+      "options": [
+        "Limitar adaptaciones publicadas",
+        "Dar el crédito requerido",
+        "Compartir con licencia compatible"
+      ],
+      "matches": [
+        {
+          "prompt": "BY",
+          "answer": "Dar el crédito requerido"
+        },
+        {
+          "prompt": "SA",
+          "answer": "Compartir con licencia compatible"
+        },
+        {
+          "prompt": "ND",
+          "answer": "Limitar adaptaciones publicadas"
+        }
+      ],
+      "explanation": "BY pide atribución, SA conserva las condiciones al compartir una adaptación y ND impide distribuirla bajo esa licencia."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Licencias de software",
+      "title": "Comprueba cuántos equipos cubre el permiso",
+      "intro": "La institución puede tener derecho a usar un programa en cierto número de equipos o durante un plazo.",
+      "concepts": [
+        {
+          "label": "Puestos",
+          "text": "Revisa los términos de las plazas o instalaciones disponibles antes de instalar en el laboratorio."
+        },
+        {
+          "label": "Plazo",
+          "text": "Una prueba de treinta días sirve para evaluar el programa durante ese periodo según sus condiciones."
+        },
+        {
+          "label": "Instalación",
+          "text": "Confirma la autorización institucional y usa una fuente aprobada para obtener el instalador."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Una licencia de un puesto cubre la instalación en todo el laboratorio.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "La cantidad de instalaciones o puestos depende del permiso concedido. Una licencia para un puesto no cubre automáticamente los equipos restantes."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "El curso adapta una infografía CC BY-SA 4.0.",
+      "intro": "¿Qué debe acompañar a la versión publicada?",
+      "options": [
+        "La atribución de la obra y una licencia igual o compatible para la adaptación",
+        "Solo el nombre de quien editó la infografía",
+        "Una licencia elegida únicamente por el equipo, con o sin atribución"
+      ],
+      "answer": "La atribución de la obra y una licencia igual o compatible para la adaptación",
+      "explanation": "BY exige atribución. SA exige compartir la versión adaptada con la misma licencia o una compatible admitida."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Cinco equipos necesitan un programa y quedan dos plazas autorizadas.",
+      "intro": "¿Qué decisión cubre la necesidad del laboratorio?",
+      "options": [
+        "Usar la misma activación para todos y revisar las plazas después",
+        "Solicitar las plazas necesarias o elegir un programa autorizado que cubra a los cinco",
+        "Instalar primero en todos y limitar el acceso a dos estudiantes"
+      ],
+      "answer": "Solicitar las plazas necesarias o elegir un programa autorizado que cubra a los cinco",
+      "explanation": "Solicitar plazas o elegir una alternativa autorizada permite cubrir el uso que tendrá el laboratorio."
+    }
+  ]
+}

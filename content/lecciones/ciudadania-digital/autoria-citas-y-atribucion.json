@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Reconocer la fuente",
+      "intro": "Una buena referencia muestra de dónde salió la información. Sirve aunque redactes la explicación con tus palabras.",
+      "concepts": [
+        {
+          "label": "Paráfrasis",
+          "text": "Explica la idea con tu propia redacción e indica el texto del que la tomaste."
+        },
+        {
+          "label": "Cita textual",
+          "text": "Distingue las palabras copiadas, por ejemplo con comillas, y registra la fuente. Incluye la página si está disponible."
+        },
+        {
+          "label": "Atribución",
+          "text": "Para un recurso visual, anota quién lo creó, dónde se encontró y qué licencia tiene, si se indica."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Cambiar algunas palabras elimina la necesidad de citar el manual.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "La idea sigue procediendo del manual. La referencia permite comprobar su origen y reconocer la autoría."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Permisos de reutilización",
+      "title": "Comprueba qué puedes publicar",
+      "intro": "Quieres usar una foto en un afiche escolar. Citar la foto informa quién la hizo. Su licencia o una autorización indican qué usos están permitidos.",
+      "concepts": [
+        {
+          "label": "Fuente original",
+          "text": "Busca la ficha de la imagen y la licencia indicada por quien tiene los derechos."
+        },
+        {
+          "label": "Uso previsto",
+          "text": "Comprueba si las condiciones cubren la publicación y cualquier adaptación que quieras hacer."
+        },
+        {
+          "label": "Alternativa",
+          "text": "Si no puedes verificar el permiso, solicita autorización o elige una imagen con condiciones compatibles."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Relaciona la acción con lo que aporta",
+      "options": [
+        "Distinguir texto literal",
+        "Ver condiciones de uso",
+        "Reconocer el origen"
+      ],
+      "matches": [
+        {
+          "prompt": "Incluir la referencia del manual.",
+          "answer": "Reconocer el origen"
+        },
+        {
+          "prompt": "Consultar la licencia de una imagen.",
+          "answer": "Ver condiciones de uso"
+        },
+        {
+          "prompt": "Poner entre comillas una frase copiada.",
+          "answer": "Distinguir texto literal"
+        }
+      ],
+      "explanation": "La referencia reconoce la fuente, la licencia indica condiciones de uso y las comillas distinguen las palabras copiadas."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Una fotografía de Internet encaja en el afiche del curso.",
+      "intro": "La página no indica licencia. ¿Qué opción permite seguir preparando una publicación responsable?",
+      "options": [
+        "Publicarla con el nombre del fotógrafo y dar por hecho el permiso",
+        "Recortarla para que aparezca solo la parte necesaria y publicarla",
+        "Solicitar autorización o elegir otra foto con permiso compatible"
+      ],
+      "answer": "Solicitar autorización o elegir otra foto con permiso compatible",
+      "explanation": "La atribución reconoce la autoría. Para reutilizar la foto también debes comprobar que tienes permiso para el uso previsto."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Resumiste con tus palabras una explicación de un manual.",
+      "intro": "¿Qué información debe quedar en el informe para que otra persona pueda verificar el origen?",
+      "options": [
+        "El nombre del archivo final que entregaste",
+        "La referencia al manual del que tomaste la idea",
+        "Solo una nota que diga «redacción propia»"
+      ],
+      "answer": "La referencia al manual del que tomaste la idea",
+      "explanation": "La referencia permite localizar la idea en su fuente, aunque hayas cambiado la redacción."
+    }
+  ]
+}
