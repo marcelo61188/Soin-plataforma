@@ -1,0 +1,95 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Variables y condiciones",
+      "intro": "El aula necesita saber cuántos equipos están activos. Una variable guarda el total a medida que se revisa la lista.",
+      "concepts": [
+        {
+          "label": "Inicializar",
+          "text": "Antes de recorrer la lista, asigna 0 al contador de equipos activos."
+        },
+        {
+          "label": "Decidir",
+          "text": "Para cada equipo, comprueba su estado. Si está activo, suma 1. Si está inactivo, conserva el total."
+        },
+        {
+          "label": "Devolver",
+          "text": "Muestra el total al terminar el recorrido para incluir todos los equipos."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Acumular un total",
+      "title": "La lista contiene tres equipos activos.",
+      "intro": "¿Qué pasa si el contador se pone en cero al inicio de cada vuelta y después se suma 1?",
+      "options": [
+        "El resultado final es 3",
+        "El resultado final es 0",
+        "El resultado final es 1"
+      ],
+      "answer": "El resultado final es 1",
+      "explanation": "Reiniciar al principio de cada vuelta borra el total anterior. Al terminar solo queda el incremento de la última vuelta."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Bucles con salida",
+      "title": "Comprueba cuándo termina la repetición",
+      "intro": "Un recorrido por elementos se detiene al final de la lista. Un bucle con MIENTRAS depende de una condición que se vuelve a evaluar en cada vuelta.",
+      "concepts": [
+        {
+          "label": "Inicio",
+          "text": "Con una lista de cuatro elementos, empieza en i = 0 para apuntar a la primera posición."
+        },
+        {
+          "label": "Condición",
+          "text": "MIENTRAS i < 4 permite revisar las posiciones 0, 1, 2 y 3."
+        },
+        {
+          "label": "Actualización",
+          "text": "Después de cada revisión, suma 1 a i. Al llegar a 4, la condición deja de cumplirse."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Aplicar una condición",
+      "title": "Solo se cuentan los equipos disponibles.",
+      "intro": "¿En qué momento debe sumarse 1 al contador?",
+      "options": [
+        "Cada vez que el equipo actual esté disponible",
+        "Al inicio de cada vuelta, antes de revisar el estado",
+        "Una vez al final si la lista tiene algún equipo"
+      ],
+      "answer": "Cada vez que el equipo actual esté disponible",
+      "explanation": "Cada equipo disponible aporta una unidad. La condición controla cuándo se realiza el incremento."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "La lista tiene los estados activo, inactivo, activo e inactivo.",
+      "intro": "El contador empieza en 0 y suma 1 solo en los estados activos. ¿Qué total devuelve?",
+      "options": [
+        "1",
+        "2",
+        "4"
+      ],
+      "answer": "2",
+      "explanation": "Aportan un incremento el primer y el tercer equipo. Los otros dos conservan el valor acumulado."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "El bucle se queda revisando la primera posición.",
+      "intro": "Usa MIENTRAS i < 4 e inicia con i = 0, pero i no cambia. ¿Cómo recorres exactamente las cuatro posiciones?",
+      "options": [
+        "Cambiar la condición a i ≤ 4 y mantener i en 0",
+        "Reiniciar i a 0 al terminar cada vuelta",
+        "Incrementar i en 1 después de revisar cada posición"
+      ],
+      "answer": "Incrementar i en 1 después de revisar cada posición",
+      "explanation": "Así el índice avanza por 0, 1, 2 y 3. Al llegar a 4 sale del bucle."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Pedir datos con claridad",
+      "intro": "Una interfaz de consola guía con texto. Una interfaz gráfica usa controles visibles. En ambas, explica qué dato esperas y qué debe hacer la persona.",
+      "concepts": [
+        {
+          "label": "Etiqueta",
+          "text": "Nombra el dato y su unidad. «Duración en minutos» es más precisa que «Tiempo»."
+        },
+        {
+          "label": "Rango",
+          "text": "Indica límites relevantes antes del envío. Por ejemplo, «Cantidad de equipos, de 1 a 10»."
+        },
+        {
+          "label": "Teclado",
+          "text": "Los campos y botones deben poder alcanzarse en un orden claro. La persona necesita identificar qué control tiene el foco en cada momento."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Etiquetar un campo",
+      "title": "El formulario necesita la duración de una reserva en minutos.",
+      "intro": "¿Qué etiqueta permite entender el dato sin pedir ayuda?",
+      "options": [
+        "Duración en minutos",
+        "Tiempo aproximado",
+        "Datos de la reserva"
+      ],
+      "answer": "Duración en minutos",
+      "explanation": "La etiqueta identifica la duración y especifica en qué unidad debe ingresarse."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Validar y recuperar",
+      "title": "Ayuda a corregir el dato en el mismo formulario",
+      "intro": "Al enviar, se produce un evento que puede activar la validación. Si una entrada es inválida, mantén el formulario disponible para corregirla.",
+      "concepts": [
+        {
+          "label": "Mensaje",
+          "text": "Junto al campo, explica qué valor se acepta. «Cantidad inválida» aporta menos información que indicar el rango."
+        },
+        {
+          "label": "Recuperación",
+          "text": "Conserva los datos válidos para que solo se corrija el campo con el problema."
+        },
+        {
+          "label": "Prueba",
+          "text": "Recorre el formulario con el teclado, envía un valor incorrecto, corrígelo y vuelve a enviar."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Comunicar un error",
+      "title": "El campo inválido cambia de color.",
+      "intro": "¿Qué mejora hace comprensible el error sin depender del color?",
+      "options": [
+        "Cambiar el rojo por un borde más grueso",
+        "Añadir un mensaje junto al campo que explique cómo corregirlo",
+        "Mostrar un icono sin texto en el encabezado"
+      ],
+      "answer": "Añadir un mensaje junto al campo que explique cómo corregirlo",
+      "explanation": "El texto identifica qué debe cambiar la persona. El color puede acompañar ese mensaje."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Una persona escribe 12 y el formulario acepta de 1 a 10.",
+      "intro": "El nombre y el turno ya son válidos. ¿Qué respuesta facilita la corrección?",
+      "options": [
+        "Borrar todo el formulario y señalar la cantidad",
+        "Mostrar «Revisa el formulario» sin identificar el campo",
+        "Mostrar «Ingresa una cantidad entre 1 y 10» junto al campo y conservar los datos válidos"
+      ],
+      "answer": "Mostrar «Ingresa una cantidad entre 1 y 10» junto al campo y conservar los datos válidos",
+      "explanation": "El mensaje identifica la regla y el lugar donde se corrige. Mantener el nombre y el turno evita repetir trabajo."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Debes verificar que el formulario puede usarse sin ratón.",
+      "intro": "¿Qué prueba cubre también la recuperación después de un error?",
+      "options": [
+        "Recorrer los campos, enviar un error, corregirlo y enviar de nuevo usando solo el teclado",
+        "Comprobar que el foco llega al primer campo y terminar con el ratón",
+        "Revisar los textos de las etiquetas sin ejecutar el formulario"
+      ],
+      "answer": "Recorrer los campos, enviar un error, corregirlo y enviar de nuevo usando solo el teclado",
+      "explanation": "La prueba recorre la tarea completa, incluidos el envío, el mensaje y la corrección, con el método de entrada que se quiere comprobar."
+    }
+  ]
+}

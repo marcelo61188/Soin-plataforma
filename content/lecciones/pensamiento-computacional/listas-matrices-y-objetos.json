@@ -1,0 +1,107 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Elegir una estructura",
+      "intro": "La mejor estructura depende de cómo vas a encontrar y actualizar los datos. En el aula puedes llevar un inventario, consultar estados por turno o gestionar tickets.",
+      "concepts": [
+        {
+          "label": "Lista",
+          "text": "Mantiene una colección en orden. Sirve para recorrer equipos por fecha de ingreso."
+        },
+        {
+          "label": "Matriz",
+          "text": "Organiza datos en filas y columnas. Por ejemplo, una fila por aula y una columna por turno."
+        },
+        {
+          "label": "Objeto",
+          "text": "Reúne datos y operaciones de una entidad. Un ticket puede tener un código, un estado y un método para cerrarlo."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Elige cómo representar cada caso",
+      "options": [
+        "Matriz",
+        "Objeto",
+        "Lista"
+      ],
+      "matches": [
+        {
+          "prompt": "Inventario recorrido por fecha de ingreso.",
+          "answer": "Lista"
+        },
+        {
+          "prompt": "Estado consultado por aula y turno.",
+          "answer": "Matriz"
+        },
+        {
+          "prompt": "Ticket con código, estado y acción para cerrar.",
+          "answer": "Objeto"
+        }
+      ],
+      "explanation": "El inventario requiere un orden, el estado de las aulas requiere dos dimensiones y el ticket agrupa propiedades y acciones de una misma entidad."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Clases y métodos",
+      "title": "Organiza datos y comportamientos relacionados",
+      "intro": "Una clase describe qué atributos y métodos tienen sus objetos. Por ejemplo, varios tickets pueden seguir las reglas de una clase Ticket.",
+      "concepts": [
+        {
+          "label": "Encapsulación",
+          "text": "El método cerrar puede exigir una solución registrada antes de cambiar el estado. Así la misma regla se aplica cada vez."
+        },
+        {
+          "label": "Herencia",
+          "text": "Una clase de impresoras puede partir de una clase Equipo y reutilizar propiedades como el identificador."
+        },
+        {
+          "label": "Polimorfismo",
+          "text": "Una impresora y un portátil pueden responder a revisar, aunque un equipo revise el papel y el otro la batería."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Reglas de un objeto",
+      "title": "Un ticket solo debe cerrarse cuando se registre una solución.",
+      "intro": "¿Dónde pondrías la comprobación para aplicarla cada vez que se intenta cerrar?",
+      "options": [
+        "En el método cerrar del ticket",
+        "En el nombre de la lista donde se guarda",
+        "En el orden de las columnas del inventario"
+      ],
+      "answer": "En el método cerrar del ticket",
+      "explanation": "El método comprueba la regla antes de cambiar el estado. Eso protege al objeto desde cualquier pantalla que use esa operación."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Todos los equipos responden al método revisar.",
+      "intro": "La impresora comprueba papel y el portátil comprueba batería. ¿Qué concepto explica que una misma operación tenga comportamientos distintos?",
+      "options": [
+        "Encapsulación",
+        "Una matriz de estados",
+        "Polimorfismo"
+      ],
+      "answer": "Polimorfismo",
+      "explanation": "El mismo nombre de operación sirve para varios tipos de equipo. Cada tipo ejecuta la revisión que le corresponde."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "El reporte muestra cuántas incidencias hay por aula y turno.",
+      "intro": "¿Qué organización aprovecha las dos dimensiones de una matriz?",
+      "options": [
+        "Una fila por aula y una columna por turno",
+        "Una lista con el total general de los turnos",
+        "Un objeto por aula que guarda solo el nombre"
+      ],
+      "answer": "Una fila por aula y una columna por turno",
+      "explanation": "Cada cruce permite localizar directamente el valor de una combinación de aula y turno."
+    }
+  ]
+}

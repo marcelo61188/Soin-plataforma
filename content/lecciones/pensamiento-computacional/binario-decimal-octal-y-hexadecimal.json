@@ -1,0 +1,103 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Valor posicional",
+      "intro": "La base determina cuánto vale cada posición. Desde la derecha, la primera pesa 1, la segunda pesa lo mismo que la base y la tercera pesa la base al cuadrado.",
+      "concepts": [
+        {
+          "label": "Binario · base 2",
+          "text": "Usa 0 y 1. Las primeras posiciones pesan 1, 2, 4 y 8. Así, 1011 en binario vale 8 + 0 + 2 + 1 = 11 en decimal."
+        },
+        {
+          "label": "Octal · base 8",
+          "text": "Usa los dígitos del 0 al 7. Las primeras posiciones pesan 1, 8 y 64."
+        },
+        {
+          "label": "Hexadecimal · base 16",
+          "text": "Usa 0 a 9 y las letras A a F para los valores 10 a 15. Las primeras posiciones pesan 1, 16 y 256."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Conversión a decimal",
+      "title": "Cada 1 aporta el peso de su posición.",
+      "intro": "¿Qué valor decimal representa 1010 en binario?",
+      "options": [
+        "12",
+        "10",
+        "8"
+      ],
+      "answer": "10",
+      "explanation": "Los unos están en las posiciones que pesan 8 y 2. Su suma es 10."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Agrupar bits",
+      "title": "Convierte empezando por la derecha",
+      "intro": "Cuatro bits forman un dígito hexadecimal y tres bits forman uno octal. Si el grupo de la izquierda queda incompleto, añade ceros a su izquierda.",
+      "concepts": [
+        {
+          "label": "A hexadecimal",
+          "text": "11001010 se separa como 1100 | 1010. Los grupos valen 12 y 10, de modo que el resultado se escribe CA."
+        },
+        {
+          "label": "A octal",
+          "text": "11001 se separa como 11 | 001. Al completar el primer grupo queda 011 | 001. Los grupos valen 3 y 1, así que se escribe 31."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Encuentra el mismo valor en otra base",
+      "options": [
+        "Hexadecimal F",
+        "Binario 101",
+        "Octal 10"
+      ],
+      "matches": [
+        {
+          "prompt": "Decimal 8",
+          "answer": "Octal 10"
+        },
+        {
+          "prompt": "Decimal 15",
+          "answer": "Hexadecimal F"
+        },
+        {
+          "prompt": "Decimal 5",
+          "answer": "Binario 101"
+        }
+      ],
+      "explanation": "10 en octal vale 8. F en hexadecimal vale 15. 101 en binario vale 4 + 1 = 5."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "El registro muestra 2F en hexadecimal.",
+      "intro": "¿Qué valor decimal debes anotar?",
+      "options": [
+        "32",
+        "35",
+        "47"
+      ],
+      "answer": "47",
+      "explanation": "El 2 ocupa la posición de peso 16 y F vale 15. La suma 2 × 16 + 15 da 47."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Debes registrar 25 decimal en octal.",
+      "intro": "¿Qué opción representa el mismo valor?",
+      "options": [
+        "31",
+        "25",
+        "30"
+      ],
+      "answer": "31",
+      "explanation": "25 contiene 3 grupos de 8 y sobra 1. El 3 ocupa la posición de los ochos y el 1 la de las unidades."
+    }
+  ]
+}

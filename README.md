@@ -16,7 +16,7 @@ Para probar el guardado de Mi perfil y verlo reflejado en el panel, abre ambas p
 
 ### Probar y añadir lecciones
 
-Sirve la carpeta del proyecto por HTTP, por ejemplo con Live Server o con `python -m http.server 4174 --bind 127.0.0.1`. Abre `/pages/modulos/fundamentos-tic.html` desde ese servidor. Fundamentos TIC tiene 10 lecciones. Al completar una por primera vez, ganas 10 puntos y se habilita la siguiente si está disponible.
+Sirve la carpeta del proyecto por HTTP, por ejemplo con Live Server o con `python -m http.server 4174 --bind 127.0.0.1`. Abre `/dashboard.html` y elige Fundamentos TIC o Pensamiento Computacional. Cada módulo tiene 10 lecciones. Al completar una por primera vez, ganas 10 puntos y se habilita la siguiente del módulo si está disponible.
 
 Cada pregunta admite un envío. El navegador conserva la respuesta enviada al recargar o volver a abrir la lección. Durante la lección solo se indica si la respuesta fue correcta. Al finalizar se muestra el resultado y se explican las respuestas incorrectas. El avance se concede al completar la lección.
 

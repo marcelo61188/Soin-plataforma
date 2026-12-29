@@ -1,0 +1,107 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Diseñar una prueba",
+      "intro": "Un caso de prueba reúne una entrada y el resultado esperado según una regla. Al ejecutar el programa, comparas el resultado observado con el esperado.",
+      "concepts": [
+        {
+          "label": "Regla",
+          "text": "Si el formulario acepta de 1 a 5 reservas, cinco debe aceptarse y seis debe rechazarse."
+        },
+        {
+          "label": "Límites",
+          "text": "Además de un valor intermedio, prueba valores justo en los extremos y al otro lado de cada límite."
+        },
+        {
+          "label": "Evidencia",
+          "text": "Si la salida difiere, guarda la entrada exacta y lo que viste. Empieza con el caso más pequeño que repite el fallo."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Esperado y observado",
+      "title": "El programa acepta seis reservas y el máximo es cinco.",
+      "intro": "¿Qué registro permite repetir y comprobar el error?",
+      "options": [
+        "Entrada 6, esperado rechazo, observado aceptación",
+        "Entrada 5, esperado rechazo, observado rechazo",
+        "Entrada 6, esperado aceptación, observado aceptación"
+      ],
+      "answer": "Entrada 6, esperado rechazo, observado aceptación",
+      "explanation": "El requisito establece el resultado esperado. Anotar la entrada y la aceptación observada permite comprobar la misma diferencia después de corregir."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Diagnóstico y corrección",
+      "title": "Clasifica el error antes de corregir",
+      "intro": "La forma en que falla el programa orienta la búsqueda. Después de arreglar la causa, repite la prueba fallida y pruebas que antes pasaban.",
+      "concepts": [
+        {
+          "label": "Sintaxis",
+          "text": "El código rompe una regla del lenguaje. Por ejemplo, falta un paréntesis obligatorio."
+        },
+        {
+          "label": "Ejecución",
+          "text": "El programa empieza, pero encuentra un problema al ejecutar una operación, como abrir un archivo inexistente."
+        },
+        {
+          "label": "Lógica",
+          "text": "El programa termina, pero devuelve un resultado distinto del que exige la regla."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Clasifica cada fallo por lo que observas",
+      "options": [
+        "Error lógico",
+        "Error de sintaxis",
+        "Error de ejecución"
+      ],
+      "matches": [
+        {
+          "prompt": "El lenguaje rechaza una instrucción por un paréntesis sin cerrar.",
+          "answer": "Error de sintaxis"
+        },
+        {
+          "prompt": "El programa se detiene al intentar abrir un archivo inexistente.",
+          "answer": "Error de ejecución"
+        },
+        {
+          "prompt": "El programa termina y calcula 9 cuando el resultado esperado es 10.",
+          "answer": "Error lógico"
+        }
+      ],
+      "explanation": "La sintaxis impide interpretar el código, el error de ejecución aparece al realizar una operación y el lógico cambia el resultado esperado."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "La aplicación admite reservas de 1 a 5 equipos.",
+      "intro": "¿Qué entradas prueban el máximo permitido y el primer valor inválido por arriba?",
+      "options": [
+        "4 y 5",
+        "5 y 6",
+        "1 y 2"
+      ],
+      "answer": "5 y 6",
+      "explanation": "5 es el extremo superior válido y 6 es el primer valor que la aplicación debe rechazar."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Corregiste el cálculo que devolvía 9 en vez de 10.",
+      "intro": "¿Qué conjunto de pruebas comprueba el arreglo y ayuda a detectar efectos en otras entradas?",
+      "options": [
+        "Probar solo que la aplicación abre",
+        "Repetir solo un caso que ya funcionaba",
+        "Repetir el caso fallido y los casos anteriores que ya pasaban"
+      ],
+      "answer": "Repetir el caso fallido y los casos anteriores que ya pasaban",
+      "explanation": "El caso fallido verifica el arreglo. Los otros casos permiten detectar regresiones, es decir, fallos en comportamientos que antes funcionaban."
+    }
+  ]
+}

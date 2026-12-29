@@ -24,16 +24,16 @@ window.VUFOX_MODULES = [
     icon: 'brain',
     description: 'Métodos para dividir problemas y ordenar el diagnóstico.',
     lessons: [
-      { title: "Descomponer un problema" },
-      { title: "Proposiciones y tablas de verdad" },
-      { title: "Conjuntos para organizar incidencias" },
-      { title: "Binario, decimal, octal y hexadecimal" },
-      { title: "Diagramas de flujo y pseudocódigo" },
-      { title: "Programar condiciones y repeticiones" },
-      { title: "Listas, matrices y objetos" },
-      { title: "Casos de prueba y depuración" },
-      { title: "Interfaces con validación y accesibilidad" },
-      { title: "Proyecto de clasificación de tickets" }
+      { id: 'descomponer-un-problema', title: "Descomponer un problema" },
+      { id: 'proposiciones-y-tablas-de-verdad', title: "Proposiciones y tablas de verdad" },
+      { id: 'conjuntos-para-organizar-incidencias', title: "Conjuntos para organizar incidencias" },
+      { id: 'binario-decimal-octal-y-hexadecimal', title: "Binario, decimal, octal y hexadecimal" },
+      { id: 'diagramas-de-flujo-y-pseudocodigo', title: "Diagramas de flujo y pseudocódigo" },
+      { id: 'programar-condiciones-y-repeticiones', title: "Programar condiciones y repeticiones" },
+      { id: 'listas-matrices-y-objetos', title: "Listas, matrices y objetos" },
+      { id: 'casos-de-prueba-y-depuracion', title: "Casos de prueba y depuración" },
+      { id: 'interfaces-con-validacion-y-accesibilidad', title: "Interfaces con validación y accesibilidad" },
+      { id: 'proyecto-de-clasificacion-de-tickets', title: "Proyecto de clasificación de tickets" }
     ]
   },
   {

@@ -1,0 +1,111 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Operadores lógicos",
+      "intro": "Una proposición se puede evaluar como verdadera o falsa. «La sala está disponible» es un ejemplo. Con operadores puedes combinar proposiciones para decidir qué hacer.",
+      "concepts": [
+        {
+          "label": "Y",
+          "text": "El resultado es verdadero solo si ambas condiciones son verdaderas."
+        },
+        {
+          "label": "O inclusivo",
+          "text": "El resultado es verdadero si al menos una condición es verdadera. También vale verdadero cuando se cumplen las dos."
+        },
+        {
+          "label": "NO",
+          "text": "Invierte el valor de una condición. NO verdadero da falso y NO falso da verdadero."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Aplicar una regla",
+      "title": "El aviso aparece si falla el audio O falla la cámara.",
+      "intro": "Las dos fallas ocurren al mismo tiempo. Con O inclusivo, ¿se muestra el aviso?",
+      "options": [
+        "Sí, porque se cumple al menos una condición",
+        "No, porque O solo admite una falla",
+        "No, porque dos condiciones verdaderas se anulan"
+      ],
+      "answer": "Sí, porque se cumple al menos una condición",
+      "explanation": "O inclusivo da verdadero cuando se cumple una condición o cuando se cumplen ambas."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Tabla de verdad",
+      "title": "Comprueba las cuatro combinaciones",
+      "intro": "Para reservar una sala, las reglas exigen autorización Y disponibilidad. Una tabla de verdad reúne todos los casos. V significa verdadero y F significa falso.",
+      "concepts": [
+        {
+          "label": "V con V",
+          "text": "Hay autorización y la sala está disponible. Se permite la reserva."
+        },
+        {
+          "label": "V con F",
+          "text": "Hay autorización, pero la sala no está disponible. Se rechaza la reserva."
+        },
+        {
+          "label": "F con V",
+          "text": "La sala está disponible, pero falta autorización. Se rechaza la reserva."
+        },
+        {
+          "label": "F con F",
+          "text": "Faltan las dos condiciones. Se rechaza la reserva."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Elige el operador que expresa cada requisito",
+      "options": [
+        "NO",
+        "Y",
+        "O inclusivo"
+      ],
+      "matches": [
+        {
+          "prompt": "Permitido si se cumplen ambos requisitos.",
+          "answer": "Y"
+        },
+        {
+          "prompt": "Activado si se cumple al menos un requisito.",
+          "answer": "O inclusivo"
+        },
+        {
+          "prompt": "Activado cuando la condición original es falsa.",
+          "answer": "NO"
+        }
+      ],
+      "explanation": "Y exige ambas condiciones, O inclusivo acepta una o más y NO invierte un solo valor."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "La lógica de reservas tiene una falla.",
+      "intro": "Hay autorización, pero la sala está ocupada y el sistema permite reservarla. ¿Qué debería devolver la regla autorización Y disponibilidad?",
+      "options": [
+        "Verdadero, porque hay autorización",
+        "Falso, porque falta disponibilidad",
+        "Verdadero, porque el sistema ya recibió ambas entradas"
+      ],
+      "answer": "Falso, porque falta disponibilidad",
+      "explanation": "Con Y hacen falta dos valores verdaderos. La autorización está en verdadero y la disponibilidad en falso, así que la reserva debe rechazarse."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Un indicador se enciende si NO está conectado el cable.",
+      "intro": "Si el cable pasa de conectado a desconectado, ¿cómo cambia el indicador?",
+      "options": [
+        "De encendido a apagado",
+        "Permanece apagado",
+        "De apagado a encendido"
+      ],
+      "answer": "De apagado a encendido",
+      "explanation": "Con el cable conectado, NO conectado es falso y el indicador está apagado. Al desconectarlo, NO conectado pasa a verdadero."
+    }
+  ]
+}
