@@ -42,16 +42,16 @@ window.VUFOX_MODULES = [
     icon: 'scale',
     description: 'Privacidad, uso responsable y cuidado de los datos.',
     lessons: [
-      { title: "Decisiones éticas en soporte" },
-      { title: "Huella digital y convivencia" },
-      { title: "Autoría, citas y atribución" },
-      { title: "Licencias de contenidos y software" },
-      { title: "Datos personales y datos sensibles" },
-      { title: "Formularios, permisos e incidentes de privacidad" },
-      { title: "Protección de cuentas y dispositivos" },
-      { title: "Mensajes sospechosos y verificación de fuentes" },
-      { title: "Inclusión, sesgos y participación digital" },
-      { title: "Caso integrador de una campaña escolar" }
+      { id: 'decisiones-eticas-en-soporte', title: "Decisiones éticas en soporte" },
+      { id: 'huella-digital-y-convivencia', title: "Huella digital y convivencia" },
+      { id: 'autoria-citas-y-atribucion', title: "Autoría, citas y atribución" },
+      { id: 'licencias-de-contenidos-y-software', title: "Licencias de contenidos y software" },
+      { id: 'datos-personales-y-datos-sensibles', title: "Datos personales y datos sensibles" },
+      { id: 'formularios-permisos-e-incidentes-de-privacidad', title: "Formularios, permisos e incidentes de privacidad" },
+      { id: 'proteccion-de-cuentas-y-dispositivos', title: "Protección de cuentas y dispositivos" },
+      { id: 'mensajes-sospechosos-y-verificacion-de-fuentes', title: "Mensajes sospechosos y verificación de fuentes" },
+      { id: 'inclusion-sesgos-y-participacion-digital', title: "Inclusión, sesgos y participación digital" },
+      { id: 'caso-integrador-de-una-campana-escolar', title: "Caso integrador de una campaña escolar" }
     ]
   },
   {

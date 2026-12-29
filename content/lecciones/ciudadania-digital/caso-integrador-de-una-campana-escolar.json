@@ -1,0 +1,101 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Planear la campaña",
+      "intro": "El curso prepara una campaña para invitar al colegio a cuidar los equipos compartidos. Quiere difundir un video breve y un afiche que se puedan consultar desde el celular.",
+      "concepts": [
+        {
+          "label": "Alcance",
+          "text": "Define la finalidad, quién podrá ver la campaña, quién la editará y cuánto tiempo estará publicada."
+        },
+        {
+          "label": "Materiales",
+          "text": "Elige recursos con permisos compatibles y registra los créditos. Para materiales que permitan reconocer a una persona, sigue el proceso institucional."
+        },
+        {
+          "label": "Participación",
+          "text": "Prepara subtítulos, texto legible y una alternativa ligera cuando el tamaño dificulte el acceso."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "label": "Práctica · Ordenamiento",
+      "title": "Organiza la puesta en marcha de la campaña",
+      "intro": "Ordena el trabajo desde el plan hasta el seguimiento.",
+      "options": [
+        "Probar acceso y accesibilidad",
+        "Publicar y seguir los reportes",
+        "Definir finalidad y público",
+        "Comprobar permisos y atribuciones"
+      ],
+      "answer": [
+        "Definir finalidad y público",
+        "Comprobar permisos y atribuciones",
+        "Probar acceso y accesibilidad",
+        "Publicar y seguir los reportes"
+      ],
+      "explanation": "Primero se define el alcance, luego se revisa lo que puede publicarse. La prueba con una cuenta del público permite corregir antes de difundir."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Prueba previa y seguimiento",
+      "title": "Recorre la campaña como una persona del público",
+      "intro": "Antes de publicar, abre los materiales desde una cuenta con los permisos del público. Comprueba si se leen, se siguen con teclado y se pueden descargar.",
+      "concepts": [
+        {
+          "label": "Revisión",
+          "text": "Comprueba subtítulos, créditos y permisos de lectura. Retira datos personales que no sean necesarios para la campaña."
+        },
+        {
+          "label": "Reporte",
+          "text": "Deja un contacto institucional privado con instrucciones sencillas para comunicar errores o exposiciones."
+        },
+        {
+          "label": "Respuesta",
+          "text": "Si alguien informa un incidente, confirma la recepción por la vía privada y deriva el caso al responsable sin divulgar el contenido afectado."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Canal de reporte",
+      "title": "La campaña debe ofrecer una forma de avisar de un problema.",
+      "intro": "¿Qué opción permite atender el aviso sin publicar información privada?",
+      "options": [
+        "Pedir que se adjunten capturas en el muro de la campaña",
+        "Dar un contacto institucional privado e indicar qué información mínima enviar",
+        "Usar un documento público para que cualquiera anote el problema"
+      ],
+      "answer": "Dar un contacto institucional privado e indicar qué información mínima enviar",
+      "explanation": "Un contacto privado puede atender el aviso sin difundir los datos afectados. Las instrucciones ayudan a compartir solo lo necesario."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "El video tiene subtítulos, una foto reutilizable y una lista de nombres irrelevante.",
+      "intro": "¿Qué versión publicarías para conservar accesibilidad y cumplir el permiso de la foto?",
+      "options": [
+        "Publicar el video completo con créditos y conservar la lista",
+        "Retirar los subtítulos y sustituir la foto, dejando los nombres",
+        "Retirar la lista de nombres, mantener los subtítulos y cumplir las condiciones de la foto"
+      ],
+      "answer": "Retirar la lista de nombres, mantener los subtítulos y cumplir las condiciones de la foto",
+      "explanation": "La lista se puede retirar porque no cumple la finalidad. Los subtítulos conservan el acceso al contenido y los créditos y permisos cubren el uso de la foto."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Una persona reporta que aparece un dato privado por error.",
+      "intro": "¿Cuál es la primera respuesta adecuada?",
+      "options": [
+        "Confirmar por vía privada y avisar al responsable de la campaña",
+        "Publicar el reporte completo para que la comunidad lo revise",
+        "Pedir al curso que vote qué hacer y adjuntar la captura al grupo"
+      ],
+      "answer": "Confirmar por vía privada y avisar al responsable de la campaña",
+      "explanation": "Confirmar en privado y avisar al responsable facilita una respuesta rápida sin ampliar la difusión del dato."
+    }
+  ]
+}

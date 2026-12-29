@@ -1,0 +1,99 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Finalidad y acceso",
+      "intro": "Un formulario de soporte debe pedir los datos necesarios para resolver la tarea. Si solo se necesita confirmar un turno, puede bastar un contacto autorizado y el horario elegido.",
+      "concepts": [
+        {
+          "label": "Finalidad",
+          "text": "Indica qué se recogerá y para qué se utilizará. Por ejemplo, un correo para confirmar el turno."
+        },
+        {
+          "label": "Minimización",
+          "text": "Elimina los campos que no ayuden a cumplir la finalidad del formulario."
+        },
+        {
+          "label": "Permisos",
+          "text": "Asigna acceso por función. Quien organiza turnos puede necesitar editar; quien consulta su turno solo necesita leer lo que le corresponde."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Elegir datos pertinentes",
+      "title": "El laboratorio debe confirmar un turno por correo.",
+      "intro": "¿Qué dato pedirías para contactar a quien hizo la reserva?",
+      "options": [
+        "Una foto del documento de identidad",
+        "El correo de contacto autorizado",
+        "Un teléfono de cada integrante del curso"
+      ],
+      "answer": "El correo de contacto autorizado",
+      "explanation": "El correo autorizado permite enviar la confirmación sin añadir datos ajenos a la tarea."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Incidentes de privacidad",
+      "title": "Avisa por el canal acordado",
+      "intro": "Si detectas un enlace público que muestra datos personales, limita la difusión. La institución responsable debe coordinar cómo contener y registrar el incidente.",
+      "concepts": [
+        {
+          "label": "Detectar",
+          "text": "Identifica el recurso afectado y evita reenviar el enlace o copiar su contenido a un chat."
+        },
+        {
+          "label": "Reportar",
+          "text": "Avisa al responsable por el canal interno de la institución."
+        },
+        {
+          "label": "Registrar",
+          "text": "Indica cuándo lo viste y quién podría tener acceso. Aporta solo la evidencia que el responsable necesite por ese canal."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "label": "Práctica · Ordenamiento",
+      "title": "Ordena la respuesta ante un enlace expuesto",
+      "intro": "Tienes acceso al canal interno de reporte.",
+      "options": [
+        "Registrar los detalles mínimos solicitados",
+        "Detectar el problema y evitar difundirlo",
+        "Avisar al responsable por el canal acordado"
+      ],
+      "answer": [
+        "Detectar el problema y evitar difundirlo",
+        "Avisar al responsable por el canal acordado",
+        "Registrar los detalles mínimos solicitados"
+      ],
+      "explanation": "Al detectar la exposición, evita ampliarla. Avisa pronto al responsable y entrega la información mínima por el canal acordado."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Solo la coordinadora debe editar las citas.",
+      "intro": "Cada estudiante consulta su propio turno. ¿Qué acceso asignas?",
+      "options": [
+        "Edición para la coordinadora y consulta limitada al turno de cada estudiante",
+        "Edición a cualquiera con el enlace y lectura a quienes tengan cuenta",
+        "Lectura de todas las citas para el curso y edición para todo el personal"
+      ],
+      "answer": "Edición para la coordinadora y consulta limitada al turno de cada estudiante",
+      "explanation": "Cada rol recibe el acceso que necesita. Los estudiantes pueden ver su turno sin acceder al registro completo."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "El formulario solicita un correo para confirmar el turno.",
+      "intro": "¿Qué aviso conviene mostrar antes del envío?",
+      "options": [
+        "«Información para uso interno», sin indicar el motivo",
+        "«Este campo es requerido», sin más explicación",
+        "«Usaremos tu correo para enviarte la confirmación del turno»"
+      ],
+      "answer": "«Usaremos tu correo para enviarte la confirmación del turno»",
+      "explanation": "Un aviso concreto permite entender la finalidad del dato antes de enviarlo."
+    }
+  ]
+}

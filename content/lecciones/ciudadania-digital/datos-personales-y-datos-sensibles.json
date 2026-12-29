@@ -1,0 +1,101 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Identificar a una persona",
+      "intro": "En Ecuador, la Ley Orgánica de Protección de Datos Personales (LOPDP) protege información que identifica a alguien o permite reconocerlo al combinar varios datos.",
+      "concepts": [
+        {
+          "label": "Identificación directa",
+          "text": "Un correo escolar con el nombre del estudiante o una fotografía reconocible pueden identificar a una persona."
+        },
+        {
+          "label": "Identificación indirecta",
+          "text": "Un código puede seguir vinculado a una persona si existe una lista que lo relaciona con su nombre."
+        },
+        {
+          "label": "Datos agregados",
+          "text": "Un total de asistentes puede compartirse como dato no identificable si el contexto no permite reconocer a nadie."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Clasifica los datos del registro escolar",
+      "options": [
+        "Dato sensible",
+        "Total no identificable",
+        "Dato personal"
+      ],
+      "matches": [
+        {
+          "prompt": "Correo escolar que incluye el nombre del estudiante.",
+          "answer": "Dato personal"
+        },
+        {
+          "prompt": "Diagnóstico de salud vinculado a una persona.",
+          "answer": "Dato sensible"
+        },
+        {
+          "prompt": "Total de asistentes del colegio, sin desglose ni nombres.",
+          "answer": "Total no identificable"
+        }
+      ],
+      "explanation": "El correo identifica a su titular y el diagnóstico revela información de salud. El total general del ejemplo no identifica a nadie."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Protección reforzada",
+      "title": "Prueba los formularios con datos ficticios",
+      "intro": "Los datos de salud y los biométricos usados para identificar de forma única requieren especial cuidado. Un diagnóstico vinculado a alguien es un ejemplo.",
+      "concepts": [
+        {
+          "label": "Demostración",
+          "text": "Inventa registros para verificar campos vacíos, formatos incorrectos y resultados. Evita usar capturas de registros reales."
+        },
+        {
+          "label": "Uso institucional",
+          "text": "Si la tarea necesita información real, deriva la decisión a la institución responsable antes de recogerla o compartirla."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Sustituir los nombres por códigos garantiza que el registro sea anónimo.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "Si existe una clave o las demás columnas permiten identificar a las personas, el registro sigue siendo identificable."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Un grupo tiene una sola integrante y el reporte publica su edad exacta.",
+      "intro": "Se quitó el nombre, pero el informe indica el grupo. ¿Qué debes comprobar antes de difundirlo?",
+      "options": [
+        "Si la combinación de edad y grupo permite reconocer a la estudiante",
+        "Si el documento se puede abrir sin una cuenta",
+        "Si cambiar el formato de tabla a imagen oculta el nombre"
+      ],
+      "answer": "Si la combinación de edad y grupo permite reconocer a la estudiante",
+      "explanation": "El grupo y la edad pueden identificar a la persona cuando se conocen las características del curso."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Debes comprobar si funciona un formulario de salud.",
+      "intro": "¿Qué datos permiten probarlo con casos completos e incompletos?",
+      "options": [
+        "Registros reales a los que solo se les quiten los nombres",
+        "Capturas de historiales que no se publicarán fuera del curso",
+        "Registros completamente ficticios con valores variados"
+      ],
+      "answer": "Registros completamente ficticios con valores variados",
+      "explanation": "Con registros ficticios puedes simular los casos de prueba sin tratar información de salud de personas reales."
+    }
+  ]
+}
