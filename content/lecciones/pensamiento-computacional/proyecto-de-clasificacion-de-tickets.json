@@ -1,0 +1,100 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Definir el clasificador",
+      "intro": "El equipo de soporte quiere priorizar tickets. La regla acordada marca «Atención inmediata» solo si el impacto es alto Y la urgencia es alta. Los demás casos reciben «Atención normal».",
+      "concepts": [
+        {
+          "label": "Entradas",
+          "text": "Impacto describe a cuántas personas afecta el problema. Urgencia indica cuánto puede esperar. En este prototipo, cada entrada vale alta o baja."
+        },
+        {
+          "label": "Tareas",
+          "text": "Divide el proyecto en regla, interfaz, pruebas y documentación. Usa un tablero para asignar responsables y comprobar entregas."
+        },
+        {
+          "label": "Validación",
+          "text": "Define el resultado esperado para las cuatro combinaciones antes de probar el clasificador."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "label": "Práctica · Ordenamiento",
+      "title": "Organiza una primera entrega comprobable",
+      "options": [
+        "Comparar con los casos de prueba",
+        "Registrar resultados y ajustes",
+        "Construir un flujo pequeño",
+        "Acordar la regla con el equipo"
+      ],
+      "answer": [
+        "Acordar la regla con el equipo",
+        "Construir un flujo pequeño",
+        "Comparar con los casos de prueba",
+        "Registrar resultados y ajustes"
+      ],
+      "explanation": "El equipo acuerda qué debe pasar, construye una versión pequeña y la comprueba. Los resultados orientan el trabajo de la próxima entrega."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Entregas y mantenimiento",
+      "title": "Prueba pronto lo que puede cambiar",
+      "intro": "Si las necesidades todavía cambian, una versión pequeña permite recoger comentarios antes de ampliar el proyecto.",
+      "concepts": [
+        {
+          "label": "Iterativo",
+          "text": "Entrega un formulario básico con la regla y casos de prueba. Ajusta la próxima versión según las observaciones."
+        },
+        {
+          "label": "Planificado",
+          "text": "Sirve cuando los entregables y sus dependencias se conocen desde el inicio. Acordarlos permite coordinar el trabajo."
+        },
+        {
+          "label": "Documentación",
+          "text": "Registra por qué ambos valores deben ser altos, qué pasa cuando falta un dato y qué casos hay que volver a probar tras un cambio."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Documentar una regla",
+      "title": "Otra persona debe mantener el clasificador.",
+      "intro": "¿Qué comentario aporta el contexto que necesita al revisar la condición?",
+      "options": [
+        "Aquí se lee una variable",
+        "El equipo acordó atención inmediata solo cuando ambos valores son altos",
+        "Esta línea va antes del botón de envío"
+      ],
+      "answer": "El equipo acordó atención inmediata solo cuando ambos valores son altos",
+      "explanation": "El comentario explica el requisito acordado y permite detectar cambios que alteren la prioridad."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Un ticket de impacto alto y urgencia baja sale como inmediato.",
+      "intro": "¿Cómo investigas el fallo de lógica y compruebas la corrección?",
+      "options": [
+        "Verificar que se use Y y probar las cuatro combinaciones",
+        "Probar solo un ticket con impacto y urgencia altos",
+        "Cambiar la urgencia del registro para que coincida con el resultado"
+      ],
+      "answer": "Verificar que se use Y y probar las cuatro combinaciones",
+      "explanation": "La regla exige dos valores altos. Probar las combinaciones mixtas distingue Y de O, y las otras dos comprueban los extremos."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Queda una semana y el formulario sigue cambiando.",
+      "intro": "¿Qué primera entrega permite validar la regla y recibir comentarios a tiempo?",
+      "options": [
+        "Un manual detallado del formulario antes de probarlo",
+        "Una interfaz completa con todas las pantallas y una regla sin probar",
+        "Un formulario básico con las dos entradas, la prioridad calculada y casos de prueba"
+      ],
+      "answer": "Un formulario básico con las dos entradas, la prioridad calculada y casos de prueba",
+      "explanation": "Ese flujo pequeño ya muestra si se entiende la entrada y si la prioridad es correcta. El equipo puede ajustar la interfaz con evidencia."
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Del síntoma al objetivo",
+      "intro": "«La impresora no funciona» describe una preocupación, pero todavía no permite probar qué falla. Empieza por anotar la acción y el resultado.",
+      "concepts": [
+        {
+          "label": "Acción",
+          "text": "Identifica qué se intentó, desde qué equipo y con qué impresora."
+        },
+        {
+          "label": "Evidencia",
+          "text": "Anota el mensaje que apareció y en qué momento. Distingue lo que observaste de lo que todavía estás suponiendo."
+        },
+        {
+          "label": "Objetivo verificable",
+          "text": "Describe un resultado observable. Por ejemplo, enviar una página de prueba desde el equipo A y comprobar que sale completa."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Recoger evidencia",
+      "title": "Un compañero dice que la impresora dejó de servir.",
+      "intro": "¿Qué pregunta te ayuda a reproducir el problema?",
+      "options": [
+        "¿En qué curso usas más la impresora?",
+        "¿Qué enviaste, desde qué equipo y qué mensaje viste?",
+        "¿Hace cuánto compraron la impresora?"
+      ],
+      "answer": "¿Qué enviaste, desde qué equipo y qué mensaje viste?",
+      "explanation": "Con el archivo, el equipo y el mensaje puedes repetir la acción y comparar el resultado."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Técnicas de análisis",
+      "title": "Divide el problema y busca qué se repite",
+      "intro": "Prueba un documento pequeño. Revisa el archivo, la cola de impresión y la salida física por separado.",
+      "concepts": [
+        {
+          "label": "Descomposición",
+          "text": "Divide el flujo en partes comprobables. Si el trabajo llega a la cola pero no sale en papel, ya sabes qué parte funcionó."
+        },
+        {
+          "label": "Patrón",
+          "text": "Busca algo que se repita. Si varios equipos fallaron después del mismo cambio, tienes una pista para comparar."
+        },
+        {
+          "label": "Abstracción",
+          "text": "Conserva los detalles relevantes. El nombre de la impresora seleccionada importa; el fondo del escritorio puede quedar fuera."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Reconoce la técnica usada en cada acción",
+      "options": [
+        "Abstracción",
+        "Descomposición",
+        "Reconocer un patrón"
+      ],
+      "matches": [
+        {
+          "prompt": "Separar la revisión del archivo, la cola y la impresión.",
+          "answer": "Descomposición"
+        },
+        {
+          "prompt": "Observar que los casos aparecieron después del mismo cambio.",
+          "answer": "Reconocer un patrón"
+        },
+        {
+          "prompt": "Dejar fuera el color del gabinete al comparar configuraciones.",
+          "answer": "Abstracción"
+        }
+      ],
+      "explanation": "Descomponer separa partes, buscar patrones identifica coincidencias y abstraer elimina detalles que no afectan la tarea."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Dos equipos fallan y un tercero sí imprime.",
+      "intro": "Los tres usan el mismo documento. ¿Qué comparación sirve para aislar la diferencia?",
+      "options": [
+        "Imprimir otro archivo solo desde el equipo que funciona",
+        "Reiniciar los tres equipos antes de recoger evidencia",
+        "Comparar la impresora seleccionada y la cola de los tres equipos"
+      ],
+      "answer": "Comparar la impresora seleccionada y la cola de los tres equipos",
+      "explanation": "Con el mismo documento, comparar la configuración de impresión y la cola permite buscar una diferencia entre los casos que funcionan y los que fallan."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "El archivo se abre y el trabajo aparece en la cola.",
+      "intro": "Si la página nunca sale, ¿qué prueba reduce el problema a una etapa?",
+      "options": [
+        "Comprobar si el trabajo queda retenido o llega a la impresora",
+        "Cambiar el nombre del documento y volver a abrirlo",
+        "Revisar únicamente si el usuario puede iniciar sesión"
+      ],
+      "answer": "Comprobar si el trabajo queda retenido o llega a la impresora",
+      "explanation": "La entrada y el envío a la cola ya se observaron. Comprobar el paso de la cola a la impresora ayuda a localizar dónde se detiene."
+    }
+  ]
+}

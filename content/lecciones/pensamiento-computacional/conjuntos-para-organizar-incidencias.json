@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Operaciones con conjuntos",
+      "intro": "Un conjunto reúne elementos distintos. Para organizar incidencias, usa A para la lista de equipos con falla de audio y B para los que tienen falla de red.",
+      "concepts": [
+        {
+          "label": "Unión",
+          "text": "A ∪ B reúne a los equipos con al menos una de las dos fallas. Cada equipo aparece una vez."
+        },
+        {
+          "label": "Intersección",
+          "text": "A ∩ B reúne a los equipos que tienen ambas fallas."
+        },
+        {
+          "label": "Diferencia",
+          "text": "A − B reúne a los equipos de A que no están en B. En este caso tienen falla de audio y la red funciona."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Traduce cada lista a una operación",
+      "options": [
+        "Intersección",
+        "A menos B",
+        "Unión"
+      ],
+      "matches": [
+        {
+          "prompt": "Equipos que presentan al menos una de las fallas.",
+          "answer": "Unión"
+        },
+        {
+          "prompt": "Equipos que presentan las dos fallas.",
+          "answer": "Intersección"
+        },
+        {
+          "prompt": "Equipos con falla de audio y sin falla de red.",
+          "answer": "A menos B"
+        }
+      ],
+      "explanation": "La unión reúne ambos grupos, la intersección toma la parte compartida y la diferencia conserva solo los elementos exclusivos del primer grupo."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Leer grupos",
+      "title": "Ubica los equipos compartidos",
+      "intro": "Imagina dos círculos que se cruzan, como en un diagrama de Venn. Audio es A = {1, 2, 4}. Red es B = {2, 3}.",
+      "concepts": [
+        {
+          "label": "Solo audio",
+          "text": "Los equipos 1 y 4 están en A y quedan fuera de B."
+        },
+        {
+          "label": "Zona compartida",
+          "text": "El equipo 2 pertenece a los dos conjuntos. Necesita revisión de audio y de red."
+        },
+        {
+          "label": "Solo red",
+          "text": "El equipo 3 pertenece únicamente a B. En total hay cuatro equipos distintos con incidencias."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Evitar duplicados",
+      "title": "La unión de {1, 2} y {2, 3} tiene cuatro elementos.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "El 2 aparece en ambos grupos y se incluye una sola vez. La unión es {1, 2, 3}."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Hoy puedes revisar solo los problemas de audio.",
+      "intro": "En el inventario, A = {1, 2, 4} marca fallas de audio y B = {2, 3} marca fallas de red. ¿Qué equipos tienen falla de audio y mantienen la red?",
+      "options": [
+        "{2}",
+        "{1, 4}",
+        "{1, 2, 4}"
+      ],
+      "answer": "{1, 4}",
+      "explanation": "Se calcula A − B. El 2 se excluye porque también aparece en B. Quedan 1 y 4."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Debes probar primero los equipos con dos fallas.",
+      "intro": "Sin cámara están {5, 6, 8} y sin micrófono están {6, 7, 8}. ¿Qué equipos pruebas primero?",
+      "options": [
+        "{6, 8}",
+        "{5, 7}",
+        "{5, 6, 7, 8}"
+      ],
+      "answer": "{6, 8}",
+      "explanation": "La intersección contiene los equipos que están en las dos listas. El 6 y el 8 necesitan ambas pruebas."
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Del requisito al flujo",
+      "intro": "Un sistema debe decidir si un archivo cabe en una unidad. Necesita recibir dos datos, compararlos y mostrar el resultado de esa comparación.",
+      "diagram": [
+        {
+          "label": "Leer",
+          "text": "Tamaño del archivo y espacio libre, en la misma unidad."
+        },
+        {
+          "label": "Comparar",
+          "text": "Comprobar si tamaño ≤ libre."
+        },
+        {
+          "label": "Mostrar",
+          "text": "Elegir «Listo» o «Espacio insuficiente» según el resultado."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "label": "Práctica · Ordenamiento",
+      "title": "Organiza la comprobación de espacio",
+      "options": [
+        "Comparar el tamaño con el espacio libre",
+        "Mostrar el mensaje de la rama elegida",
+        "Leer el espacio libre y el tamaño"
+      ],
+      "answer": [
+        "Leer el espacio libre y el tamaño",
+        "Comparar el tamaño con el espacio libre",
+        "Mostrar el mensaje de la rama elegida"
+      ],
+      "explanation": "Primero se obtienen las dos entradas. La decisión las compara y determina qué mensaje mostrar."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Diagramas y pseudocódigo",
+      "title": "Conserva las dos ramas al traducir",
+      "intro": "En un diagrama, las flechas enlazan las instrucciones. El pseudocódigo expresa el mismo recorrido con palabras como LEER, SI y MOSTRAR.",
+      "concepts": [
+        {
+          "label": "Rectángulo",
+          "text": "Representa una acción de proceso, como calcular el tamaño total de varios archivos."
+        },
+        {
+          "label": "Rombo",
+          "text": "Contiene una decisión. Etiqueta sus dos salidas como «Sí» y «No» para saber cuál se sigue."
+        },
+        {
+          "label": "Pseudocódigo",
+          "text": "LEER tamaño y libre. SI tamaño ≤ libre, MOSTRAR «Listo». SI NO, MOSTRAR «Espacio insuficiente»."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Identifica la función de cada símbolo",
+      "options": [
+        "Dirección del flujo",
+        "Proceso",
+        "Decisión"
+      ],
+      "matches": [
+        {
+          "prompt": "Rombo",
+          "answer": "Decisión"
+        },
+        {
+          "prompt": "Rectángulo",
+          "answer": "Proceso"
+        },
+        {
+          "prompt": "Flecha",
+          "answer": "Dirección del flujo"
+        }
+      ],
+      "explanation": "El rombo separa las ramas de una decisión, el rectángulo representa una acción y la flecha indica qué paso sigue."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "El archivo puede ocupar exactamente todo el espacio libre.",
+      "intro": "¿Qué condición acepta ese caso y rechaza un archivo más grande?",
+      "options": [
+        "tamaño < libre",
+        "tamaño = libre",
+        "tamaño ≤ libre"
+      ],
+      "answer": "tamaño ≤ libre",
+      "explanation": "El operador ≤ acepta tanto los archivos menores como los del mismo tamaño que el espacio libre."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "El pseudocódigo muestra «Listo» aunque el archivo no quepa.",
+      "intro": "El diagrama original tiene una rama para mostrar el aviso. ¿Qué cambio recupera ese comportamiento?",
+      "options": [
+        "Mostrar «Listo» antes de evaluar el tamaño",
+        "Colocar cada mensaje dentro de la rama que le corresponde",
+        "Cambiar la comparación por tamaño = libre"
+      ],
+      "answer": "Colocar cada mensaje dentro de la rama que le corresponde",
+      "explanation": "El aviso debe ejecutarse cuando la condición es falsa. «Listo» corresponde únicamente a la rama que confirma espacio suficiente."
+    }
+  ]
+}
