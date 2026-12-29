@@ -227,7 +227,24 @@ a { color: inherit; }
 .flow-concepts dd { margin: 0; color: var(--flow-muted); }
 
 .flow-screen-question { max-width: 680px; margin-inline: auto; }
-.flow-screen-question h1 { max-width: 25ch; font-size: clamp(1.75rem, 4.4vw, 3rem); }
+.flow-screen-activity .flow-heading h1 {
+  max-width: 48ch;
+  font-size: clamp(1.375rem, 3vw, 1.75rem);
+  font-weight: 750;
+  line-height: 1.22;
+  letter-spacing: -.02em;
+  text-wrap: wrap;
+}
+.flow-screen-activity .flow-heading:has(.flow-prompt:not([hidden])) h1 {
+  font-size: clamp(1.125rem, 2.4vw, 1.375rem);
+}
+.flow-screen-activity .flow-heading .flow-prompt {
+  margin-top: 10px;
+  color: var(--flow-ink);
+  font-size: clamp(1.1875rem, 2.5vw, 1.4375rem);
+  font-weight: 650;
+  line-height: 1.42;
+}
 .flow-options, .flow-order-choices { display: grid; align-content: start; gap: 9px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .flow-option {
   display: flex;
