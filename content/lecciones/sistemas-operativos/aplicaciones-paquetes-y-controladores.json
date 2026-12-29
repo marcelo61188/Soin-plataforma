@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Paquetes de origen confiable",
+      "intro": "Antes de instalar una aplicación o un controlador, comprueba que el origen y los requisitos coincidan con el equipo de práctica.",
+      "concepts": [
+        {
+          "label": "Paquete",
+          "text": "Reúne el software que se instala y puede declarar otros componentes que necesita."
+        },
+        {
+          "label": "Repositorio",
+          "text": "Una fuente oficial o aprobada por la institución facilita identificar versiones y paquetes autorizados."
+        },
+        {
+          "label": "Compatibilidad",
+          "text": "Confirma versión, licencia y arquitectura. Para un controlador, verifica también el modelo exacto."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Distingue las piezas de una instalación",
+      "options": [
+        "Ofrecer funciones al programa",
+        "Coordinar un dispositivo",
+        "Distribuir paquetes aprobados"
+      ],
+      "matches": [
+        {
+          "prompt": "Biblioteca de software.",
+          "answer": "Ofrecer funciones al programa"
+        },
+        {
+          "prompt": "Controlador.",
+          "answer": "Coordinar un dispositivo"
+        },
+        {
+          "prompt": "Repositorio institucional.",
+          "answer": "Distribuir paquetes aprobados"
+        }
+      ],
+      "explanation": "Una biblioteca aporta funciones a un programa. El controlador comunica el sistema con un dispositivo. El repositorio distribuye paquetes."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Pruebas y dependencias",
+      "title": "Localiza la función que falla",
+      "intro": "Un programa puede iniciar y fallar solo en un formato o periférico. Anota el mensaje exacto y la acción que lo produjo.",
+      "concepts": [
+        {
+          "label": "Formato",
+          "text": "Consulta si la importación necesita una biblioteca o un complemento para esa versión."
+        },
+        {
+          "label": "Dispositivo",
+          "text": "Si el problema se limita a un periférico, comprueba qué controlador admite el modelo y el sistema."
+        },
+        {
+          "label": "Resultado",
+          "text": "Abre, guarda y vuelve a abrir un archivo de práctica de cada tipo requerido."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Abrir una aplicación demuestra que puede guardar todos los formatos requeridos.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "El inicio y el guardado son pruebas distintas. Una función específica puede depender de componentes adicionales."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "El editor abre, pero falla al importar el único formato que pide el curso.",
+      "intro": "¿Qué prueba siguiente aprovecha mejor ese síntoma?",
+      "options": [
+        "Revisar los requisitos del formato y reproducir el error con un archivo de prueba",
+        "Cambiar a otro ratón para comprobar si responde el menú",
+        "Reinstalar el sistema antes de leer el error"
+      ],
+      "answer": "Revisar los requisitos del formato y reproducir el error con un archivo de prueba",
+      "explanation": "El fallo está acotado a una función. La documentación y un archivo de prueba ayudan a comprobar su dependencia."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Tras cambiar de sistema, el diagnóstico apunta al controlador de impresión.",
+      "intro": "¿Qué paquete evalúas para resolverlo?",
+      "options": [
+        "El controlador de un modelo visualmente parecido",
+        "El controlador aprobado para ese modelo y versión del sistema",
+        "El primer controlador que aparezca aunque sea para otra arquitectura"
+      ],
+      "answer": "El controlador aprobado para ese modelo y versión del sistema",
+      "explanation": "La compatibilidad depende del modelo y de la versión. Un paquete aprobado para ambos cubre el caso observado."
+    }
+  ]
+}

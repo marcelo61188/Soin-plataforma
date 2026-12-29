@@ -1,0 +1,99 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Tipo y alcance de instalación",
+      "intro": "En esta práctica se usa una máquina virtual con un disco de laboratorio. Antes de elegir un tipo de instalación, decide qué debe conservarse.",
+      "concepts": [
+        {
+          "label": "Instalación limpia",
+          "text": "Crea un entorno nuevo y puede eliminar datos del destino seleccionado."
+        },
+        {
+          "label": "Actualización",
+          "text": "Puede conservar archivos o configuraciones si el modo y la versión lo admiten. Consulta qué elementos se mantienen."
+        },
+        {
+          "label": "Alcance",
+          "text": "Anota los archivos, aplicaciones y configuraciones que deben estar disponibles al terminar."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "label": "Práctica · Ordenamiento",
+      "title": "Prepara la instalación sin arriesgar los datos",
+      "intro": "Ordena desde la revisión inicial hasta la selección del disco virtual.",
+      "options": [
+        "Restaurar y abrir una muestra",
+        "Confirmar el medio y el disco virtual",
+        "Verificar requisitos y alcance",
+        "Crear el respaldo autorizado"
+      ],
+      "answer": [
+        "Verificar requisitos y alcance",
+        "Crear el respaldo autorizado",
+        "Restaurar y abrir una muestra",
+        "Confirmar el medio y el disco virtual"
+      ],
+      "explanation": "La revisión define qué respaldar. Restaurar una muestra comprueba la recuperación antes de elegir el destino de la instalación."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Respaldo verificable",
+      "title": "Comprueba que puedes recuperar una muestra",
+      "intro": "El listado del respaldo permite ver nombres. Restaurar y abrir un archivo en un destino autorizado comprueba si se puede recuperar.",
+      "concepts": [
+        {
+          "label": "Origen oficial",
+          "text": "Usa el medio aprobado para el sistema de práctica."
+        },
+        {
+          "label": "Destino",
+          "text": "Comprueba la identidad del disco virtual con la configuración del laboratorio y el identificador disponible."
+        },
+        {
+          "label": "Comprobación",
+          "text": "Registra qué archivo restauraste y si conserva su contenido. Si falla, aplaza la instalación."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Si el instalador indica que conservará archivos, se puede omitir el respaldo.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "Una incompatibilidad, un fallo o una elección equivocada de destino puede afectar los datos aunque el modo intente conservarlos."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "El asistente muestra dos discos virtuales del mismo tamaño.",
+      "intro": "¿Cómo identificas el que está autorizado para la práctica?",
+      "options": [
+        "Eligiendo el primero porque suelen aparecer en orden",
+        "Comparando su identificador con la configuración de la máquina virtual",
+        "Seleccionando el que se abrió más rápido"
+      ],
+      "answer": "Comparando su identificador con la configuración de la máquina virtual",
+      "explanation": "El tamaño no distingue discos iguales. Su identificador y la configuración permiten confirmar el destino."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Puedes listar el respaldo, pero no restaurar el informe de prueba.",
+      "intro": "¿Qué haces antes de empezar la instalación?",
+      "options": [
+        "Continuar si la carpeta del respaldo se puede abrir",
+        "Hacer la instalación y comprobar la copia después",
+        "Corregir el respaldo o la restauración y repetir la prueba"
+      ],
+      "answer": "Corregir el respaldo o la restauración y repetir la prueba",
+      "explanation": "La preparación se valida al recuperar el contenido de una muestra. Continuar antes de resolver el fallo deja la recuperación pendiente."
+    }
+  ]
+}

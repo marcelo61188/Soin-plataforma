@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Observar bajo condiciones comparables",
+      "intro": "Si un equipo se ralentiza, reproduce la tarea y registra qué ocurre con la CPU, la memoria y el almacenamiento.",
+      "concepts": [
+        {
+          "label": "Procesos",
+          "text": "El monitor de recursos ayuda a localizar qué proceso consume más CPU o memoria durante la tarea."
+        },
+        {
+          "label": "Duración",
+          "text": "Un pico breve puede ser normal. Comprueba si la demora se mantiene o si la tarea termina correctamente."
+        },
+        {
+          "label": "Referencia",
+          "text": "Compara con una ejecución del mismo archivo y con opciones equivalentes."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Elige la evidencia que responde cada pregunta",
+      "options": [
+        "Monitor de recursos",
+        "Registro de eventos",
+        "Prueba cronometrada"
+      ],
+      "matches": [
+        {
+          "prompt": "Qué proceso ocupa más memoria.",
+          "answer": "Monitor de recursos"
+        },
+        {
+          "prompt": "Qué avisos aparecieron al iniciar.",
+          "answer": "Registro de eventos"
+        },
+        {
+          "prompt": "En qué parte del flujo aumenta la demora.",
+          "answer": "Prueba cronometrada"
+        }
+      ],
+      "explanation": "Los recursos muestran consumo, los eventos aportan mensajes con hora y la prueba cronometrada permite comparar etapas."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Registros y causas",
+      "title": "Formula una hipótesis que puedas probar",
+      "intro": "Asocia el momento exacto de la falla con los eventos del sistema. Dos eventos cercanos en el tiempo pueden estar relacionados, pero hace falta una prueba.",
+      "concepts": [
+        {
+          "label": "Registro",
+          "text": "Busca el mensaje asociado a la hora de la falla y anota qué versión y tarea estabas usando."
+        },
+        {
+          "label": "Hipótesis",
+          "text": "Por ejemplo, el destino no tiene espacio suficiente para terminar la exportación."
+        },
+        {
+          "label": "Prueba",
+          "text": "Cambia una condición y repite la misma tarea. Comprueba si el resultado nuevo apoya la hipótesis."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Un pico breve de CPU al exportar un video demuestra que el sistema está averiado.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "Una exportación puede usar bastante CPU. La duración, el resultado y la comparación con una referencia aportan mejor evidencia."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Un video falla al terminar de exportarse y el destino tiene poco espacio.",
+      "intro": "¿Qué prueba aísla mejor la hipótesis de almacenamiento?",
+      "options": [
+        "Exportar un video distinto con otra aplicación",
+        "Repetir la misma exportación a un destino aprobado con espacio y revisar el registro",
+        "Cerrar el registro y guiarse solo por el porcentaje de CPU"
+      ],
+      "answer": "Repetir la misma exportación a un destino aprobado con espacio y revisar el registro",
+      "explanation": "Mantener la carga y cambiar la disponibilidad de espacio permite evaluar si el destino influye en el fallo."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Hubo una actualización el mismo día que empezó la demora.",
+      "intro": "¿Qué permite evaluar si la actualización influyó?",
+      "options": [
+        "Comparar la misma tarea y condiciones en configuraciones autorizadas antes y después",
+        "Elegir el primer evento del registro como causa",
+        "Comparar una exportación larga con el arranque de otra aplicación"
+      ],
+      "answer": "Comparar la misma tarea y condiciones en configuraciones autorizadas antes y después",
+      "explanation": "La comparación controla la tarea y las condiciones. Así se obtiene más evidencia que con la coincidencia de fechas."
+    }
+  ]
+}

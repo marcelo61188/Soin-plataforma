@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Cuentas y acceso",
+      "intro": "Una administración ordenada asigna a cada persona el acceso que necesita para su tarea.",
+      "concepts": [
+        {
+          "label": "Cuenta estándar",
+          "text": "Sirve para trabajar en documentos propios y usar los programas autorizados."
+        },
+        {
+          "label": "Cuenta administrativa",
+          "text": "Permite cambios que afectan al equipo. Se usa en las tareas autorizadas que requieren ese acceso."
+        },
+        {
+          "label": "Cuenta individual",
+          "text": "Permite relacionar una acción con la persona responsable. Compartir la misma cuenta dificulta ese seguimiento."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Asocia cada tarea con el acceso adecuado",
+      "options": [
+        "Cuenta administrativa",
+        "Solo lectura",
+        "Cuenta estándar"
+      ],
+      "matches": [
+        {
+          "prompt": "Editar un documento en tu propia carpeta.",
+          "answer": "Cuenta estándar"
+        },
+        {
+          "prompt": "Cambiar una directiva global con autorización.",
+          "answer": "Cuenta administrativa"
+        },
+        {
+          "prompt": "Consultar el espacio libre sin modificar archivos.",
+          "answer": "Solo lectura"
+        }
+      ],
+      "explanation": "Trabajar en una carpeta propia no requiere privilegios globales. Una consulta de espacio solo necesita lectura."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Verificar antes de cambiar",
+      "title": "Confirma la ubicación y el alcance",
+      "intro": "En el explorador o la terminal, una carpeta parecida puede llevarte a archivos de otra persona. Empieza por una consulta.",
+      "concepts": [
+        {
+          "label": "Identidad",
+          "text": "Comprueba qué cuenta está activa y si tiene el acceso apropiado."
+        },
+        {
+          "label": "Ubicación",
+          "text": "Revisa la carpeta de origen, el destino y los nombres de los archivos antes de moverlos."
+        },
+        {
+          "label": "Registro",
+          "text": "Si vas a cambiar una configuración autorizada, anota qué cambiarás y a qué equipo afecta."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Una cuenta administrativa compartida facilita identificar quién hizo cada cambio.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "En un registro que solo identifica la cuenta, varias personas que usan el mismo usuario quedan indistinguibles."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Una estudiante necesita editar archivos de su carpeta.",
+      "intro": "¿Qué acceso conviene si no va a modificar la configuración del aula?",
+      "options": [
+        "Una cuenta estándar con edición en su carpeta",
+        "Una cuenta administrativa para el equipo completo",
+        "Permiso de escritura para todas las carpetas del curso"
+      ],
+      "answer": "Una cuenta estándar con edición en su carpeta",
+      "explanation": "El permiso de edición en la carpeta propia cumple la tarea sin ampliar el acceso a otras ubicaciones."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Vas a mover varios documentos desde una terminal de práctica.",
+      "intro": "Hay dos carpetas con el mismo nombre. ¿Qué verificas antes de moverlos?",
+      "options": [
+        "Que el ancho de la terminal muestre todas las columnas",
+        "Que los archivos tengan la extensión esperada",
+        "Las rutas de origen y destino y los archivos seleccionados"
+      ],
+      "answer": "Las rutas de origen y destino y los archivos seleccionados",
+      "explanation": "Confirmar las rutas y los archivos permite distinguir las carpetas y reducir el riesgo de mover datos ajenos."
+    }
+  ]
+}

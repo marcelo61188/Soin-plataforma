@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Separar evidencia y causa",
+      "intro": "Para diagnosticar, anota lo que observas y formula una causa posible que puedas comprobar mediante una prueba segura.",
+      "concepts": [
+        {
+          "label": "Síntoma",
+          "text": "Describe lo observable. Por ejemplo, el puntero deja de moverse cuando se usa un ratón externo."
+        },
+        {
+          "label": "Hipótesis",
+          "text": "Propone una causa. Por ejemplo, el ratón podría no funcionar en ese equipo."
+        },
+        {
+          "label": "Predicción",
+          "text": "Si el problema está en el ratón, otro ratón funcional debería responder al probarlo en el mismo puerto autorizado."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Identifica qué papel cumple cada enunciado",
+      "options": [
+        "Prueba",
+        "Síntoma",
+        "Hipótesis"
+      ],
+      "matches": [
+        {
+          "prompt": "El puntero no se mueve.",
+          "answer": "Síntoma"
+        },
+        {
+          "prompt": "El ratón podría estar dañado.",
+          "answer": "Hipótesis"
+        },
+        {
+          "prompt": "Comparar otro ratón funcional en el mismo puerto.",
+          "answer": "Prueba"
+        }
+      ],
+      "explanation": "El síntoma se observa, la hipótesis explica una causa posible y la prueba recoge evidencia para evaluarla."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Probar una condición a la vez",
+      "title": "Compara sin perder la referencia",
+      "intro": "En un equipo de práctica seguro, cambia una condición y conserva las demás. Registra el resultado aunque la hipótesis quede descartada.",
+      "concepts": [
+        {
+          "label": "Comparar dispositivo",
+          "text": "Si cambias solo el ratón, mantén el puerto y la configuración."
+        },
+        {
+          "label": "Comparar puerto",
+          "text": "Si el responsable autoriza otra prueba, conserva el mismo ratón y usa otro puerto funcional."
+        },
+        {
+          "label": "Registrar",
+          "text": "Anota qué condición cambió, cuándo se reprodujo y qué observaste."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Cambiar el ratón, el puerto y el sistema a la vez permite saber cuál causó el fallo.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "Cambiar varias condiciones a la vez impide distinguir qué cambio produjo el resultado."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Dos ratones conocidos fallan en un puerto y funcionan en otro.",
+      "intro": "¿Qué hipótesis está mejor respaldada?",
+      "options": [
+        "Los dos ratones están dañados",
+        "Hay una falla en el monitor",
+        "El problema se relaciona con el primer puerto o su configuración"
+      ],
+      "answer": "El problema se relaciona con el primer puerto o su configuración",
+      "explanation": "El resultado cambia con el puerto incluso cuando se intercambian los ratones. Es una pista que orienta una revisión posterior."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "El síntoma desapareció después de reiniciar y luego volvió.",
+      "intro": "¿Qué registro permite investigar la recurrencia?",
+      "options": [
+        "La hora, la tarea, las condiciones y las pruebas previas",
+        "Solo la hora del reinicio que pareció resolverlo",
+        "Una nota que cierre el caso como resuelto"
+      ],
+      "answer": "La hora, la tarea, las condiciones y las pruebas previas",
+      "explanation": "Registrar cuándo volvió y qué estaba pasando permite comparar condiciones y elegir otra prueba."
+    }
+  ]
+}

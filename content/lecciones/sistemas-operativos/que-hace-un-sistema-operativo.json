@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Recursos y procesos",
+      "intro": "Mientras redactas un informe y escuchas audio, varios procesos comparten el equipo. El sistema operativo coordina esos recursos.",
+      "concepts": [
+        {
+          "label": "CPU",
+          "text": "El núcleo reparte tiempo de procesamiento entre los procesos."
+        },
+        {
+          "label": "Memoria",
+          "text": "El sistema asigna memoria a los procesos y administra los datos que están en uso."
+        },
+        {
+          "label": "Archivos y dispositivos",
+          "text": "El sistema organiza archivos y usa controladores para comunicarse con dispositivos como una impresora."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Relaciona cada tarea con su componente",
+      "options": [
+        "Aplicación",
+        "Firmware",
+        "Núcleo"
+      ],
+      "matches": [
+        {
+          "prompt": "Preparar el hardware al encender.",
+          "answer": "Firmware"
+        },
+        {
+          "prompt": "Administrar la memoria de los procesos.",
+          "answer": "Núcleo"
+        },
+        {
+          "prompt": "Editar un informe del curso.",
+          "answer": "Aplicación"
+        }
+      ],
+      "explanation": "El firmware inicia la preparación del equipo, el núcleo administra sus recursos y una aplicación realiza una tarea del usuario."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Etapas de arranque",
+      "title": "Ubica hasta dónde llegó el equipo",
+      "intro": "Cada etapa deja una pista. Si aparece el diagnóstico inicial, observa qué pasó antes de que la secuencia se detuviera.",
+      "concepts": [
+        {
+          "label": "Firmware",
+          "text": "Prepara el hardware y busca un medio desde el que pueda iniciar."
+        },
+        {
+          "label": "Cargador",
+          "text": "Pone en marcha el núcleo del sistema operativo."
+        },
+        {
+          "label": "Sistema iniciado",
+          "text": "El núcleo administra recursos y se ponen en marcha servicios de los que depende la interfaz."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Una aplicación abierta puede usar más de un proceso.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Verdadero",
+      "explanation": "Un proceso es una instancia en ejecución. Algunas aplicaciones reparten su trabajo entre varios procesos."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Aparece la pantalla del firmware, pero el sistema no inicia.",
+      "intro": "¿Qué etapa investigas primero si el diagnóstico inicial ya terminó?",
+      "options": [
+        "La configuración del editor de documentos",
+        "El dispositivo de inicio y el cargador de arranque",
+        "Los permisos de la carpeta de usuario"
+      ],
+      "answer": "El dispositivo de inicio y el cargador de arranque",
+      "explanation": "La interrupción ocurre entre el diagnóstico inicial y la carga del sistema. Revisar ese tramo ayuda a localizar el problema."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "El editor envía un informe a imprimir.",
+      "intro": "¿Qué componente del software facilita la comunicación con la impresora?",
+      "options": [
+        "El sistema operativo y el controlador de la impresora",
+        "La tipografía guardada en el documento",
+        "El cargador de arranque del equipo"
+      ],
+      "answer": "El sistema operativo y el controlador de la impresora",
+      "explanation": "El sistema coordina el trabajo de impresión y el controlador facilita la comunicación con el dispositivo."
+    }
+  ]
+}

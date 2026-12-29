@@ -1,0 +1,99 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Plan de actualización",
+      "intro": "Un parche puede corregir problemas de seguridad o estabilidad. Una versión nueva también puede cambiar requisitos y compatibilidad.",
+      "concepts": [
+        {
+          "label": "Impacto",
+          "text": "Consulta los cambios publicados por el proveedor y lista las tareas que deben seguir funcionando."
+        },
+        {
+          "label": "Ventana",
+          "text": "Coordina el momento de la intervención con el aula y registra el punto de partida."
+        },
+        {
+          "label": "Recuperación",
+          "text": "Comprueba el respaldo y acuerda cómo volver a operar si falla una tarea crítica."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "label": "Práctica · Ordenamiento",
+      "title": "Prepara la actualización del aula",
+      "intro": "Ubica el piloto dentro del plan.",
+      "options": [
+        "Actualizar un equipo representativo",
+        "Preparar recuperación y avisar",
+        "Probar las tareas críticas",
+        "Evaluar requisitos e impacto"
+      ],
+      "answer": [
+        "Evaluar requisitos e impacto",
+        "Preparar recuperación y avisar",
+        "Actualizar un equipo representativo",
+        "Probar las tareas críticas"
+      ],
+      "explanation": "El impacto y la recuperación se revisan antes del cambio. Los resultados del piloto permiten decidir si se puede ampliar."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Criterios del piloto",
+      "title": "Decide con resultados observables",
+      "intro": "El piloto aplica el cambio en un equipo representativo, mientras el resto del aula continúa con la versión aprobada.",
+      "concepts": [
+        {
+          "label": "Antes y después",
+          "text": "Registra las versiones y compara las tareas con archivos y condiciones equivalentes."
+        },
+        {
+          "label": "Seguir",
+          "text": "Confirma la versión esperada y que funcionan las tareas críticas."
+        },
+        {
+          "label": "Detener",
+          "text": "Si una tarea imprescindible falla, detén el despliegue, registra el error y sigue el plan aprobado de recuperación."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Ver el número de versión nuevo confirma el funcionamiento de las tareas críticas.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "La versión confirma qué se instaló. Cada tarea crítica necesita su propia comprobación."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "El piloto inicia, pero la aplicación de asistencia no funciona.",
+      "intro": "La toma de asistencia es indispensable. ¿Qué decides?",
+      "options": [
+        "Actualizar los demás equipos y elegir los que funcionen",
+        "Pausar el despliegue y aplicar el plan aprobado de recuperación",
+        "Cerrar el registro de pruebas porque el sistema inició"
+      ],
+      "answer": "Pausar el despliegue y aplicar el plan aprobado de recuperación",
+      "explanation": "El piloto reveló un bloqueo para el aula. Detener el cambio evita extenderlo a otros equipos."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "El piloto ya tiene la versión esperada.",
+      "intro": "¿Qué evidencia adicional justifica ampliar el despliegue?",
+      "options": [
+        "Las tareas críticas se completaron y sus resultados quedaron registrados",
+        "El icono todavía aparece en el escritorio",
+        "El equipo se reinició más de una vez"
+      ],
+      "answer": "Las tareas críticas se completaron y sus resultados quedaron registrados",
+      "explanation": "La comprobación funcional permite confirmar que la versión nueva sirve para las tareas del aula."
+    }
+  ]
+}

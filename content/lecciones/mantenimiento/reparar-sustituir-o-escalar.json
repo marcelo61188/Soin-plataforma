@@ -1,0 +1,93 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Elegir una intervención",
+      "intro": "La decisión depende de la seguridad, la causa confirmada, la autorización y el tiempo que el equipo puede quedar fuera de servicio.",
+      "concepts": [
+        {
+          "label": "Reparar",
+          "text": "Evalúa la reparación si hay una causa comprobada y un procedimiento aprobado."
+        },
+        {
+          "label": "Sustituir",
+          "text": "Comprueba la compatibilidad del repuesto, la garantía y la disponibilidad antes de decidir."
+        },
+        {
+          "label": "Escalar",
+          "text": "Deriva cuando hay peligro eléctrico, la causa supera tu alcance o el equipo requiere atención en garantía."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Derivación responsable",
+      "title": "La falla probable está dentro de una fuente de alimentación cerrada.",
+      "intro": "El caso está fuera del alcance de la práctica. ¿Qué haces?",
+      "options": [
+        "Seguir probando encendidos mientras consigues otro ticket",
+        "Mantener el equipo fuera de uso y derivar con la evidencia",
+        "Desmontar la fuente para comprobar la pieza sospechosa"
+      ],
+      "answer": "Mantener el equipo fuera de uso y derivar con la evidencia",
+      "explanation": "La derivación evita una intervención fuera del rol y entrega observaciones para que el personal autorizado continúe."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Validar y registrar",
+      "title": "Comprueba que la falla quedó resuelta",
+      "intro": "Después de un cambio autorizado, vuelve a probar el síntoma original y las funciones relacionadas.",
+      "concepts": [
+        {
+          "label": "Resultado",
+          "text": "Registra el activo, la pieza y la prueba con su resultado."
+        },
+        {
+          "label": "Seguimiento",
+          "text": "Anota cualquier condición pendiente para la garantía o una revisión posterior."
+        },
+        {
+          "label": "Medios con datos",
+          "text": "Si se retira una unidad, mantén su trazabilidad y sigue el procedimiento institucional para su custodia y disposición."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Si el cambio de pieza funciona, conviene registrar la pieza y las pruebas realizadas.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Verdadero",
+      "explanation": "El registro permite revisar qué cambió y qué se comprobó si el equipo vuelve a fallar."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Un equipo en garantía tiene una falla de placa confirmada.",
+      "intro": "¿Qué evalúas antes de realizar un cambio interno?",
+      "options": [
+        "La atención mediante garantía según el proceso institucional",
+        "La posibilidad de usar cualquier placa con puertos parecidos",
+        "El reemplazo de la pieza en clase sin revisar las condiciones"
+      ],
+      "answer": "La atención mediante garantía según el proceso institucional",
+      "explanation": "La vía institucional de garantía ayuda a decidir quién puede reparar el equipo y qué condiciones se deben conservar."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Retiraron una unidad de almacenamiento con datos de estudiantes.",
+      "intro": "¿Qué debe pasar con la pieza?",
+      "options": [
+        "Dejarla disponible en el aula para usarla en prácticas",
+        "Entregarla a quien se ofrezca a revisar si todavía funciona",
+        "Registrar la custodia y seguir el proceso institucional de disposición segura"
+      ],
+      "answer": "Registrar la custodia y seguir el proceso institucional de disposición segura",
+      "explanation": "La unidad retirada puede conservar datos. La custodia y el registro limitan el acceso y permiten seguir su destino."
+    }
+  ]
+}

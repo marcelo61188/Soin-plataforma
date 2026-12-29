@@ -1,0 +1,99 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Revisión preventiva de software",
+      "intro": "Antes de liberar espacio o actualizar un equipo compartido, identifica qué ocupa la unidad y qué debe conservarse.",
+      "concepts": [
+        {
+          "label": "Observación",
+          "text": "Consulta uso de almacenamiento, actualizaciones aprobadas y estado de las herramientas de protección."
+        },
+        {
+          "label": "Alcance",
+          "text": "Distingue los temporales autorizados para limpieza de los documentos o descargas de cada persona."
+        },
+        {
+          "label": "Recuperación",
+          "text": "Verifica el respaldo antes de eliminar datos o aplicar cambios que puedan afectar el trabajo."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "label": "Práctica · Ordenamiento",
+      "title": "Organiza una liberación de espacio controlada",
+      "intro": "La limpieza está prevista en un equipo de práctica.",
+      "options": [
+        "Limpiar solo lo autorizado",
+        "Identificar qué ocupa espacio",
+        "Medir el espacio y realizar la tarea",
+        "Verificar autorización y respaldo"
+      ],
+      "answer": [
+        "Identificar qué ocupa espacio",
+        "Verificar autorización y respaldo",
+        "Limpiar solo lo autorizado",
+        "Medir el espacio y realizar la tarea"
+      ],
+      "explanation": "Identificar el contenido permite decidir qué retirar. La verificación final comprueba capacidad y uso sin asumir que el cambio bastó."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Recuperación de una muestra",
+      "title": "Comprueba lo que la copia permite recuperar",
+      "intro": "Una copia separada del equipo permite recuperar datos si la unidad falla. Define una ubicación autorizada y quién tiene acceso.",
+      "concepts": [
+        {
+          "label": "Restaurar",
+          "text": "Recupera una muestra en el destino de prueba aprobado."
+        },
+        {
+          "label": "Comprobar",
+          "text": "Abre el archivo y verifica el contenido o una función importante, como las fórmulas de una hoja."
+        },
+        {
+          "label": "Registrar",
+          "text": "Anota fecha, alcance de la copia y resultado de la restauración."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Otra carpeta del mismo disco protege ante una avería física de ese disco.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "Las dos carpetas dependen del mismo dispositivo. Una avería puede afectar a ambas."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Queda poco espacio y Descargas puede contener entregas de estudiantes.",
+      "intro": "¿Cómo decides qué retirar?",
+      "options": [
+        "Vaciar Descargas y recuperar archivos solo si alguien los pide",
+        "Confirmar qué se puede retirar y verificar la copia de lo que debe conservarse",
+        "Reinstalar el sistema para recuperar todo el espacio"
+      ],
+      "answer": "Confirmar qué se puede retirar y verificar la copia de lo que debe conservarse",
+      "explanation": "La confirmación y el respaldo protegen los datos de trabajo antes de hacer la limpieza."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Una hoja aparece en la lista del respaldo.",
+      "intro": "¿Qué evidencia demuestra que puedes usar la copia recuperada?",
+      "options": [
+        "Restaurarla en el destino de prueba y comprobar datos y fórmulas",
+        "Confirmar que el nombre coincide con el archivo de origen",
+        "Comprobar que figura como el último archivo de la lista"
+      ],
+      "answer": "Restaurarla en el destino de prueba y comprobar datos y fórmulas",
+      "explanation": "Restaurar y abrir la hoja verifica que se recuperó el contenido, no solo que existe un nombre en el listado."
+    }
+  ]
+}

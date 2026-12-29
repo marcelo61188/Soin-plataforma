@@ -1,0 +1,101 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Cruzar síntomas y condiciones",
+      "intro": "En una sala, tres equipos se apagan durante una tarea larga y un cuarto muestra una alerta antes de cargar el sistema.",
+      "concepts": [
+        {
+          "label": "Primer patrón",
+          "text": "Registra qué equipos fallan bajo carga, al cabo de cuánto tiempo y en qué condiciones de ventilación."
+        },
+        {
+          "label": "Segundo patrón",
+          "text": "Anota modelo y código exacto del equipo que falla antes del arranque. Consulta su documentación."
+        },
+        {
+          "label": "Prioridades",
+          "text": "Si hay señales de riesgo, detén la prueba y deriva. Antes de cambios autorizados, protege los datos."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "label": "Práctica · Ordenamiento",
+      "title": "Prepara una intervención medible",
+      "intro": "Ordena el plan para causas que se pueden comprobar de forma segura.",
+      "options": [
+        "Probar una hipótesis a la vez",
+        "Validar la tarea y actualizar la bitácora",
+        "Registrar equipos, síntomas y riesgos",
+        "Proteger datos y acordar el alcance"
+      ],
+      "answer": [
+        "Registrar equipos, síntomas y riesgos",
+        "Proteger datos y acordar el alcance",
+        "Probar una hipótesis a la vez",
+        "Validar la tarea y actualizar la bitácora"
+      ],
+      "explanation": "El registro da un punto de partida. Acordar el alcance y proteger los datos precede a las pruebas y a la verificación final."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Validar y escalar",
+      "title": "Distingue el cierre de la derivación",
+      "intro": "La prueba final debe cubrir las mismas condiciones en las que aparecía el problema. Puedes usar registros simulados para comparar.",
+      "concepts": [
+        {
+          "label": "Validación",
+          "text": "Comprueba la tarea original en condiciones equivalentes, con seguimiento de estabilidad."
+        },
+        {
+          "label": "Prevención",
+          "text": "Ajusta el calendario de ventilación, inspección e inventario según lo observado."
+        },
+        {
+          "label": "Derivación",
+          "text": "Si el diagnóstico supera tu rol, entrega el código exacto, el activo y las pruebas con resultado."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Relacionar evidencia y carga",
+      "title": "Los equipos se apagan durante clases largas.",
+      "intro": "¿Qué evidencia permite formular una hipótesis sobre la carga?",
+      "options": [
+        "Los registros muestran apagados durante la misma tarea prolongada",
+        "Los tres tienen el mismo color de carcasa",
+        "Todos están dados de alta en el inventario"
+      ],
+      "answer": "Los registros muestran apagados durante la misma tarea prolongada",
+      "explanation": "La repetición en una misma tarea y condiciones comparables permite investigar cuánto influye la carga."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "El responsable autorizó volver a probar los equipos que se apagaban.",
+      "intro": "¿Qué verificación confirma mejor que sirven para el aula?",
+      "options": [
+        "Constatar que aparecen las luces al encender",
+        "Completar la tarea prolongada original y registrar la estabilidad",
+        "Contar los equipos que llegan al escritorio sin iniciar la tarea"
+      ],
+      "answer": "Completar la tarea prolongada original y registrar la estabilidad",
+      "explanation": "La prueba debe incluir la actividad y la duración que acompañaban al síntoma anterior."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "El cuarto equipo sigue mostrando el código de arranque y supera tu rol.",
+      "intro": "¿Qué envías al personal autorizado?",
+      "options": [
+        "El identificador, el código exacto y las pruebas realizadas con su resultado",
+        "El nombre de la sala y una conclusión sin evidencia",
+        "Solo una foto general del equipo apagado"
+      ],
+      "answer": "El identificador, el código exacto y las pruebas realizadas con su resultado",
+      "explanation": "El registro permite continuar el diagnóstico con el equipo y el síntoma identificados sin repetir pruebas a ciegas."
+    }
+  ]
+}

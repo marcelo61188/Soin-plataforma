@@ -1,0 +1,93 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Flujo de aire",
+      "intro": "El calor debe salir del equipo. Observa si las rejillas se ven obstruidas o si la ubicación dificulta la circulación de aire.",
+      "concepts": [
+        {
+          "label": "Entorno",
+          "text": "Consulta la guía del modelo para conocer las condiciones de ventilación previstas."
+        },
+        {
+          "label": "Síntoma",
+          "text": "Un apagado al trabajar durante un tiempo puede orientar la revisión, pero no confirma por sí solo la causa."
+        },
+        {
+          "label": "Registro",
+          "text": "Anota activo, tarea, tiempo hasta el fallo y condiciones observadas."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Observar antes de cambiar",
+      "title": "El registro indica apagados tras quince minutos de exportación.",
+      "intro": "Las rejillas aparecen bloqueadas en una fotografía. ¿Qué revisión aporta evidencia antes de cambiar piezas?",
+      "options": [
+        "Consultar el espacio de ventilación y la ubicación del equipo",
+        "Cambiar la cuenta usada para exportar",
+        "Restablecer el sistema operativo sin revisar el puesto"
+      ],
+      "answer": "Consultar el espacio de ventilación y la ubicación del equipo",
+      "explanation": "La ventilación obstruida es una hipótesis relacionada con la observación. Revisar el entorno puede aportar evidencia sin intervenir el equipo."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Comparación controlada",
+      "title": "Lee los resultados de una prueba simulada",
+      "intro": "Para valorar un cambio de ventilación, compara la misma tarea con duración y condiciones similares.",
+      "concepts": [
+        {
+          "label": "Referencia",
+          "text": "Anota si la tarea falló y, si la lectura es confiable, qué temperatura indicó el equipo en el registro."
+        },
+        {
+          "label": "Resultado",
+          "text": "Comprueba si la misma tarea se completó y compara las lecturas de la prueba."
+        },
+        {
+          "label": "Detener",
+          "text": "Humo, olor a quemado o daño visible exigen detener la prueba, alejarse y avisar al responsable."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Comparar un equipo en reposo con otro bajo carga permite aislar el efecto de la ventilación.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "Cambiar también la carga introduce otra causa para la diferencia. La comparación requiere condiciones equivalentes."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "En una simulación se cambió la ubicación para mejorar el flujo de aire.",
+      "intro": "¿Qué resultado apoya que el cambio sirvió?",
+      "options": [
+        "En reposo baja la temperatura, pero no se repite la tarea",
+        "La misma tarea se completa sin apagado y con menor temperatura registrada",
+        "La exportación se interrumpe antes de que aparezca una lectura"
+      ],
+      "answer": "La misma tarea se completa sin apagado y con menor temperatura registrada",
+      "explanation": "La misma carga permite comparar el antes y el después. Completar la tarea comprueba el efecto sobre el síntoma."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "El registro de la práctica señala humo cerca del equipo.",
+      "intro": "¿Qué respuesta es adecuada?",
+      "options": [
+        "Acercarse a la parte trasera para confirmar el origen",
+        "Repetir la carga con menor duración",
+        "Detener la prueba, alejarse y alertar al responsable"
+      ],
+      "answer": "Detener la prueba, alejarse y alertar al responsable",
+      "explanation": "El humo indica un posible peligro. Detener la práctica y avisar permite que la situación sea atendida por personal capacitado."
+    }
+  ]
+}
