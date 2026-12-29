@@ -1,0 +1,101 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Accesos",
+      "intro": "Antes de compartir un archivo, define quién necesita usarlo y qué tarea hará. Un cartel aprobado y una lista de calificaciones requieren accesos diferentes.",
+      "concepts": [
+        {
+          "label": "Lectura",
+          "text": "Sirve cuando la persona solo debe consultar. Un cartel autorizado puede compartirse públicamente para su lectura."
+        },
+        {
+          "label": "Edición",
+          "text": "Resérvala para las personas que actualizan el documento. Revisa estos accesos al terminar el proyecto."
+        },
+        {
+          "label": "Datos privados",
+          "text": "Guarda los datos necesarios para la tarea y limita el acceso a las personas autorizadas."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Da a cada recurso el permiso adecuado",
+      "options": [
+        "Lectura pública",
+        "Edición para el grupo",
+        "Solo roles autorizados"
+      ],
+      "matches": [
+        {
+          "prompt": "Cartel autorizado para difusión abierta",
+          "answer": "Lectura pública"
+        },
+        {
+          "prompt": "Informe que el equipo sigue editando",
+          "answer": "Edición para el grupo"
+        },
+        {
+          "prompt": "Lista privada de calificaciones",
+          "answer": "Solo roles autorizados"
+        }
+      ],
+      "explanation": "El cartel se puede consultar públicamente. El grupo necesita editar su informe y solo los roles autorizados deben acceder a las calificaciones."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Capacidad y copias",
+      "title": "Una copia debe caber y poder recuperarse",
+      "intro": "Antes de respaldar archivos, compara su tamaño total con el espacio libre. Luego restaura una muestra en una ubicación aprobada y comprueba que se abra.",
+      "concepts": [
+        {
+          "label": "Capacidad",
+          "text": "MB y GB suelen indicar el tamaño de los archivos. Mb/s expresa velocidad de transferencia y usa bits. Un byte equivale a ocho bits."
+        },
+        {
+          "label": "Recuperación",
+          "text": "El nombre en el listado de un respaldo confirma que hay una entrada. Restaurar una muestra y abrirla comprueba que esos datos se pueden recuperar."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Ver un archivo en la lista del respaldo basta para saber que funciona.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "La entrada del listado no comprueba el contenido. Para verificar una muestra, restáurala y ábrela."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Debes respaldar 700 MB y la unidad tiene 500 MB libres.",
+      "intro": "Tienes permiso de escritura y harás la copia sin comprimir. ¿Qué resuelves primero?",
+      "options": [
+        "Conseguir una ubicación aprobada con espacio libre suficiente",
+        "Aumentar la velocidad de conexión sin cambiar el destino",
+        "Renombrar los archivos para que ocupen menos espacio"
+      ],
+      "answer": "Conseguir una ubicación aprobada con espacio libre suficiente",
+      "explanation": "Los archivos ocupan 200 MB más que el espacio libre. La velocidad o el nombre de los archivos no resuelven la falta de capacidad."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Una invitada necesita leer solo el informe final.",
+      "intro": "La carpeta también contiene borradores internos. ¿Qué permiso le das?",
+      "options": [
+        "Lectura de toda la carpeta del equipo",
+        "Edición del informe final mediante un enlace abierto",
+        "Lectura del informe final para su cuenta"
+      ],
+      "answer": "Lectura del informe final para su cuenta",
+      "explanation": "Ese permiso permite consultar el archivo solicitado y deja los borradores internos dentro del grupo que los necesita."
+    }
+  ]
+}

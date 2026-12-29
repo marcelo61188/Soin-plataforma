@@ -1,0 +1,110 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Dispositivos y alcance",
+      "intro": "En un aula, un portátil se conecta por Wi-Fi a la impresora. Desde el mismo portátil también se puede visitar una página alojada fuera de la escuela.",
+      "concepts": [
+        {
+          "label": "LAN y WLAN",
+          "text": "Una LAN conecta equipos en un área limitada. Cuando el acceso es inalámbrico, se habla de WLAN. Una WAN conecta redes a mayor distancia."
+        },
+        {
+          "label": "Switch",
+          "text": "Conecta por cable los equipos dentro de la red local."
+        },
+        {
+          "label": "Punto de acceso",
+          "text": "Permite que los dispositivos inalámbricos se incorporen a la red local."
+        },
+        {
+          "label": "Router",
+          "text": "Reenvía datos entre redes, por ejemplo entre la red escolar e Internet."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Identifica quién hace qué en la red",
+      "options": [
+        "Comunicar redes distintas",
+        "Dar acceso Wi-Fi a la LAN",
+        "Conectar equipos por cable"
+      ],
+      "matches": [
+        {
+          "prompt": "Switch",
+          "answer": "Conectar equipos por cable"
+        },
+        {
+          "prompt": "Router",
+          "answer": "Comunicar redes distintas"
+        },
+        {
+          "prompt": "Punto de acceso",
+          "answer": "Dar acceso Wi-Fi a la LAN"
+        }
+      ],
+      "explanation": "El switch conecta equipos dentro de la LAN, el punto de acceso incorpora equipos por Wi-Fi y el router comunica redes distintas. Una misma caja puede integrar varias funciones."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Protocolos",
+      "title": "Del nombre de una página a su servidor",
+      "intro": "El navegador necesita encontrar el servidor, dirigirle los datos y comunicarse con él. Cada protocolo cumple una parte de ese recorrido.",
+      "concepts": [
+        {
+          "label": "DNS",
+          "text": "Consulta los registros del nombre y puede proporcionar la dirección IP del servidor."
+        },
+        {
+          "label": "IP",
+          "text": "Identifica destinos mediante direcciones y permite dirigir paquetes entre redes."
+        },
+        {
+          "label": "HTTPS",
+          "text": "Protege la comunicación entre el navegador y el servidor web durante el intercambio de datos."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "La impresora del aula puede funcionar durante un corte de Internet.",
+      "intro": "La red local y los equipos siguen funcionando. La impresora recibe trabajos directamente por la LAN.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Verdadero",
+      "explanation": "El envío a la impresora ocurre dentro de la red local y no necesita la conexión externa."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Un portátil imprime por Wi-Fi aunque el enlace de Internet esté caído.",
+      "intro": "¿Qué recorrido explica ese resultado?",
+      "options": [
+        "El trabajo sale por la WAN y vuelve a la impresora del aula",
+        "El portátil entra por la WLAN y los datos llegan a la impresora por la red local",
+        "El trabajo viaja por una red exclusivamente cableada desde el portátil"
+      ],
+      "answer": "El portátil entra por la WLAN y los datos llegan a la impresora por la red local",
+      "explanation": "La WLAN ofrece el acceso inalámbrico a la red local. La impresora se puede alcanzar desde esa red aunque falle Internet."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "La conexión funciona, pero el navegador no encuentra la dirección de un sitio.",
+      "intro": "¿Qué servicio conviene verificar si el nombre se escribió correctamente?",
+      "options": [
+        "DNS, que resuelve el nombre del sitio",
+        "HTTPS, que protege la comunicación web",
+        "IP, que dirige paquetes cuando se conoce el destino"
+      ],
+      "answer": "DNS, que resuelve el nombre del sitio",
+      "explanation": "DNS resuelve el nombre y puede devolver la IP del servidor. IP dirige los paquetes y HTTPS protege el intercambio posterior."
+    }
+  ]
+}

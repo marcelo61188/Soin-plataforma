@@ -215,7 +215,13 @@ a { color: inherit; }
 
 .flow-diagram span { color: var(--flow-muted); font-size: .85rem; line-height: 1.35; }
 .flow-concepts { margin: 14px 0 0; border: 1px solid var(--flow-line); border-radius: 13px; background: var(--flow-white); }
-.flow-concepts div { display: grid; grid-template-columns: 66px 1fr; gap: 8px; padding: 10px 14px; }
+.flow-concepts div {
+  display: grid;
+  grid-template-columns: min(26%, 10rem) minmax(0, 1fr);
+  gap: 4px 12px;
+  padding: 10px 14px;
+  overflow-wrap: anywhere;
+}
 .flow-concepts div + div { border-top: 1px solid var(--flow-line); }
 .flow-concepts dt { font-weight: 750; }
 .flow-concepts dd { margin: 0; color: var(--flow-muted); }
@@ -352,6 +358,7 @@ a { color: inherit; }
 @media (max-width: 580px) {
   .flow-toolbar, .flow-progress, .flow-main, .flow-footer-inner { padding-inline: 16px; }
   .flow-timeline, .flow-order { grid-template-columns: minmax(0, 1fr); }
+  .flow-concepts div { grid-template-columns: minmax(0, 1fr); }
   .flow-timeline li { padding: 12px; }
   .flow-order-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .flow-order-choices .flow-option { padding-inline: 9px; font-size: .86rem; }

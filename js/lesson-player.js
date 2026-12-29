@@ -1,9 +1,11 @@
 (() => {
   const byId = (id) => document.getElementById(id);
-  const { completedAt, complete, nextLesson, playerPath, pointsPerLesson } = window.SoinProgress;
+  const { completedAt, complete, nextLesson, playerPath, pointsPerLesson, refresh } = window.SoinProgress;
+  const { adapter, isLocal } = window.SoinLessonStorage;
   const id = new URLSearchParams(location.search).get('id');
   const module = window.VUFOX_MODULES.find((item) => item.lessons.some((lesson) => lesson.id === id));
   const lesson = module?.lessons.find((item) => item.id === id);
+  const lessonRef = lesson && { moduleId: module.id, lessonId: lesson.id };
   const { render: renderActivity, isCorrect } = window.SoinLessonActivities;
   const form = byId('lesson-flow');
   const action = byId('lesson-action');
@@ -13,6 +15,7 @@
   let index = 0;
   let attempts = {};
   let submitted = false;
+  let saving = false;
   let activity;
 
   function checkpointKey() {
@@ -20,6 +23,11 @@
   }
 
   function resume() {
+    if (!isLocal) {
+      if (completedAt(module, lesson) !== null) return 0;
+      const last = steps.findLastIndex((_, stepIndex) => savedAnswer(stepIndex));
+      return Math.min(last + 1, steps.length - 1);
+    }
     try {
       let saved = sessionStorage.getItem(checkpointKey());
       if (saved === null && id === 'de-las-primeras-computadoras-a-la-nube') {
@@ -38,24 +46,12 @@
   }
 
   function savePosition(finished) {
+    if (!isLocal) return;
     try {
       if (finished) sessionStorage.removeItem(checkpointKey());
       else sessionStorage.setItem(checkpointKey(), String(index));
     } catch {
       // La sesión en curso también conserva el paso en memoria.
-    }
-  }
-
-  // Conserva el primer envío aunque se recargue o se vuelva a abrir la lección.
-  function attemptsKey() {
-    return 'vufox.lesson-attempts.' + module.id + '.' + id + '.v1';
-  }
-
-  function loadAttempts() {
-    try {
-      attempts = { ...attempts, ...JSON.parse(localStorage.getItem(attemptsKey())) };
-    } catch {
-      // Si el almacenamiento está bloqueado, se conserva el intento de esta visita.
     }
   }
 
@@ -68,15 +64,6 @@
       ? values : undefined;
   }
 
-  function saveAnswer(values) {
-    attempts[index] = { title: steps[index].title, values };
-    try {
-      localStorage.setItem(attemptsKey(), JSON.stringify(attempts));
-    } catch {
-      // La respuesta también queda registrada en memoria.
-    }
-  }
-
   function focusHeading(node) {
     node.focus({ preventScroll: true });
     window.scrollTo(0, 0);
@@ -84,7 +71,7 @@
 
   function updateAction() {
     const answering = Boolean(activity && !submitted);
-    action.disabled = answering && !activity.ready();
+    action.disabled = saving || (answering && !activity.ready());
     action.textContent = answering ? 'Enviar respuesta' : 'Continuar';
     byId('attempt-note').hidden = !answering;
   }
@@ -148,20 +135,24 @@
     byId('review-list').replaceChildren(...rows);
   }
 
-  function finish() {
-    const alreadyDone = completedAt(module, lesson) !== null;
-    const saved = alreadyDone || complete(module, lesson);
-    savePosition(saved);
+  async function finish() {
+    let result;
+    try {
+      result = await complete(module, lesson);
+    } catch (error) {
+      if (!isLocal) throw error;
+    }
+    savePosition(Boolean(result));
     form.hidden = true;
     byId('lesson-controls').hidden = true;
     byId('lesson-result').hidden = false;
     progress.value = steps.length;
     byId('lesson-step').textContent = 'Lección completada';
     showReview();
-    byId('result-points').textContent = !saved ? 'El navegador no pudo guardar tu avance.'
-      : alreadyDone ? 'Tus ' + pointsPerLesson + ' puntos ya están registrados.' : 'Ganaste ' + pointsPerLesson + ' puntos.';
+    byId('result-points').textContent = !result ? 'El navegador no pudo guardar tu avance.'
+      : result.created ? 'Ganaste ' + pointsPerLesson + ' puntos.' : 'Tus ' + pointsPerLesson + ' puntos ya están registrados.';
     const following = module.lessons[module.lessons.indexOf(lesson) + 1];
-    if (saved && following?.id) {
+    if (result && following?.id) {
       byId('next-link').href = '../' + playerPath(following);
       byId('next-link').hidden = false;
     }
@@ -169,29 +160,38 @@
   }
 
   form.addEventListener('change', updateAction);
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (form.hidden) return;
-    if (activity && !submitted) {
-      loadAttempts();
-      if (savedAnswer(index)) {
+    if (form.hidden || saving) return;
+    try {
+      if (activity && !submitted) {
+        if (!activity.ready()) return;
+        const attempt = { title: steps[index].title, values: activity.answers() };
+        saving = true;
+        updateAction();
+        attempts[index] = await adapter.recordAttempt(lessonRef, index, attempt);
+        if (!savedAnswer(index)) throw Error('Respuesta guardada incompatible');
         showStep(false);
-        action.focus();
         return;
       }
-      if (!activity.ready()) return;
-      const values = activity.answers();
-      saveAnswer(values);
-      showFeedback(steps[index], values);
-      action.focus();
-      return;
-    }
-    if (index + 1 === steps.length) {
-      finish();
-    } else {
-      index++;
-      savePosition(false);
-      showStep();
+      if (index + 1 === steps.length) {
+        saving = true;
+        updateAction();
+        await finish();
+      } else {
+        index++;
+        savePosition(false);
+        showStep();
+      }
+    } catch {
+      delete feedback.dataset.kind;
+      feedback.textContent = 'No se pudo guardar. Comprueba la conexión y vuelve a intentarlo.';
+    } finally {
+      if (saving) {
+        saving = false;
+        updateAction();
+        if (!form.hidden) action.focus();
+      }
     }
   });
 
@@ -208,17 +208,21 @@
     byId('module-link').href = route;
     byId('module-link').textContent = '← Volver al módulo';
     byId('result-link').href = route;
-    if (completedAt(module, lesson) === null && nextLesson(module) !== lesson) {
-      status.textContent = 'Completa la lección anterior en la ruta para desbloquear «' + lesson.title + '».';
-      return;
-    }
     status.textContent = 'Cargando la lección…';
     try {
-      const response = await fetch('../../content/lecciones/' + module.id + '/' + id + '.json');
+      await refresh();
+      if (completedAt(module, lesson) === null && nextLesson(module) !== lesson) {
+        status.textContent = 'Completa la lección anterior en la ruta para desbloquear «' + lesson.title + '».';
+        return;
+      }
+      const [response, savedAttempts] = await Promise.all([
+        fetch('../../content/lecciones/' + module.id + '/' + id + '.json'),
+        adapter.listAttempts(lessonRef)
+      ]);
       if (!response.ok) throw Error('Contenido no disponible');
       steps = (await response.json()).steps;
       if (!Array.isArray(steps) || !steps.length) throw Error('Sin pasos');
-      loadAttempts();
+      attempts = savedAttempts;
       index = resume();
       progress.max = steps.length;
       byId('lesson-number').textContent = 'Lección ' + (module.lessons.indexOf(lesson) + 1) + ' de ' + module.lessons.length;

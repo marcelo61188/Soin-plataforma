@@ -1,0 +1,106 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Capas del software",
+      "intro": "Al editar una foto, intervienen varios programas. Clasifícalos por la tarea que cumplen.",
+      "concepts": [
+        {
+          "label": "Sistema",
+          "text": "El sistema operativo administra memoria, archivos y dispositivos. Un controlador le permite comunicarse con un dispositivo específico."
+        },
+        {
+          "label": "Aplicación",
+          "text": "La persona usa un editor de fotos para retocar o recortar imágenes."
+        },
+        {
+          "label": "Desarrollo",
+          "text": "Un editor de código ayuda a escribir programas. Un compilador traduce código y las herramientas de ejecución permiten probarlo."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Clasifica cada programa",
+      "options": [
+        "Herramienta de desarrollo",
+        "Software de sistema",
+        "Aplicación"
+      ],
+      "matches": [
+        {
+          "prompt": "Editor de fotos para recortar una imagen",
+          "answer": "Aplicación"
+        },
+        {
+          "prompt": "Sistema operativo que administra la memoria",
+          "answer": "Software de sistema"
+        },
+        {
+          "prompt": "Compilador que traduce un programa",
+          "answer": "Herramienta de desarrollo"
+        }
+      ],
+      "explanation": "El editor resuelve una tarea del usuario, el sistema operativo administra recursos y el compilador ayuda a producir software."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Elegir e instalar software",
+      "title": "Comprueba función, compatibilidad y permisos",
+      "intro": "Antes de instalar un programa en un laboratorio, revisa qué necesita la tarea y qué permite la institución.",
+      "concepts": [
+        {
+          "label": "Compatibilidad",
+          "text": "Un controlador debe corresponder al modelo del escáner y al sistema operativo instalado."
+        },
+        {
+          "label": "Licencia",
+          "text": "El software libre concede permisos como estudiar y modificar el código. Un programa gratuito puede tener una licencia propietaria."
+        },
+        {
+          "label": "Autorización",
+          "text": "Confirma que la institución permite la instalación y que la licencia cubre el uso previsto en el aula."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Descargar un programa gratis permite modificar su código.",
+      "intro": "Evalúa la afirmación sin conocer la licencia.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "El precio de descarga y los permisos son distintos. Para saber si puedes modificar el código, revisa la licencia."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "El escáner dejó de aparecer tras actualizar el sistema.",
+      "intro": "Está conectado y se reconoce en otro equipo. ¿Qué software conviene comprobar primero en el equipo actualizado?",
+      "options": [
+        "El editor de fotos usado para ajustar la última imagen",
+        "El controlador del modelo de escáner para el sistema actualizado",
+        "La herramienta instalada para compilar programas"
+      ],
+      "answer": "El controlador del modelo de escáner para el sistema actualizado",
+      "explanation": "El controlador permite que el sistema operativo reconozca y use el escáner. La actualización puede cambiar los requisitos de compatibilidad."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "El curso debe escribir un programa y probarlo con distintos datos.",
+      "intro": "¿Qué conjunto de herramientas cubre ambas tareas?",
+      "options": [
+        "Un administrador de archivos y un visor de imágenes",
+        "Un editor de código y un entorno de ejecución compatible",
+        "Un editor de código y un lector de PDF"
+      ],
+      "answer": "Un editor de código y un entorno de ejecución compatible",
+      "explanation": "El editor permite escribir el código. El entorno de ejecución permite probarlo y observar el resultado con distintos datos."
+    }
+  ]
+}

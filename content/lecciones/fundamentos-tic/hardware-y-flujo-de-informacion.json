@@ -1,0 +1,114 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Componentes",
+      "intro": "Al escanear un formulario, cada componente cumple una función distinta. Sigue el recorrido de la información para ubicar dónde puede fallar.",
+      "concepts": [
+        {
+          "label": "Entrada",
+          "text": "El escáner captura la hoja. Un teclado también es un dispositivo de entrada, aunque captura pulsaciones."
+        },
+        {
+          "label": "Proceso",
+          "text": "La CPU ejecuta las instrucciones del programa. La RAM mantiene temporalmente la imagen y los datos que el programa está usando."
+        },
+        {
+          "label": "Salida",
+          "text": "El monitor muestra la vista previa. La interfaz de red permite enviar y recibir datos cuando se comparte el archivo."
+        },
+        {
+          "label": "Almacenamiento",
+          "text": "Al guardar, el programa escribe el archivo en el SSD. Esa copia se conserva cuando se apaga el equipo."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Ubica cada función en el equipo",
+      "intro": "Relaciona cada componente con su papel al digitalizar la hoja.",
+      "options": [
+        "Conservar la copia guardada",
+        "Mantener datos en uso",
+        "Digitalizar la hoja"
+      ],
+      "matches": [
+        {
+          "prompt": "Escáner",
+          "answer": "Digitalizar la hoja"
+        },
+        {
+          "prompt": "RAM",
+          "answer": "Mantener datos en uso"
+        },
+        {
+          "prompt": "SSD",
+          "answer": "Conservar la copia guardada"
+        }
+      ],
+      "explanation": "El escáner digitaliza la hoja, la RAM mantiene los datos en uso y el SSD conserva la copia guardada."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Del papel al archivo",
+      "title": "De la vista previa a la copia guardada",
+      "intro": "El programa procesa la captura y la muestra. La vista previa permite comprobar la legibilidad antes de guardar. Si una parte salió cortada, puedes volver a escanear.",
+      "concepts": [
+        {
+          "label": "Vista previa",
+          "text": "Ver la imagen en pantalla no garantiza que exista un archivo guardado."
+        },
+        {
+          "label": "Pantalla táctil",
+          "text": "Muestra la imagen y detecta el toque con el que amplías o recortas la vista. Cumple funciones de salida y de entrada."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "label": "Práctica · Ordenamiento",
+      "title": "De la hoja a la copia digital",
+      "intro": "Ordena el flujo cuando primero se revisa la vista previa y luego se guarda.",
+      "options": [
+        "Guardar la copia en el SSD",
+        "Procesar la imagen capturada",
+        "Revisar la vista previa",
+        "Capturar la hoja"
+      ],
+      "answer": [
+        "Capturar la hoja",
+        "Procesar la imagen capturada",
+        "Revisar la vista previa",
+        "Guardar la copia en el SSD"
+      ],
+      "explanation": "El equipo captura y procesa la imagen antes de mostrarla. Después de revisar la vista previa, se guarda la copia definitiva."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "El equipo se apaga mientras editas un dibujo.",
+      "intro": "Habías guardado el dibujo original en el SSD. Los últimos cambios estaban solo en RAM. ¿Qué puedes recuperar al encenderlo?",
+      "options": [
+        "La versión guardada y todos los cambios en RAM",
+        "Únicamente los cambios que estaban en RAM",
+        "La versión guardada en el SSD"
+      ],
+      "answer": "La versión guardada en el SSD",
+      "explanation": "La RAM común pierde los datos al apagarse. El SSD conserva la versión que se guardó antes del corte."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Amplías la vista previa con dos dedos.",
+      "intro": "¿Qué papel cumple la pantalla táctil en esa acción?",
+      "options": [
+        "Detecta el gesto como entrada y muestra el resultado como salida",
+        "Muestra la imagen y almacena definitivamente los cambios",
+        "Detecta el gesto y ejecuta por sí sola las instrucciones del programa"
+      ],
+      "answer": "Detecta el gesto como entrada y muestra el resultado como salida",
+      "explanation": "La pantalla detecta el toque y muestra la imagen ampliada. La CPU ejecuta las instrucciones para cambiar la vista."
+    }
+  ]
+}

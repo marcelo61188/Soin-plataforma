@@ -1,0 +1,103 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Circuito simulado",
+      "intro": "Imagina una lámpara y un interruptor conectados a una pila en un simulador. La lámpara depende de que exista un camino completo de vuelta a la pila.",
+      "concepts": [
+        {
+          "label": "Fuente",
+          "text": "Proporciona una diferencia de potencial. En un equipo, la fuente entrega la alimentación que requieren sus componentes."
+        },
+        {
+          "label": "Interruptor",
+          "text": "Si está cerrado, permite el paso de corriente por su tramo. Si está abierto y es el único camino, la corriente queda interrumpida."
+        },
+        {
+          "label": "Carga",
+          "text": "La lámpara usa energía eléctrica para producir luz cuando circula corriente por ella."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Circuito simple",
+      "title": "Solo hay un camino entre la pila y la lámpara.",
+      "intro": "Al abrir el interruptor de ese camino, ¿qué explica que la lámpara se apague?",
+      "options": [
+        "El camino de la corriente queda interrumpido",
+        "La pila pasa a funcionar como carga",
+        "La corriente sigue circulando por la lámpara sin retorno"
+      ],
+      "answer": "El camino de la corriente queda interrumpido",
+      "explanation": "El interruptor abierto deja incompleto el único trayecto de la lámpara y la corriente deja de circular por ella."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Señales digitales",
+      "title": "Una puerta Y exige dos condiciones",
+      "intro": "En una maqueta simulada un indicador recibe dos señales. La primera ordena activar y la segunda indica si hay permiso. Cada señal puede valer 0 o 1.",
+      "concepts": [
+        {
+          "label": "Dos señales activas",
+          "text": "Si activar vale 1 y permiso vale 1, la puerta Y produce 1 y el indicador se enciende."
+        },
+        {
+          "label": "Falta una condición",
+          "text": "Si una o ambas entradas valen 0, la salida de la puerta Y vale 0."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Distingue la alimentación de la lógica",
+      "options": [
+        "Evalúa ambas señales",
+        "Abre o cierra el camino",
+        "Proporciona tensión"
+      ],
+      "matches": [
+        {
+          "prompt": "Fuente",
+          "answer": "Proporciona tensión"
+        },
+        {
+          "prompt": "Interruptor",
+          "answer": "Abre o cierra el camino"
+        },
+        {
+          "prompt": "Puerta Y",
+          "answer": "Evalúa ambas señales"
+        }
+      ],
+      "explanation": "La fuente alimenta, el interruptor cambia el estado del trayecto y la puerta Y calcula una salida a partir de sus entradas."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "La orden de activar está en 1, pero el permiso está en 0.",
+      "intro": "¿Qué salida da la puerta Y ahora y qué salida dará si el permiso cambia a 1?",
+      "options": [
+        "Primero 1 y después 1",
+        "Primero 1 y después 0",
+        "Primero 0 y después 1"
+      ],
+      "answer": "Primero 0 y después 1",
+      "explanation": "Con un permiso en 0 falta una condición. Cuando el permiso pasa a 1, ambas entradas valen 1 y la salida cambia a 1."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "En el simulador, un LED está conectado a un borne de la pila.",
+      "intro": "El interruptor está cerrado, pero falta el tramo de regreso al otro borne. ¿Qué explica que no se encienda?",
+      "options": [
+        "El trayecto queda abierto a pesar de que el interruptor está cerrado",
+        "La simulación tiene un trayecto completo porque se cerró el interruptor",
+        "La pila solo puede alimentar un circuito si hay una señal digital en 1"
+      ],
+      "answer": "El trayecto queda abierto a pesar de que el interruptor está cerrado",
+      "explanation": "Cerrar un interruptor completa su tramo. Para que circule corriente, también debe existir el resto del camino de vuelta a la pila."
+    }
+  ]
+}

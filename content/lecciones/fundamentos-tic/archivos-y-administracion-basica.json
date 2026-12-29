@@ -1,0 +1,101 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Rutas y formatos",
+      "intro": "En el proyecto de la biblioteca hay dos archivos llamados informe.pdf, uno en Borradores y otro en Entregas. Para elegir la copia correcta, revisa la ruta completa.",
+      "concepts": [
+        {
+          "label": "Ruta",
+          "text": "Indica la ubicación y el nombre. Proyectos/Entregas/informe.pdf y Proyectos/Borradores/informe.pdf son copias distintas."
+        },
+        {
+          "label": "Extensión",
+          "text": "Sufijos como .png y .pdf suelen indicar el formato. Renombrar el sufijo deja intacta la estructura interna. Exportar crea el archivo en el formato elegido."
+        },
+        {
+          "label": "Versiones",
+          "text": "Un nombre como inventario-v02.pdf ayuda a distinguir versiones dentro de una carpeta."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Elige la acción que resuelve cada tarea",
+      "options": [
+        "Exportar a PDF",
+        "Listar archivos con ls",
+        "Consultar el espacio libre"
+      ],
+      "matches": [
+        {
+          "prompt": "Saber si hay lugar para copiar varios documentos",
+          "answer": "Consultar el espacio libre"
+        },
+        {
+          "prompt": "Listar el contenido de una carpeta en una terminal Linux",
+          "answer": "Listar archivos con ls"
+        },
+        {
+          "prompt": "Entregar como PDF una imagen que está en PNG",
+          "answer": "Exportar a PDF"
+        }
+      ],
+      "explanation": "La consulta de espacio mide capacidad, ls lista archivos y la exportación escribe los datos en el formato solicitado."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Ubicación de trabajo",
+      "title": "Comprueba en qué carpeta estás",
+      "intro": "El explorador de archivos muestra la ubicación en su barra de direcciones. La terminal también tiene una carpeta actual desde la que interpreta rutas relativas.",
+      "concepts": [
+        {
+          "label": "Windows",
+          "text": "En el símbolo del sistema, dir lista el contenido de la carpeta actual si lo ejecutas sin otra ruta."
+        },
+        {
+          "label": "Linux",
+          "text": "En una terminal habitual, pwd muestra la carpeta actual y ls lista su contenido. Si obtienes un listado inesperado, comprueba primero la ubicación."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Renombrar foto.png a foto.pdf genera un PDF válido.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "El cambio de nombre conserva los datos PNG. Para obtener un PDF válido, exporta la imagen a PDF."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "ls muestra borradores y esperabas ver las entregas.",
+      "intro": "¿Qué verificarías primero para explicar el listado?",
+      "options": [
+        "El espacio libre en el SSD",
+        "La extensión de uno de los borradores",
+        "El directorio de trabajo actual"
+      ],
+      "answer": "El directorio de trabajo actual",
+      "explanation": "Al ejecutar ls sin indicar una ruta, obtienes el contenido del directorio de trabajo. Si quedó abierto en Borradores, verás esos archivos."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Dos carpetas contienen una copia llamada informe.pdf.",
+      "intro": "¿Qué debes indicar para que otra persona abra exactamente la que está en Entregas?",
+      "options": [
+        "La ruta completa de la copia en Entregas",
+        "El nombre informe.pdf y el tipo de archivo",
+        "El nombre de la unidad y la extensión .pdf"
+      ],
+      "answer": "La ruta completa de la copia en Entregas",
+      "explanation": "Las copias comparten nombre y extensión. Sus carpetas forman parte de la ruta y permiten distinguirlas."
+    }
+  ]
+}

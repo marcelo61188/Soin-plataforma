@@ -1,9 +1,9 @@
 (() => {
   const route = document.querySelector('[data-module]');
   const module = window.VUFOX_MODULES.find(({ id }) => id === route.dataset.module);
-  const { completedAt, nextLesson, playerPath, pointsPerLesson } = window.SoinProgress;
+  const { completedAt, nextLesson, playerPath, pointsPerLesson, observe } = window.SoinProgress;
 
-  function render() {
+  function render(availableProgress) {
     const next = nextLesson(module);
     const rows = [];
     let count = 0;
@@ -22,7 +22,7 @@
       if (lesson.id) {
         const group = document.createElement('div');
         const status = document.createElement('span');
-        status.textContent = done ? 'Completada' : available ? 'Disponible' : 'Completa la lección anterior para desbloquearla';
+        if (availableProgress) status.textContent = done ? 'Completada' : available ? 'Disponible' : 'Completa la lección anterior para desbloquearla';
         group.append(title, status);
         row.append(group);
       } else {
@@ -34,8 +34,10 @@
     const progress = route.querySelector('progress');
     progress.max = module.lessons.length;
     progress.value = count;
-    route.querySelector('[data-course-count]').textContent = count + ' de ' + module.lessons.length + ' lecciones completadas';
-    route.querySelector('[data-lesson-points]').textContent = module.lessons.some((lesson) => lesson.id)
+    route.querySelector('[data-course-count]').textContent = availableProgress
+      ? count + ' de ' + module.lessons.length + ' lecciones completadas'
+      : 'No se pudo cargar tu avance. Recarga la página para volver a intentarlo.';
+    route.querySelector('[data-lesson-points]').textContent = !availableProgress ? '' : module.lessons.some((lesson) => lesson.id)
       ? count * pointsPerLesson + ' puntos' : 'Lecciones en preparación';
     const start = route.querySelector('[data-lesson-start]');
     const target = next || lastCompleted;
@@ -44,7 +46,5 @@
       : count ? 'Continuar con la lección ' + (module.lessons.indexOf(next) + 1) : 'Empezar la lección';
   }
 
-  render();
-  window.addEventListener('pageshow', (event) => { if (event.persisted) render(); });
-  window.addEventListener('storage', render);
+  observe(render);
 })();
