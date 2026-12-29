@@ -96,8 +96,10 @@
     const intro = byId('step-intro');
     intro.textContent = step.intro || '';
     intro.hidden = !step.intro;
-    byId('screen').classList.toggle('flow-screen-question', ['choice', 'match'].includes(step.type));
-    delete byId('screen').dataset.checked;
+    const screen = byId('screen');
+    screen.classList.toggle('flow-screen-activity', step.type !== 'reading');
+    screen.classList.toggle('flow-screen-question', ['choice', 'match'].includes(step.type));
+    delete screen.dataset.checked;
     delete feedback.dataset.kind;
     feedback.textContent = '';
     progress.value = index;
