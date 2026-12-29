@@ -105,7 +105,9 @@ El panel y Mis logros usan los mismos datos de avance. La integración puede ent
 
 Cada entrada de `moduleProgress` usa el identificador del catálogo y admite `lessonCount`, `completedCount` y `durationMinutes`. Usa cero como recuento de lecciones completadas si el estudiante todavía no ha terminado ninguna en ese módulo. Si faltan recuentos, se sigue mostrando el avance de los módulos con datos y el resumen general queda pendiente.
 
-Las insignias se desbloquean con 1, 5, 15 y 30 lecciones completadas. El catálogo de insignias está en el código y se comparte entre estudiantes. Cuando se conecte la base de datos, basta con registrar una vez cada lección completada por estudiante y contar esas lecciones por módulo. Las insignias, el porcentaje general y el próximo objetivo se calculan a partir de esos recuentos.
+Las insignias por lecciones se desbloquean con 1, 5, 15, 30, 50 y 80 lecciones completadas. El catálogo de insignias está en el código y se comparte entre estudiantes. Cuando se conecte la base de datos, basta con registrar una vez cada lección completada por estudiante y contar esas lecciones por módulo. Las insignias, el porcentaje general y el próximo objetivo se calculan a partir de esos recuentos.
+
+Cuando estén disponibles las rachas, pasa `streakDays` y `bestStreakDays` como recuentos de días, y `streakActiveDates` como una lista de fechas de actividad en formato `YYYY-MM-DD` según el calendario local del estudiante. Esos campos se pueden entregar mediante el mismo contexto de Mis logros. Omite un campo mientras falten sus datos y usa `[]` cuando el historial esté disponible y no tenga actividad. Los hitos de racha son 3, 7, 14 y 30 días. Para conservar las insignias al terminar una racha, envía el récord histórico en `bestStreakDays`.
 
 ### Conectar el progreso a una base de datos
 

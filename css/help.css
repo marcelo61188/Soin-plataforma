@@ -31,7 +31,7 @@
 }
 .help-grid p { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
 .help-guide details { border-top: 1px solid var(--line); }
-.help-guide details:first-of-type { margin-top: 16px; }
+.help-guide details:first-of-type { margin-top: 14px; }
 .help-guide summary {
   padding: 13px 0;
   border-radius: 4px;
@@ -42,7 +42,8 @@
 }
 .help-guide summary:hover, .help-guide details[open] summary { color: var(--red-dark); }
 .help-guide summary:focus-visible { outline: 3px solid #e66c77; outline-offset: 3px; }
-.help-guide details p { margin-top: 0; }
+.help-guide details p { margin-top: 0; padding-bottom: 12px; }
+.help-guide details p:has(+ a) { padding-bottom: 0; }
 .help-guide details a {
   display: inline-flex;
   align-items: center;
@@ -51,12 +52,17 @@
   font-size: 14px;
   font-weight: 650;
 }
-.help-support .help-contact {
-  margin-top: 16px;
+.help-contact {
+  display: grid;
+  gap: 13px;
+  margin: 16px 0 0;
   padding: 12px;
   border-radius: 10px;
   background: var(--canvas);
 }
+.help-contact div { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); align-items: baseline; gap: 8px; }
+.help-contact dt { font-size: 14px; font-weight: 700; }
+.help-contact dd { min-height: 1.3em; margin: 0; border-bottom: 1px solid #bcb1af; overflow-wrap: anywhere; }
 
 /* En pantallas estrechas, el texto y las tarjetas usan todo el ancho. */
 @media (max-width: 680px) {

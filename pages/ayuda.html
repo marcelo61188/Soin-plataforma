@@ -8,7 +8,7 @@
   <title>Ayuda | Soin</title>
   <link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
   <link rel="stylesheet" href="../css/dashboard.css?v=6">
-  <link rel="stylesheet" href="../css/help.css">
+  <link rel="stylesheet" href="../css/help.css?v=2">
   <script src="../js/dashboard-data.js?v=ad0e913d7a1c" defer></script>
   <script src="../js/profile-data.js" defer></script>
   <script src="../js/student-layout.js?v=3" defer></script>
@@ -29,33 +29,60 @@
         </section>
 
         <div class="help-grid">
-          <!-- Guía de las funciones que se pueden explorar en esta versión. -->
           <section class="insight-card help-guide" aria-labelledby="guide-title">
             <h2 id="guide-title">Cómo usar Soin</h2>
-            <p>Consulta esta guía para orientarte en el panel, encontrar tus módulos y personalizar tu perfil.</p>
 
             <details>
-              <summary>¿Dónde encuentro los módulos?</summary>
-            <p>En el menú, selecciona Módulos para explorar temas como diagnóstico de fallas, mantenimiento de equipos y redes. Las lecciones y los ejercicios se incorporarán más adelante.</p>
+              <summary>¿Cómo empiezo o retomo una lección?</summary>
+              <p>En el panel, abre Módulos, elige un tema y pulsa la primera lección disponible. El botón <strong>Seguir aprendiendo</strong> te lleva a una lección que puedes continuar.</p>
               <a href="../dashboard.html#modules-title">Ver los módulos</a>
             </details>
             <details>
-              <summary>¿Cómo personalizo mi perfil?</summary>
-              <p>En Mi perfil puedes cambiar tu nombre visible, elegir un avatar y seleccionar un módulo de interés. Los cambios se guardan en tu navegador.</p>
+              <summary>¿Por qué aparece bloqueada una lección?</summary>
+              <p>Las lecciones se desbloquean en orden dentro de cada módulo. Completa la anterior y llega a la pantalla de resultados para abrir la siguiente.</p>
+            </details>
+            <details>
+              <summary>¿Cuándo puedo revisar mis respuestas?</summary>
+              <p>Cada pregunta admite un envío. En las prácticas verás la explicación después de responder. Las evaluaciones muestran la explicación en la revisión final de la lección.</p>
+            </details>
+            <details>
+              <summary>¿Cómo gano puntos e insignias?</summary>
+              <p>Recibes 10 puntos la primera vez que completas cada lección. En <strong>Mis logros</strong> puedes ver tu avance en las 80 lecciones y las insignias que se desbloquean al completarlas.</p>
+              <a href="./mis-logros.html">Ver Mis logros</a>
+            </details>
+            <details>
+              <summary>¿Dónde podré ver mi racha de estudio?</summary>
+              <p>Cuando se habiliten las rachas, en <strong>Mis logros</strong> podrás consultar tu racha actual, tu récord, los días de estudio de la última semana y las insignias de racha.</p>
+            </details>
+            <details>
+              <summary>¿Cómo silencio los sonidos de las respuestas?</summary>
+              <p>Pulsa <strong>Sonido</strong> en la parte superior de la lección para silenciar los efectos de acierto y error.</p>
+            </details>
+            <details>
+              <summary>¿Cómo cambio mi nombre o mi avatar?</summary>
+              <p>En <strong>Mi perfil</strong> puedes cambiar tu nombre visible, elegir un avatar y seleccionar tu módulo de interés.</p>
               <a href="./mi-perfil.html">Abrir Mi perfil</a>
             </details>
             <details>
-              <summary>¿Cuándo podré crear una cuenta y ver mi progreso?</summary>
-              <p>Por ahora, el formulario de registro abre una vista previa del panel. Las cuentas y el seguimiento del progreso estarán disponibles cuando se conecte la base de datos y se publiquen las actividades.</p>
+              <summary>¿Qué hago si tengo problemas para iniciar sesión?</summary>
+              <p>Comprueba que el correo esté escrito correctamente y que estés usando el de tu cuenta. Si el problema continúa, contacta con soporte.</p>
               <a href="../index.html">Ir a la página de acceso</a>
+            </details>
+            <details>
+              <summary>¿Qué hago si una lección no carga?</summary>
+              <p>Comprueba tu conexión y recarga la página. Si el problema continúa, indica a soporte el nombre de la lección y en qué paso ocurrió.</p>
+              <a href="#support-title">Ver soporte al cliente</a>
             </details>
           </section>
 
           <!-- Agregar aquí los canales oficiales cuando el equipo los defina. -->
           <aside class="insight-card help-support" aria-labelledby="support-title">
             <h2 id="support-title">Soporte al cliente</h2>
-            <p>Este espacio está reservado para el contacto de soporte de Soin. Aquí podrás encontrar ayuda con el acceso, reportar errores o enviar sugerencias.</p>
-            <p class="help-contact">Publicaremos aquí los canales de atención cuando estén disponibles.</p>
+            <p>Si quieres reportar un error o tienes una pregunta, puedes contactarnos por estos medios.</p>
+            <dl class="help-contact">
+              <div><dt>Celular</dt><dd></dd></div>
+              <div><dt>Correo</dt><dd></dd></div>
+            </dl>
           </aside>
         </div>
       </main>

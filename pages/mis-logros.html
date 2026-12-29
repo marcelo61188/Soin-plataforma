@@ -7,45 +7,60 @@
   <title>Mis logros | Soin</title>
   <link rel="icon" href="../assets/icons/favicon.ico" sizes="any">
   <link rel="stylesheet" href="../css/dashboard.css?v=6">
-  <link rel="stylesheet" href="../css/achievements.css?v=2">
+  <link rel="stylesheet" href="../css/achievements.css?v=3">
   <script src="../js/dashboard-data.js?v=ad0e913d7a1c" defer></script>
   <script src="../js/lesson-storage.js?v=1" defer></script>
-  <script src="../js/progress-data.js?v=4" defer></script>
+  <script src="../js/progress-data.js?v=5" defer></script>
   <script src="../js/profile-data.js" defer></script>
   <script src="../js/student-layout.js?v=3" defer></script>
-  <script src="../js/achievements.js?v=7" defer></script>
+  <script src="../js/achievements.js?v=8" defer></script>
 </head>
 <body data-student-section="achievements">
   <div class="dashboard-shell">
     <div class="workspace">
       <main class="student-page-main achievements-main">
-        <!-- Resumen de insignias y acceso al catálogo académico. -->
         <section class="achievements-hero" aria-labelledby="page-title">
           <div>
             <h1 id="page-title">Mis logros</h1>
-            <p>Cada lección de soporte informático cuenta. Mira lo que has conseguido y cuál es tu próximo objetivo.</p>
+            <p>Revisa tu avance y las insignias que puedes ganar al completar lecciones.</p>
             <a class="primary-button" href="../dashboard.html#modules-title" data-destination="modules">
               Explorar módulos <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
           </div>
           <div class="achievements-score">
-            <div class="score-medal" aria-hidden="true"><svg class="icon"><use href="#i-trophy"/></svg></div>
-            <strong id="earned-total">—</strong>
-            <span>Logros obtenidos</span>
+            <div class="achievement-ring" id="achievement-ring" aria-hidden="true"><strong id="achievement-percent">—</strong></div>
+            <span id="achievement-total">Avance total</span>
           </div>
         </section>
 
-        <!-- Las insignias se calculan a partir del total de lecciones completadas. -->
-        <section class="achievements-section" aria-labelledby="badges-title">
-          <h2 id="badges-title">Tus insignias</h2>
-          <p class="section-subtitle" id="achievements-status">El avance aparecerá cuando haya datos de tus lecciones.</p>
-          <ul class="badge-grid" id="badge-list"></ul>
-        </section>
+        <div class="achievement-overview">
+          <section class="insight-card achievement-chart" aria-labelledby="track-title">
+            <h2 id="track-title">Avance por módulo</h2>
+            <ul class="achievement-modules" id="module-progress-list" role="list"></ul>
+          </section>
 
-        <!-- El porcentaje de cada módulo usa su propio total de lecciones. -->
-        <section class="achievements-section" aria-labelledby="track-title">
-          <h2 id="track-title">Avance por módulo</h2>
-          <ul class="insight-card achievement-modules" id="module-progress-list"></ul>
+          <div class="achievement-streak-column">
+            <section class="insight-card achievement-streak" aria-labelledby="streak-title">
+              <h2 id="streak-title"><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg> Racha de estudio</h2>
+              <dl class="streak-stats">
+                <div><dt>Racha actual</dt><dd id="streak-current">—</dd></div>
+                <div><dt>Mejor racha</dt><dd id="streak-best">—</dd></div>
+              </dl>
+              <h3 id="streak-week-title">Últimos 7 días</h3>
+              <ol class="streak-week" id="streak-activity" aria-labelledby="streak-week-title" role="list"></ol>
+              <p class="section-subtitle" id="streak-status">El historial aparecerá cuando se habiliten las rachas.</p>
+            </section>
+            <section class="streak-badges" aria-labelledby="streak-badges-title">
+              <h2 id="streak-badges-title">Insignias por rachas</h2>
+              <ul class="badge-grid streak-badge-grid" id="streak-badge-list" role="list"></ul>
+            </section>
+          </div>
+        </div>
+
+        <section class="achievements-section" aria-labelledby="badges-title">
+          <h2 id="badges-title">Insignias por lecciones</h2>
+          <p class="section-subtitle" id="achievements-status">El avance aparecerá cuando haya datos de tus lecciones.</p>
+          <ul class="badge-grid" id="badge-list" role="list"></ul>
         </section>
       </main>
     </div>
@@ -69,7 +84,7 @@
           <strong></strong>
           <span class="module-progress-text"></span>
         </span>
-        <span class="track" aria-hidden="true"><span></span></span>
+        <span class="track module-chart-track" aria-hidden="true"><span></span></span>
         <svg class="icon module-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
       </a>
     </li>

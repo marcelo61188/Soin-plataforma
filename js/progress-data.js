@@ -4,7 +4,9 @@
     { target: 1, name: 'Primer paso', icon: 'spark' },
     { target: 5, name: 'Aprendiz constante', icon: 'book' },
     { target: 15, name: 'Práctica técnica', icon: 'tool' },
-    { target: 30, name: 'Constancia técnica', icon: 'trophy' }
+    { target: 30, name: 'Constancia técnica', icon: 'trophy' },
+    { target: 50, name: 'Dominio en práctica', icon: 'tool' },
+    { target: 80, name: 'Ruta completa', icon: 'trophy' }
   ];
 
   const pointsPerLesson = 10;
