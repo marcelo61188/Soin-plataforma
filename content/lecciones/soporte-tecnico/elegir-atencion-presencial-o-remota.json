@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Elegir la modalidad",
+      "intro": "La atención remota puede servir para orientar a alguien o revisar un ajuste cuando hay conexión y autorización. Una inspección física necesita otro enfoque.",
+      "concepts": [
+        {
+          "label": "Remota",
+          "text": "Úsala cuando el procedimiento lo permita, la conexión funcione y la tarea pueda atenderse sin inspeccionar el equipo."
+        },
+        {
+          "label": "Presencial",
+          "text": "Coordínala si hace falta revisar un elemento físico o el puesto carece de conectividad."
+        },
+        {
+          "label": "Derivación",
+          "text": "Si hay un peligro visible, detén el uso y sigue el protocolo de seguridad en vez de intentar una revisión ordinaria."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Elige cómo atender cada reporte",
+      "options": [
+        "Derivación de seguridad",
+        "Orientación remota",
+        "Inspección presencial"
+      ],
+      "matches": [
+        {
+          "prompt": "Duda sobre una opción del programa y hay conexión.",
+          "answer": "Orientación remota"
+        },
+        {
+          "prompt": "Hace falta verificar físicamente la conexión externa de video.",
+          "answer": "Inspección presencial"
+        },
+        {
+          "prompt": "Se observaron chispas en el equipo.",
+          "answer": "Derivación de seguridad"
+        }
+      ],
+      "explanation": "La modalidad depende del alcance y la conexión. Una señal de peligro requiere activar el protocolo de seguridad."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Sesión autorizada",
+      "title": "Limita el acceso remoto a la tarea acordada",
+      "intro": "Confirma la identidad por el canal institucional y explica qué revisarás antes de comenzar.",
+      "concepts": [
+        {
+          "label": "Herramienta",
+          "text": "Usa la solución aprobada y solicita la autorización de la persona según el proceso."
+        },
+        {
+          "label": "Privacidad",
+          "text": "Pide que muestre solo la ventana necesaria. Deja las credenciales bajo el control de su titular."
+        },
+        {
+          "label": "Cierre",
+          "text": "Termina la sesión y registra qué se revisó y qué queda pendiente."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Para una sesión remota, el usuario debe compartir su contraseña por chat.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "La autorización se gestiona con el procedimiento institucional. La persona conserva el control de su contraseña."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Una persona necesita ayuda con un programa y tiene archivos privados abiertos.",
+      "intro": "¿Qué acuerdo prepara una sesión remota adecuada?",
+      "options": [
+        "Dejar el escritorio compartido en segundo plano después de la sesión",
+        "Mostrar únicamente la ventana de trabajo y confirmar la autorización",
+        "Desactivar las verificaciones de acceso durante el diagnóstico"
+      ],
+      "answer": "Mostrar únicamente la ventana de trabajo y confirmar la autorización",
+      "explanation": "Limitar la sesión a la ventana necesaria protege la información ajena y mantiene la revisión dentro del alcance acordado."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "La herramienta remota no se conecta porque el puesto no tiene red.",
+      "intro": "¿Cómo coordinas el siguiente paso?",
+      "options": [
+        "Cerrar el caso para evitar una espera indefinida",
+        "Instalar un acceso alternativo por una vía no autorizada",
+        "Programar atención presencial o guiar comprobaciones seguras por el canal previsto"
+      ],
+      "answer": "Programar atención presencial o guiar comprobaciones seguras por el canal previsto",
+      "explanation": "La modalidad debe ajustarse a la conexión disponible y al proceso autorizado de atención."
+    }
+  ]
+}

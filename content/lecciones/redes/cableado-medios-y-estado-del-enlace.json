@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Cobre, fibra y Wi-Fi",
+      "intro": "La distancia, los obstáculos y la movilidad ayudan a elegir el medio para conectar un sitio.",
+      "concepts": [
+        {
+          "label": "Cobre",
+          "text": "Ethernet sobre cobre es común para puestos fijos cercanos al switch."
+        },
+        {
+          "label": "Fibra",
+          "text": "Puede servir para enlaces largos. Se selecciona según la distancia, los equipos y la instalación prevista."
+        },
+        {
+          "label": "Wi-Fi",
+          "text": "Facilita la movilidad. Los obstáculos, la distancia y el uso compartido del entorno afectan el enlace."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Elige un medio para cada escenario",
+      "options": [
+        "Fibra",
+        "Wi-Fi",
+        "Ethernet sobre cobre"
+      ],
+      "matches": [
+        {
+          "prompt": "Puesto fijo cerca del switch.",
+          "answer": "Ethernet sobre cobre"
+        },
+        {
+          "prompt": "Dos edificios unidos por un enlace diseñado para mayor distancia.",
+          "answer": "Fibra"
+        },
+        {
+          "prompt": "Portátiles que se mueven entre mesas.",
+          "answer": "Wi-Fi"
+        }
+      ],
+      "explanation": "El escenario fijo y cercano favorece el cable de cobre. La fibra cubre el enlace largo especificado y el Wi-Fi permite la movilidad."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Comprobar el enlace",
+      "title": "Distingue conexión física y funcionamiento del servicio",
+      "intro": "En un puesto autorizado, comprueba el estado de enlace del sistema y el indicador del puerto si está visible.",
+      "concepts": [
+        {
+          "label": "Sin enlace",
+          "text": "En un entorno de práctica, compara un cable conocido manteniendo el mismo equipo y puerto."
+        },
+        {
+          "label": "Con enlace",
+          "text": "Hay comunicación en el enlace, pero aún falta comprobar parámetros IP, resolución y servicio."
+        },
+        {
+          "label": "Evidencia",
+          "text": "Anota el puerto, el cable y el resultado de cada intento para saber qué condición cambió."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Ver enlace activo confirma que DNS funciona.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "El enlace físico y la resolución de nombres son comprobaciones distintas."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "El enlace aparece con un cable de prueba y se pierde con el original.",
+      "intro": "Ambas pruebas usan el mismo equipo y puerto. ¿Qué apoya la comparación?",
+      "options": [
+        "Revisar primero los nombres de los servidores",
+        "Comprobar el cable original y sus conectores",
+        "Reemplazar todo el switch por el mismo síntoma"
+      ],
+      "answer": "Comprobar el cable original y sus conectores",
+      "explanation": "El resultado siguió al cable mientras el resto permaneció igual. Eso orienta la revisión al cable o sus conectores."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "El nuevo enlace entre edificios supera el alcance del cobre previsto.",
+      "intro": "¿Qué alternativa conviene evaluar para el diseño?",
+      "options": [
+        "Un enlace de fibra dimensionado para la distancia",
+        "Cambiar el nombre de las dos redes locales",
+        "Usar el mismo cobre y aumentar el espacio libre de los equipos"
+      ],
+      "answer": "Un enlace de fibra dimensionado para la distancia",
+      "explanation": "La fibra puede cubrir distancias mayores si se eligen los componentes adecuados para el trayecto."
+    }
+  ]
+}

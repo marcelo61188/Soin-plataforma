@@ -1,0 +1,99 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Determinar quién está afectado",
+      "intro": "Antes de cambiar una red, averigua si falla un puesto, un aula o todo el centro. Pregunta qué servicio y desde cuándo.",
+      "concepts": [
+        {
+          "label": "Un puesto",
+          "text": "Compara enlace y configuración con un equipo funcional del mismo entorno."
+        },
+        {
+          "label": "Varios puestos",
+          "text": "Ubica el elemento compartido y comprueba si también fallan otros servicios."
+        },
+        {
+          "label": "Acceso local o externo",
+          "text": "Separa una tarea que usa recursos del aula de otra que depende de salir a otra red."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "label": "Práctica · Ordenamiento",
+      "title": "Ordena el diagnóstico inicial",
+      "intro": "Solo se utilizan servicios de prueba aprobados en el laboratorio.",
+      "options": [
+        "Probar el servicio original y registrar",
+        "Precisar equipos y servicios afectados",
+        "Contrastar alcance y resolución",
+        "Comprobar enlace y parámetros"
+      ],
+      "answer": [
+        "Precisar equipos y servicios afectados",
+        "Comprobar enlace y parámetros",
+        "Contrastar alcance y resolución",
+        "Probar el servicio original y registrar"
+      ],
+      "explanation": "El alcance guía la comprobación inicial. Luego se contrasta el recorrido y se verifica la tarea que originó el caso."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Interpretar los resultados",
+      "title": "Registra qué confirma cada prueba",
+      "intro": "En una simulación puedes comparar respuesta de red, consulta de nombre y resultado del servicio sin hacer cambios a la infraestructura.",
+      "concepts": [
+        {
+          "label": "Alcance",
+          "text": "Una prueba de alcance puede fallar si su tráfico está filtrado, incluso cuando el destino sigue activo."
+        },
+        {
+          "label": "Resolución",
+          "text": "Consulta el nombre de prueba para distinguir la búsqueda de dirección del uso de la aplicación."
+        },
+        {
+          "label": "Confirmación",
+          "text": "Si una comprobación apunta a una capa, verifica el servicio original antes de cerrar."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Un ping sin respuesta demuestra que el equipo remoto está apagado.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "El tráfico de esa prueba puede estar filtrado. Se necesita contrastar con la respuesta del servicio autorizado."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Solo quedó sin red el puesto que se cambió de lugar.",
+      "intro": "Los demás funcionan. ¿Con qué comprobación empiezas?",
+      "options": [
+        "Revisar enlace y parámetros del puesto trasladado",
+        "Cambiar la asignación IP de toda el aula",
+        "Reiniciar el equipo de salida del centro"
+      ],
+      "answer": "Revisar enlace y parámetros del puesto trasladado",
+      "explanation": "El alcance individual y el traslado sugieren empezar por el enlace y la configuración de ese puesto."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Varias aulas imprimen localmente, pero no llegan a un servicio externo.",
+      "intro": "¿Qué reporte distingue evidencia y causa posible?",
+      "options": [
+        "La salida no funciona porque todos los cables se rompieron",
+        "La LAN responde; la falla observada se limita al acceso exterior o al servicio externo",
+        "El servidor DNS dejó de funcionar en todo el centro"
+      ],
+      "answer": "La LAN responde; la falla observada se limita al acceso exterior o al servicio externo",
+      "explanation": "El acceso local está demostrado. La evidencia acota el problema sin afirmar todavía una causa que no se comprobó."
+    }
+  ]
+}

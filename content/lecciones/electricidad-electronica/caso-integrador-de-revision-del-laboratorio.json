@@ -1,0 +1,101 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Separar hallazgos y acciones",
+      "intro": "Una fotografía de práctica muestra una extensión dañada. En una ficha distinta, un UPS simulado informa carga alta. Registra ambos hallazgos por separado.",
+      "concepts": [
+        {
+          "label": "Riesgo visible",
+          "text": "En un caso real, mantén distancia, evita que se use el puesto y comunica el hallazgo al responsable."
+        },
+        {
+          "label": "Ficha del UPS",
+          "text": "Compara los valores de ejemplo de la carga con los límites en W y VA declarados."
+        },
+        {
+          "label": "Evidencia",
+          "text": "Registra ubicación, activo y señal observada. No acerques al grupo para obtener una foto."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "label": "Práctica · Ordenamiento",
+      "title": "Organiza la respuesta del estudiante",
+      "intro": "Ordena la actuación desde que se detecta el riesgo hasta que se analiza el caso en clase.",
+      "options": [
+        "Registrar ubicación y observaciones",
+        "Revisar el caso en el simulador",
+        "Avisar al responsable",
+        "Mantener distancia y evitar el uso del puesto"
+      ],
+      "answer": [
+        "Mantener distancia y evitar el uso del puesto",
+        "Avisar al responsable",
+        "Registrar ubicación y observaciones",
+        "Revisar el caso en el simulador"
+      ],
+      "explanation": "Primero reduce la exposición y avisa. La documentación y el ejercicio didáctico se realizan después, desde condiciones seguras."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Contingencia y señalización virtual",
+      "title": "Documenta el resultado del ejercicio",
+      "intro": "En el simulacro, el personal calificado atiende la instalación y el grupo trabaja con fichas de ejemplo y un indicador virtual.",
+      "concepts": [
+        {
+          "label": "Criterios",
+          "text": "Define quién recibe el aviso y qué condición debe confirmarse antes de considerar cerrado el caso."
+        },
+        {
+          "label": "Indicador",
+          "text": "Prueba las combinaciones de una alerta y una solicitud pendiente. Si cualquiera debe encenderlo, la regla es O."
+        },
+        {
+          "label": "Entrega",
+          "text": "Conserva el esquema, las condiciones de entrada y las salidas esperadas y observadas."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Interpretar una ficha",
+      "title": "La simulación muestra una alarma de carga alta.",
+      "intro": "¿Qué dato permite evaluar la situación sin intervenir la instalación?",
+      "options": [
+        "Los W y VA de ejemplo de la carga y los límites de la ficha",
+        "El color de la carcasa del UPS y la ubicación de la etiqueta",
+        "El estado de la cuenta que abrió el registro"
+      ],
+      "answer": "Los W y VA de ejemplo de la carga y los límites de la ficha",
+      "explanation": "Comparar la carga prevista con los límites permite ver si se supera alguna capacidad del modelo."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Alguien propone verificar continuidad en la extensión dañada mientras sigue conectada.",
+      "intro": "¿Qué respuesta corresponde en el rol estudiantil?",
+      "options": [
+        "Ajustar el instrumento para que pueda hacer la prueba",
+        "Detener la propuesta, mantener distancia y derivar a personal calificado",
+        "Sustituir la prueba por otra medición sobre la misma extensión"
+      ],
+      "answer": "Detener la propuesta, mantener distancia y derivar a personal calificado",
+      "explanation": "La extensión dañada se deja fuera de uso. El ejercicio de continuidad corresponde al modelo virtual y la instalación real a personal calificado."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "El indicador virtual se probó con las cuatro combinaciones.",
+      "intro": "¿Qué entrega permite a otra persona comprobar el resultado?",
+      "options": [
+        "Una fotografía de una toma real sin lecturas",
+        "Solo el color del indicador que se mostró",
+        "El esquema, las entradas y las salidas esperadas y observadas"
+      ],
+      "answer": "El esquema, las entradas y las salidas esperadas y observadas",
+      "explanation": "La comparación por combinación permite verificar si el circuito virtual sigue la regla de señalización."
+    }
+  ]
+}

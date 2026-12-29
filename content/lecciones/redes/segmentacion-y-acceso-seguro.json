@@ -1,0 +1,107 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Roles y servicios",
+      "intro": "La biblioteca y los visitantes usan la misma infraestructura, pero sus necesidades son diferentes. En un laboratorio simulado define primero qué servicio corresponde a cada rol.",
+      "concepts": [
+        {
+          "label": "Visitas",
+          "text": "Solo necesitan el acceso externo previsto a través de la red de invitados."
+        },
+        {
+          "label": "Personal",
+          "text": "Accede a los servicios internos autorizados para su trabajo."
+        },
+        {
+          "label": "Administración",
+          "text": "Gestiona los permisos y cambios de red según las reglas institucionales."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Asocia cada rol con el alcance previsto",
+      "options": [
+        "Servicios internos autorizados",
+        "Administración autorizada",
+        "Internet en red de invitados"
+      ],
+      "matches": [
+        {
+          "prompt": "Visitante.",
+          "answer": "Internet en red de invitados"
+        },
+        {
+          "prompt": "Personal de biblioteca.",
+          "answer": "Servicios internos autorizados"
+        },
+        {
+          "prompt": "Responsable de la red.",
+          "answer": "Administración autorizada"
+        }
+      ],
+      "explanation": "Cada rol recibe el acceso necesario para su tarea. En el ejemplo, las visitas no requieren el sistema interno."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Validar la separación",
+      "title": "Comprueba qué debe funcionar y qué debe quedar restringido",
+      "intro": "Usa cuentas y servicios de prueba previamente definidos. Compara el resultado con el diseño y reporta cualquier diferencia al administrador.",
+      "concepts": [
+        {
+          "label": "Caso permitido",
+          "text": "Desde el rol invitado, verifica el acceso externo previsto en la simulación."
+        },
+        {
+          "label": "Caso restringido",
+          "text": "Con los datos de prueba del laboratorio, verifica que el recurso interno previsto figure como inaccesible para ese rol."
+        },
+        {
+          "label": "Seguimiento",
+          "text": "Registra rol, servicio y resultado esperado y observado para que el responsable revise las reglas."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Validación por rol",
+      "title": "La navegación de invitados funciona en el laboratorio.",
+      "intro": "¿Qué comprobación falta para evaluar la separación?",
+      "options": [
+        "Repetir la navegación usando una cuenta de administración",
+        "Confirmar en la simulación que el recurso interno está restringido para invitados",
+        "Confirmar solo que la red Wi-Fi aparece en la lista"
+      ],
+      "answer": "Confirmar en la simulación que el recurso interno está restringido para invitados",
+      "explanation": "La navegación confirma el acceso previsto. La comprobación del recurso de prueba restringido verifica la otra parte de la regla."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "El informe simulado muestra acceso de un visitante al servicio interno.",
+      "intro": "La ficha indica que ese rol solo debe acceder a Internet. ¿Cómo registras el resultado?",
+      "options": [
+        "Registrar acceso correcto porque ambos servicios responden",
+        "Ignorar el resultado mientras el acceso externo funcione",
+        "Registrar la diferencia y derivarla al administrador de la red"
+      ],
+      "answer": "Registrar la diferencia y derivarla al administrador de la red",
+      "explanation": "El resultado contradice el alcance autorizado. El responsable necesita la evidencia para revisar la separación."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "El administrador aplicó una corrección en la maqueta.",
+      "intro": "¿Qué prueba confirma el resultado para el rol invitado?",
+      "options": [
+        "Probar el servicio externo y confirmar la restricción del recurso interno previsto",
+        "Iniciar con una cuenta de administración y abrir todos los servicios",
+        "Comprobar solo que cambió el nombre del segmento"
+      ],
+      "answer": "Probar el servicio externo y confirmar la restricción del recurso interno previsto",
+      "explanation": "El conjunto verifica que se mantuvo la función permitida y que la restricción se aplica al rol correcto."
+    }
+  ]
+}

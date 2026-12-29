@@ -1,0 +1,99 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Reproducir el síntoma",
+      "intro": "Si el caso es seguro, intenta reproducir la acción que falló con un archivo de prueba autorizado.",
+      "concepts": [
+        {
+          "label": "Condiciones",
+          "text": "Anota el equipo, el rol, la tarea y la hora aproximada."
+        },
+        {
+          "label": "Observación",
+          "text": "Registra el mensaje exacto y si el fallo aparece antes, durante o al terminar la acción."
+        },
+        {
+          "label": "Límite",
+          "text": "Si hay peligro eléctrico, riesgo de pérdida de datos o información expuesta, detén la prueba y avisa al responsable."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "label": "Práctica · Ordenamiento",
+      "title": "Ordena un diagnóstico de bajo impacto",
+      "intro": "El ticket describe un error de impresión en un puesto sin señales de riesgo.",
+      "options": [
+        "Comparar resultados y registrarlos",
+        "Plantear una causa comprobable",
+        "Confirmar el síntoma con un archivo de prueba",
+        "Realizar una prueba reversible"
+      ],
+      "answer": [
+        "Confirmar el síntoma con un archivo de prueba",
+        "Plantear una causa comprobable",
+        "Realizar una prueba reversible",
+        "Comparar resultados y registrarlos"
+      ],
+      "explanation": "Primero confirma lo observado. La hipótesis orienta la prueba, y el registro permite ver qué resultado la apoya o la descarta."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Hipótesis y cambios reversibles",
+      "title": "Elige una prueba que pueda distinguir causas",
+      "intro": "Si solo falla un documento, compara uno de prueba del mismo formato antes de modificar equipos de otros usuarios.",
+      "concepts": [
+        {
+          "label": "Predicción",
+          "text": "Define qué resultado esperarías si la hipótesis es correcta."
+        },
+        {
+          "label": "Cambio puntual",
+          "text": "Si el procedimiento permite cambiar un ajuste, registra su valor inicial y modifica solo lo necesario."
+        },
+        {
+          "label": "Resultado",
+          "text": "Anota también las pruebas que descartan una causa para que el siguiente técnico no las repita."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Un resultado que descarta una hipótesis ayuda a continuar el diagnóstico.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Verdadero",
+      "explanation": "Registrar qué no explicó la falla permite enfocar las pruebas siguientes en otras causas plausibles."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Un archivo falla al imprimir, pero otros salen desde el mismo puesto.",
+      "intro": "¿Qué prueba aporta información sin afectar a toda el aula?",
+      "options": [
+        "Probar un documento de ejemplo del mismo formato en el mismo puesto",
+        "Reiniciar el equipo que da salida de red al centro",
+        "Cambiar controladores en todos los puestos"
+      ],
+      "answer": "Probar un documento de ejemplo del mismo formato en el mismo puesto",
+      "explanation": "Al conservar el puesto y el recorrido, una copia de prueba ayuda a distinguir el archivo o su formato de un problema general de impresión."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Al empezar la prueba notas olor a quemado.",
+      "intro": "¿Qué corresponde hacer?",
+      "options": [
+        "Probar otra vez y anotar el código si aparece",
+        "Mover el equipo encendido para comprobar el origen",
+        "Detener la prueba, mantener distancia y alertar al responsable"
+      ],
+      "answer": "Detener la prueba, mantener distancia y alertar al responsable",
+      "explanation": "El posible riesgo eléctrico tiene prioridad. La revisión corresponde a personal autorizado."
+    }
+  ]
+}

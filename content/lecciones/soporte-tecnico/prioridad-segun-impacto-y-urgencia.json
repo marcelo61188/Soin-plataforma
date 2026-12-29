@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Impacto, urgencia y alternativas",
+      "intro": "La prioridad del ticket se decide con evidencia y según los criterios acordados por el centro.",
+      "concepts": [
+        {
+          "label": "Impacto",
+          "text": "Describe a cuántas personas afecta y qué tan importante es el servicio interrumpido."
+        },
+        {
+          "label": "Urgencia",
+          "text": "Indica cuánto puede esperar la atención antes de que se pierda una actividad o un plazo."
+        },
+        {
+          "label": "Alternativa",
+          "text": "Una salida temporal que ya funciona puede reducir la urgencia mientras se investiga la causa."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Identifica qué criterio describe cada dato",
+      "options": [
+        "Urgencia",
+        "Alternativa temporal",
+        "Impacto"
+      ],
+      "matches": [
+        {
+          "prompt": "Veinte puestos quedaron sin acceso.",
+          "answer": "Impacto"
+        },
+        {
+          "prompt": "El examen empieza en diez minutos.",
+          "answer": "Urgencia"
+        },
+        {
+          "prompt": "Otra sala permite continuar la actividad.",
+          "answer": "Alternativa temporal"
+        }
+      ],
+      "explanation": "El número de afectados describe el alcance. El inicio próximo marca la urgencia y la sala adicional permite continuar de forma temporal."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Revisar la prioridad",
+      "title": "Registra el motivo y actualiza el alcance",
+      "intro": "Usa la matriz de atención del centro. Si el alcance o las alternativas cambian, revisa la prioridad con el dato nuevo.",
+      "concepts": [
+        {
+          "label": "Cambio de alcance",
+          "text": "Una falla que pasa de un salón a varios puede requerir coordinación del servicio compartido."
+        },
+        {
+          "label": "Plazo crítico",
+          "text": "El único puesto que registra un examen puede requerir atención inmediata aunque sea un solo equipo."
+        },
+        {
+          "label": "Comunicación",
+          "text": "Anota por qué cambió la prioridad y avisa al responsable según el protocolo."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Un caso individual es siempre menos urgente que uno que afecta a un grupo.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "La urgencia depende del tiempo disponible, de la importancia de la tarea y de las alternativas."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Falla el único equipo de asistencia justo antes de un examen.",
+      "intro": "¿Qué dato justifica elevar la urgencia?",
+      "options": [
+        "El número de inventario del puesto",
+        "La edad del equipo respecto a otros puestos",
+        "El examen es inminente y no hay otra forma de registrar la asistencia"
+      ],
+      "answer": "El examen es inminente y no hay otra forma de registrar la asistencia",
+      "explanation": "El plazo cercano y la falta de alternativa muestran cuánto puede esperar la atención."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Una falla inicialmente local ahora afecta a todo el centro.",
+      "intro": "¿Qué haces con el ticket?",
+      "options": [
+        "Actualizar el impacto, revisar la prioridad y avisar por el protocolo",
+        "Conservar la prioridad inicial y esperar al cierre de la jornada",
+        "Cerrar el ticket original y perder los resultados ya registrados"
+      ],
+      "answer": "Actualizar el impacto, revisar la prioridad y avisar por el protocolo",
+      "explanation": "El alcance nuevo cambia el impacto y puede cambiar la prioridad. Mantener las pruebas evita repetir trabajo."
+    }
+  ]
+}

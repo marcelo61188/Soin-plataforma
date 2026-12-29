@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Un registro que permita actuar",
+      "intro": "Un ticket describe qué recurso falló, qué pasó y a quién afecta. Debe permitir que otra persona continúe el caso.",
+      "concepts": [
+        {
+          "label": "Identificación",
+          "text": "Añade el identificador, equipo o servicio, ubicación y hora."
+        },
+        {
+          "label": "Evidencia",
+          "text": "Separa lo que debía ocurrir de lo que se observó. Si adjuntas una captura, conserva solo lo pertinente."
+        },
+        {
+          "label": "Seguimiento",
+          "text": "Registra el alcance y un canal de contacto autorizado."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Une cada campo con el ejemplo apropiado",
+      "options": [
+        "Afecta a un solo puesto",
+        "LAB-04",
+        "«Espacio insuficiente»"
+      ],
+      "matches": [
+        {
+          "prompt": "Código del activo.",
+          "answer": "LAB-04"
+        },
+        {
+          "prompt": "Aviso que apareció al guardar.",
+          "answer": "«Espacio insuficiente»"
+        },
+        {
+          "prompt": "Alcance de la incidencia.",
+          "answer": "Afecta a un solo puesto"
+        }
+      ],
+      "explanation": "El código identifica el recurso. El aviso describe el síntoma. El alcance indica quiénes están afectados."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Clasificación revisable",
+      "title": "Clasifica según la evidencia que tienes",
+      "intro": "Las categorías pueden incluir hardware, software, red, configuración o acceso. Elige la más precisa que puedas justificar y actualízala al investigar.",
+      "concepts": [
+        {
+          "label": "Hecho",
+          "text": "La cuenta abre otros recursos, pero recibe un aviso al acceder a una carpeta específica."
+        },
+        {
+          "label": "Hipótesis",
+          "text": "Es posible que falte un permiso. Se debe comprobar con el rol autorizado."
+        },
+        {
+          "label": "Categoría",
+          "text": "Puedes asignar acceso o permisos como categoría inicial sin declarar confirmada la causa."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Una causa sospechada se registra como hipótesis hasta comprobarla.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Verdadero",
+      "explanation": "Distinguir lo observado de lo supuesto ayuda a seleccionar la siguiente prueba y evita registrar como hecho algo incierto."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Una cuenta autorizada no puede leer una carpeta, pero sus demás funciones abren.",
+      "intro": "¿Qué categoría inicial refleja mejor la evidencia?",
+      "options": [
+        "Alimentación del edificio",
+        "Acceso o permisos",
+        "Rendimiento de todos los puestos"
+      ],
+      "answer": "Acceso o permisos",
+      "explanation": "El problema observado se concentra en un recurso al que esa cuenta debería tener acceso."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Un ticket solo dice «Internet falló».",
+      "intro": "¿Qué información permitiría asignar el caso con mayor precisión?",
+      "options": [
+        "La descripción del equipo que reportó primero, sin hora ni tarea",
+        "Un listado de servicios del centro sin comprobar cuáles fallan",
+        "La hora, los lugares afectados, los servicios y una prueba observada"
+      ],
+      "answer": "La hora, los lugares afectados, los servicios y una prueba observada",
+      "explanation": "El momento y el alcance permiten distinguir un problema de un puesto, una sala o un servicio compartido."
+    }
+  ]
+}

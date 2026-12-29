@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Capas del intercambio",
+      "intro": "Cuando un navegador abre una página, varias capas se encargan de tareas distintas. Una prueba de una capa puede funcionar aunque otra siga fallando.",
+      "concepts": [
+        {
+          "label": "Enlace e IP",
+          "text": "El enlace mueve datos en el tramo local. IP direcciona paquetes para que puedan llegar a otras redes."
+        },
+        {
+          "label": "TCP",
+          "text": "Presenta los bytes como un flujo fiable y ordenado. Puede retransmitir datos perdidos para completar el flujo."
+        },
+        {
+          "label": "UDP",
+          "text": "Envía datagramas. El protocolo por sí mismo no garantiza que lleguen todos ni que lleguen en orden."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Vincula cada necesidad con su protocolo",
+      "options": [
+        "TCP",
+        "HTTPS",
+        "IP"
+      ],
+      "matches": [
+        {
+          "prompt": "Direccionar paquetes entre redes.",
+          "answer": "IP"
+        },
+        {
+          "prompt": "Entregar un flujo ordenado de bytes.",
+          "answer": "TCP"
+        },
+        {
+          "prompt": "Comunicar navegador y sitio mediante una conexión protegida.",
+          "answer": "HTTPS"
+        }
+      ],
+      "explanation": "IP se ocupa del direccionamiento y TCP ofrece el flujo de transporte. HTTPS protege la comunicación del servicio web."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Del nombre al servicio",
+      "title": "Sigue una solicitud al portal del laboratorio",
+      "intro": "El navegador puede necesitar una consulta DNS para obtener la dirección asociada al nombre. Luego se comunica con el servicio web mediante HTTPS.",
+      "concepts": [
+        {
+          "label": "Resolver",
+          "text": "Una respuesta DNS aporta información de dirección, pero no confirma que el sitio esté disponible."
+        },
+        {
+          "label": "Llegar",
+          "text": "Una prueba IP hacia el destino autorizado verifica parte del recorrido."
+        },
+        {
+          "label": "Abrir el sitio",
+          "text": "Prueba la página solicitada para comprobar el servicio web en las condiciones del laboratorio."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Una respuesta de una prueba IP garantiza que la página HTTPS funciona.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "La respuesta de red no verifica que el servidor esté atendiendo el servicio web ni que el navegador establezca la conexión esperada."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "La consulta DNS y la prueba IP funcionan, pero el navegador informa un error HTTPS.",
+      "intro": "¿Qué parte del recorrido conviene revisar?",
+      "options": [
+        "La asociación de todos los equipos al Wi-Fi",
+        "La conexión protegida y el servicio web de ese sitio",
+        "La asignación inicial de direcciones de toda la escuela"
+      ],
+      "answer": "La conexión protegida y el servicio web de ese sitio",
+      "explanation": "Las pruebas anteriores apoyan la resolución y el alcance IP. Falta comprobar la conexión y el servicio que usa el navegador."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Una aplicación requiere recibir los bytes en el orden original.",
+      "intro": "¿Qué propiedad de TCP es pertinente para esa tarea?",
+      "options": [
+        "Entrega el flujo en orden y gestiona retransmisiones",
+        "Asigna automáticamente direcciones a los equipos",
+        "Refuerza la señal que llega al punto de acceso"
+      ],
+      "answer": "Entrega el flujo en orden y gestiona retransmisiones",
+      "explanation": "TCP ofrece un flujo ordenado y contempla la retransmisión de datos. La asignación IP y la señal inalámbrica son otras funciones."
+    }
+  ]
+}

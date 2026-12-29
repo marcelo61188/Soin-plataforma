@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Elegir la lectura virtual",
+      "intro": "Cada función del instrumento virtual responde una pregunta distinta. Antes de interpretar el resultado, identifica qué propiedad muestra el modelo.",
+      "concepts": [
+        {
+          "label": "Voltaje",
+          "text": "Compara la diferencia de potencial entre dos puntos. En el dibujo, se representa entre los dos extremos del componente."
+        },
+        {
+          "label": "Continuidad",
+          "text": "Indica si el tramo aislado presenta un camino conductor de baja resistencia."
+        },
+        {
+          "label": "Resistencia",
+          "text": "Da un valor en ohmios. Los ejercicios de continuidad y resistencia muestran tramos simulados sin alimentación."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Identifica la función adecuada en el simulador",
+      "options": [
+        "Resistencia",
+        "Voltaje",
+        "Continuidad"
+      ],
+      "matches": [
+        {
+          "prompt": "Diferencia de potencial entre dos terminales del resistor virtual.",
+          "answer": "Voltaje"
+        },
+        {
+          "prompt": "Comprobar si el interruptor virtual ofrece un camino conductor.",
+          "answer": "Continuidad"
+        },
+        {
+          "prompt": "Leer el valor en ohmios de un resistor aislado virtual.",
+          "answer": "Resistencia"
+        }
+      ],
+      "explanation": "El voltaje compara potenciales, la continuidad indica un camino de baja resistencia y el modo resistencia cuantifica esa propiedad."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Lecturas de un interruptor",
+      "title": "Compara dos estados del modelo",
+      "intro": "La pantalla del simulador registra el mismo interruptor aislado y sin alimentación en dos estados. La prueba se limita al tramo entre sus extremos.",
+      "concepts": [
+        {
+          "label": "Cerrado",
+          "text": "El modelo muestra un camino conductor y el instrumento señala continuidad."
+        },
+        {
+          "label": "Abierto",
+          "text": "El trayecto está interrumpido y el instrumento no indica continuidad."
+        },
+        {
+          "label": "Alcance",
+          "text": "La lectura no verifica el estado de una instalación, su voltaje ni su conexión a tierra."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "El modelo de continuidad se estudia con el tramo aislado sin alimentación.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Verdadero",
+      "explanation": "La comprobación representa un camino conductor sin tensión aplicada en el circuito. En la lección se interpreta como una lectura virtual."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "El interruptor virtual aislado aparece cerrado y el indicador de continuidad se activa.",
+      "intro": "¿Qué puedes inferir?",
+      "options": [
+        "Que toda la instalación del laboratorio está verificada",
+        "Que el interruptor tiene un camino conductor de baja resistencia en el modelo",
+        "Que la pantalla está mostrando el voltaje de ese interruptor"
+      ],
+      "answer": "Que el interruptor tiene un camino conductor de baja resistencia en el modelo",
+      "explanation": "El resultado describe el camino entre los extremos del interruptor en el simulador. No certifica otras propiedades."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Un dibujo del simulador incluye un resistor con terminales A y B.",
+      "intro": "¿Qué referencia debe mostrar la lectura de voltaje en ese resistor?",
+      "options": [
+        "Los dos terminales de cualquier componente distinto",
+        "Una lectura de resistencia en otro tramo",
+        "La diferencia de potencial entre A y B"
+      ],
+      "answer": "La diferencia de potencial entre A y B",
+      "explanation": "El voltaje del resistor compara el potencial de sus dos terminales. Hace falta referirse a ambos puntos."
+    }
+  ]
+}

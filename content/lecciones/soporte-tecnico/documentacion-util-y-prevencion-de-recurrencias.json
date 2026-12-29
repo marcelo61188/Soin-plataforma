@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Escribir para el siguiente técnico",
+      "intro": "Una bitácora permite continuar un caso y una guía de ayuda permite repetir un procedimiento comprobado.",
+      "concepts": [
+        {
+          "label": "Contexto",
+          "text": "Anota síntoma, condiciones, activo y causa confirmada si se conoce."
+        },
+        {
+          "label": "Acciones",
+          "text": "Registra qué se hizo, con qué evidencia y cuál fue el resultado."
+        },
+        {
+          "label": "Prevención",
+          "text": "Añade una medida concreta si la evidencia permite reducir la recurrencia."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Relaciona cada parte del registro con su utilidad",
+      "options": [
+        "Reducir futuras fallas",
+        "Reconocer el caso",
+        "Repetir lo comprobado"
+      ],
+      "matches": [
+        {
+          "prompt": "Síntoma y condiciones.",
+          "answer": "Reconocer el caso"
+        },
+        {
+          "prompt": "Acciones y resultados.",
+          "answer": "Repetir lo comprobado"
+        },
+        {
+          "prompt": "Medida preventiva.",
+          "answer": "Reducir futuras fallas"
+        }
+      ],
+      "explanation": "La documentación ubica el problema, conserva las pruebas y ayuda a planear una mejora."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Medir recurrencias",
+      "title": "Compara casos con el mismo criterio",
+      "intro": "La repetición de un síntoma puede indicar una causa común. Agrupa por condiciones y revisa qué tienen en común los tickets.",
+      "concepts": [
+        {
+          "label": "Historial",
+          "text": "Comprueba el momento, el servicio y los equipos afectados antes de proponer una causa."
+        },
+        {
+          "label": "Mejora",
+          "text": "Pon a prueba una medida y compara incidentes equivalentes en periodos similares."
+        },
+        {
+          "label": "Guía pública",
+          "text": "Usa ejemplos ficticios para explicar el procedimiento y cuándo corresponde aplicarlo."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Una guía con datos ficticios puede conservar el valor de un ejemplo técnico.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Verdadero",
+      "explanation": "El ejemplo puede conservar las condiciones relevantes del procedimiento sin identificar a personas reales."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Cinco avisos describen la misma demora al iniciar la primera clase.",
+      "intro": "¿Cómo usas el historial?",
+      "options": [
+        "Cerrar todos los avisos al comprobar que se parecen",
+        "Cambiar sus categorías sin revisar cuándo se produjeron",
+        "Comparar condiciones, investigar una causa común y conservar la evidencia"
+      ],
+      "answer": "Comparar condiciones, investigar una causa común y conservar la evidencia",
+      "explanation": "La recurrencia bajo condiciones comparables justifica investigar el patrón, pero hace falta evidencia para confirmar la causa."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "El centro aplica una medida para reducir la demora habitual.",
+      "intro": "¿Qué indicador permite valorar el cambio?",
+      "options": [
+        "El número de páginas nuevas de la guía",
+        "Los casos equivalentes antes y después en periodos comparables",
+        "El número de personas que abrió el documento de ayuda"
+      ],
+      "answer": "Los casos equivalentes antes y después en periodos comparables",
+      "explanation": "Contar el mismo tipo de incidencia en periodos similares mide el problema que se buscaba reducir."
+    }
+  ]
+}

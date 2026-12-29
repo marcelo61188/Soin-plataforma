@@ -1,0 +1,107 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · De potencia a energía",
+      "intro": "La potencia describe la rapidez con la que un circuito usa o entrega energía. En el modelo de corriente continua, P = V × I.",
+      "concepts": [
+        {
+          "label": "Vatios (W)",
+          "text": "Si el modelo usa 5 V y 0,2 A, su potencia es 5 × 0,2 = 1 W."
+        },
+        {
+          "label": "Vatios hora (Wh)",
+          "text": "Para obtener la energía de una carga constante, multiplica los vatios por las horas de uso."
+        },
+        {
+          "label": "Ejemplo",
+          "text": "Con 20 W durante dos horas, la energía utilizada es 40 Wh."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Calcular potencia",
+      "title": "La fuente virtual indica 6 V y 0,5 A.",
+      "intro": "¿Cuál es la potencia consumida?",
+      "options": [
+        "3 W",
+        "12 W",
+        "0,5 Wh"
+      ],
+      "answer": "3 W",
+      "explanation": "P = V × I = 6 × 0,5 = 3 W. La energía en Wh necesitaría también un tiempo."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Leer una ficha de UPS",
+      "title": "Compara ambos límites y la autonomía",
+      "intro": "Un UPS, o sistema de alimentación ininterrumpida, puede dar respaldo temporal. En el ejercicio se comparan fichas de ejemplo.",
+      "concepts": [
+        {
+          "label": "W y VA",
+          "text": "Los W expresan potencia activa y los VA potencia aparente. Si la ficha indica ambos límites, comprueba los dos para la carga prevista."
+        },
+        {
+          "label": "Autonomía",
+          "text": "Es el tiempo de respaldo para una carga dada. Consúltalo en la ficha o tabla de autonomía."
+        },
+        {
+          "label": "Alcance",
+          "text": "La ficha orienta la comparación didáctica. El responsable evalúa la selección y la instalación reales."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Relaciona cada unidad con la magnitud",
+      "options": [
+        "Potencia aparente",
+        "Energía acumulada",
+        "Potencia activa"
+      ],
+      "matches": [
+        {
+          "prompt": "W (vatios).",
+          "answer": "Potencia activa"
+        },
+        {
+          "prompt": "Wh (vatios hora).",
+          "answer": "Energía acumulada"
+        },
+        {
+          "prompt": "VA (voltioamperios).",
+          "answer": "Potencia aparente"
+        }
+      ],
+      "explanation": "La potencia activa, la energía acumulada y la potencia aparente se expresan con unidades distintas."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "El registro virtual indica una carga constante de 60 W durante tres horas.",
+      "intro": "¿Cuánta energía aparece en el balance del periodo?",
+      "options": [
+        "20 Wh",
+        "180 Wh",
+        "63 Wh"
+      ],
+      "answer": "180 Wh",
+      "explanation": "La energía es potencia por tiempo. 60 × 3 = 180 Wh."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "La carga de ejemplo requiere 350 W y 450 VA.",
+      "intro": "La ficha del UPS indica 300 W y 600 VA. ¿Qué concluyes?",
+      "options": [
+        "La carga cumple ambos límites",
+        "La carga es válida porque 450 VA es menor que 600 VA",
+        "La carga supera el límite en W, aunque se mantiene dentro del límite en VA"
+      ],
+      "answer": "La carga supera el límite en W, aunque se mantiene dentro del límite en VA",
+      "explanation": "Los 350 W superan los 300 W admitidos. Cumplir la capacidad en VA no sustituye la comprobación de vatios."
+    }
+  ]
+}

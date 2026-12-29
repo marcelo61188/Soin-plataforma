@@ -1,0 +1,101 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Priorizar la jornada",
+      "intro": "Antes de un examen, tres grupos pierden acceso a una actividad. Otra persona reporta un ratón que falla, pero tiene un puesto alternativo.",
+      "concepts": [
+        {
+          "label": "Registro",
+          "text": "Abre tickets distintos y relaciona los avisos que corresponden a la misma falla del servicio."
+        },
+        {
+          "label": "Prioridad",
+          "text": "Evalúa impacto, urgencia y alternativas. El acceso al examen es la tarea prioritaria en este caso."
+        },
+        {
+          "label": "Coordinación",
+          "text": "Identifica al responsable del servicio y comunica por el canal institucional cuándo habrá novedades."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "label": "Práctica · Ordenamiento",
+      "title": "Ordena la atención del incidente de acceso",
+      "intro": "Trabaja a partir de la información de los tres grupos.",
+      "options": [
+        "Validar con el rol afectado y dar seguimiento",
+        "Registrar pruebas y coordinar la atención",
+        "Aplicar o coordinar la corrección",
+        "Determinar alcance y urgencia"
+      ],
+      "answer": [
+        "Determinar alcance y urgencia",
+        "Registrar pruebas y coordinar la atención",
+        "Aplicar o coordinar la corrección",
+        "Validar con el rol afectado y dar seguimiento"
+      ],
+      "explanation": "Primero se decide la prioridad con el alcance. Después se coordina y comprueba la corrección con las personas afectadas."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Validar con cada grupo",
+      "title": "Distingue avance parcial y cierre",
+      "intro": "Que dos grupos recuperen el acceso es progreso, pero el tercer grupo sigue necesitando atención.",
+      "concepts": [
+        {
+          "label": "Rol de prueba",
+          "text": "Usa una cuenta estudiantil autorizada para reproducir la actividad."
+        },
+        {
+          "label": "Estado",
+          "text": "Indica qué grupos pueden continuar, cuál sigue pendiente y cuándo se hará la próxima revisión."
+        },
+        {
+          "label": "Trazabilidad",
+          "text": "Vincula los tickets, anota cambios y resultados por grupo y evita incluir información privada innecesaria."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Comunicación de estado",
+      "title": "Dos grupos ya pueden trabajar y uno sigue sin acceso.",
+      "intro": "¿Qué actualización envías?",
+      "options": [
+        "Avance parcial, grupo pendiente y próxima revisión",
+        "Resolución completa porque la mayoría puede continuar",
+        "Una lista de todos los nombres del grupo que aún espera"
+      ],
+      "answer": "Avance parcial, grupo pendiente y próxima revisión",
+      "explanation": "El mensaje refleja el estado real y permite a las personas afectadas saber cuándo se revisará su caso."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "El sitio abre como administrador, pero los estudiantes reciben un error de permisos.",
+      "intro": "¿Qué evidencia valida la resolución?",
+      "options": [
+        "Una captura de la página abierta como administrador",
+        "Corregir según el proceso autorizado y verificar la actividad con una cuenta de estudiante",
+        "Que el servicio aparece como disponible en el panel general"
+      ],
+      "answer": "Corregir según el proceso autorizado y verificar la actividad con una cuenta de estudiante",
+      "explanation": "La actividad debe funcionar desde el rol afectado. La prueba de administración tiene permisos distintos."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "La mesa de ayuda debe documentar qué grupos recuperaron el acceso.",
+      "intro": "¿Qué cierre permite reconstruir la atención?",
+      "options": [
+        "Un mensaje que diga «resuelto» sin condiciones de prueba",
+        "Una captura de las cuentas de todo el curso",
+        "Tickets vinculados, cambios registrados y resultados separados por grupo"
+      ],
+      "answer": "Tickets vinculados, cambios registrados y resultados separados por grupo",
+      "explanation": "La trazabilidad muestra qué se cambió y quién recuperó el servicio sin exponer información que no hace falta."
+    }
+  ]
+}

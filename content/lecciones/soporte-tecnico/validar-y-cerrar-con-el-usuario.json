@@ -1,0 +1,99 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Probar la función solicitada",
+      "intro": "Que un equipo inicie es un dato útil. La resolución se valida comprobando la tarea que originó la solicitud.",
+      "concepts": [
+        {
+          "label": "Tarea original",
+          "text": "Repite el flujo con datos de prueba, desde el equipo y el rol que corresponden."
+        },
+        {
+          "label": "Funciones relacionadas",
+          "text": "Si el cambio afecta a otras funciones críticas, pruébalas también."
+        },
+        {
+          "label": "Resultado",
+          "text": "Deja constancia del equipo, la versión o las condiciones y del resultado observado."
+        }
+      ]
+    },
+    {
+      "type": "order",
+      "label": "Práctica · Ordenamiento",
+      "title": "Ordena el cierre con evidencia",
+      "intro": "Aún falta confirmar que la persona puede completar su trabajo.",
+      "options": [
+        "Confirmar con la persona usuaria",
+        "Repetir la tarea que fallaba",
+        "Cerrar según el procedimiento",
+        "Registrar el resultado observado"
+      ],
+      "answer": [
+        "Repetir la tarea que fallaba",
+        "Registrar el resultado observado",
+        "Confirmar con la persona usuaria",
+        "Cerrar según el procedimiento"
+      ],
+      "explanation": "La prueba técnica y su registro preceden a confirmar la necesidad con la persona y formalizar el cierre."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Confirmación y pauta de cierre",
+      "title": "Comprueba que la persona recuperó su tarea",
+      "intro": "Explica la corrección con palabras claras y pide confirmar que el flujo funciona en sus condiciones.",
+      "concepts": [
+        {
+          "label": "Confirmación",
+          "text": "Usa el canal autorizado y contrasta la prueba con la necesidad inicial."
+        },
+        {
+          "label": "Prevención",
+          "text": "Si aplica, deja una instrucción breve que ayude a evitar la recurrencia."
+        },
+        {
+          "label": "Sin respuesta",
+          "text": "Sigue el procedimiento del centro antes de cerrar y registra cualquier paso pendiente."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Si el equipo inicia sesión, quedaron comprobadas todas las funciones solicitadas.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "El inicio comprueba una etapa. Cada tarea afectada requiere una prueba que cubra el uso esperado."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "La cámara se reparó y el usuario necesita dar clases por videollamada.",
+      "intro": "¿Qué evidencia confirma la función solicitada?",
+      "options": [
+        "La cámara aparece en la lista de dispositivos, sin abrir una llamada",
+        "Una llamada de práctica autorizada en la que se comprueban imagen y audio",
+        "El equipo arranca tras instalar el controlador"
+      ],
+      "answer": "Una llamada de práctica autorizada en la que se comprueban imagen y audio",
+      "explanation": "La llamada comprueba la cámara y el audio en el flujo que necesita la persona usuaria."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "La carpeta abre como administrador, pero no con el rol estudiantil previsto.",
+      "intro": "¿Qué haces con el ticket?",
+      "options": [
+        "Mantenerlo abierto y repetir la prueba con un rol de estudiante autorizado",
+        "Cerrar por el resultado obtenido con el administrador",
+        "Pedir la contraseña de otra cuenta para repetir la prueba"
+      ],
+      "answer": "Mantenerlo abierto y repetir la prueba con un rol de estudiante autorizado",
+      "explanation": "La prueba debe usar el mismo rol que necesita acceder. El resultado administrativo no valida el permiso estudiantil."
+    }
+  ]
+}

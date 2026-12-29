@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Funciones de protección",
+      "intro": "Un diagrama de ejemplo puede incluir protecciones con funciones diferentes. Identifica qué problema atiende cada una.",
+      "concepts": [
+        {
+          "label": "Sobrecorriente",
+          "text": "Un fusible o disyuntor apropiado interrumpe el circuito según sus condiciones de operación. Ayuda a proteger los conductores frente a corriente excesiva."
+        },
+        {
+          "label": "Sobretensión",
+          "text": "Un protector reduce el efecto de picos transitorios dentro de las especificaciones del dispositivo."
+        },
+        {
+          "label": "Respaldo",
+          "text": "Un UPS suministra energía temporal a una carga compatible durante un corte."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Elige la función que responde a cada necesidad",
+      "options": [
+        "Respaldo por UPS",
+        "Protector de sobretensión",
+        "Fusible o disyuntor"
+      ],
+      "matches": [
+        {
+          "prompt": "Interrumpir el circuito ante una sobrecorriente.",
+          "answer": "Fusible o disyuntor"
+        },
+        {
+          "prompt": "Reducir el efecto de un pico de voltaje transitorio.",
+          "answer": "Protector de sobretensión"
+        },
+        {
+          "prompt": "Mantener un equipo activo brevemente ante un corte.",
+          "answer": "Respaldo por UPS"
+        }
+      ],
+      "explanation": "Las tres funciones abordan situaciones distintas. Los límites indicados en el diseño determinan qué protección corresponde."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Puesta a tierra de protección",
+      "title": "Separa lo observado de lo comprobado",
+      "intro": "En instalaciones diseñadas para ello, la puesta a tierra de protección ofrece un trayecto para corrientes de falla.",
+      "concepts": [
+        {
+          "label": "Observación",
+          "text": "El exterior de una toma permite reconocer un daño visible. Su aspecto por sí solo no verifica la conexión ni su efectividad."
+        },
+        {
+          "label": "Reporte",
+          "text": "Si ves marcas de calor, humedad o aislamiento deteriorado, mantén distancia y reporta la ubicación al responsable."
+        },
+        {
+          "label": "Verificación",
+          "text": "La comprobación de la instalación y de sus protecciones corresponde a personal calificado."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Ver una toma de tres orificios confirma que la puesta a tierra funciona.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "La apariencia exterior no verifica la conexión interna ni el funcionamiento de la protección."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Una regleta presenta marcas de calor mientras se desarrolla la clase.",
+      "intro": "¿Qué acción es adecuada para el estudiante?",
+      "options": [
+        "Alertar, dejar de usar el puesto y pedir revisión calificada",
+        "Repetir el encendido para ver qué equipo causa más calor",
+        "Añadir otra regleta para distribuir conexiones"
+      ],
+      "answer": "Alertar, dejar de usar el puesto y pedir revisión calificada",
+      "explanation": "Las marcas de calor requieren dejar de usar el puesto y comunicar el hallazgo sin manipular la instalación."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "El laboratorio simulado necesita guardar el trabajo durante un corte breve.",
+      "intro": "¿Qué función debe aparecer en la ficha de la solución?",
+      "options": [
+        "Un límite de corriente más alto en el disyuntor",
+        "Respaldo temporal de un UPS para la carga prevista",
+        "Una etiqueta que identifique la toma"
+      ],
+      "answer": "Respaldo temporal de un UPS para la carga prevista",
+      "explanation": "El UPS puede proporcionar energía durante el intervalo indicado para la carga. Un dispositivo de protección de sobrecorriente no ofrece energía de respaldo."
+    }
+  ]
+}
