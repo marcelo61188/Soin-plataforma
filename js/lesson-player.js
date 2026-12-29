@@ -6,17 +6,71 @@
   const module = window.VUFOX_MODULES.find((item) => item.lessons.some((lesson) => lesson.id === id));
   const lesson = module?.lessons.find((item) => item.id === id);
   const lessonRef = lesson && { moduleId: module.id, lessonId: lesson.id };
-  const { render: renderActivity, isCorrect } = window.SoinLessonActivities;
+  const { render: renderActivity, expectedAnswers, isCorrect } = window.SoinLessonActivities;
   const form = byId('lesson-flow');
   const action = byId('lesson-action');
-  const feedback = byId('lesson-feedback');
+  const feedback = byId('step-feedback');
+  const statusFeedback = byId('lesson-feedback');
   const progress = byId('lesson-progress');
+  const soundButton = byId('lesson-sound');
+  const soundKey = 'vufox.lesson-sounds.v1';
+  const soundBuffers = new Map();
+  let soundEnabled = true;
+  let audioContext;
   let steps;
   let index = 0;
   let attempts = {};
   let submitted = false;
   let saving = false;
   let activity;
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function updateSoundButton() {
+    soundButton.setAttribute('aria-pressed', String(soundEnabled));
+    byId('sound-icon').textContent = soundEnabled ? '♪' : '♪̸';
+  }
+
+  if (window.AudioContext) {
+    try { soundEnabled = localStorage.getItem(soundKey) !== 'off'; } catch { /* Preferencia de esta página. */ }
+    updateSoundButton();
+    soundButton.hidden = false;
+    soundButton.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      updateSoundButton();
+      try { localStorage.setItem(soundKey, soundEnabled ? 'on' : 'off'); } catch { /* Preferencia de esta página. */ }
+    });
+  }
+
+  function activateAudio() {
+    if (!soundEnabled || !window.AudioContext) return;
+    try {
+      audioContext ??= new window.AudioContext();
+      audioContext.resume().catch(() => {});
+    } catch { /* La lección también funciona sin audio. */ }
+  }
+
+  async function playFeedback(correct, stepIndex) {
+    if (!audioContext || !soundEnabled) return;
+    try {
+      const file = correct ? 'acierto.wav' : 'error.wav';
+      if (!soundBuffers.has(file)) {
+        const response = await fetch('../../assets/audio/lecciones/' + file);
+        if (!response.ok) return;
+        soundBuffers.set(file, await audioContext.decodeAudioData(await response.arrayBuffer()));
+      }
+      if (!soundEnabled || index !== stepIndex || form.hidden) return;
+      const source = audioContext.createBufferSource();
+      source.buffer = soundBuffers.get(file);
+      source.connect(audioContext.destination);
+      source.start();
+    } catch { /* El mensaje visual sigue disponible. */ }
+  }
 
   function checkpointKey() {
     return 'vufox.lesson-flow.' + module.id + '.' + id + '.v1';
@@ -76,22 +130,33 @@
     byId('attempt-note').hidden = !answering;
   }
 
-  function showFeedback(step, values) {
+  function showFeedback(step, values, phase, justSubmitted) {
     const correct = isCorrect(step, values);
     const result = correct ? 'correct' : 'incorrect';
     submitted = true;
     activity.lock();
     byId('screen').dataset.checked = result;
     feedback.dataset.kind = result;
-    feedback.textContent = correct ? 'Respuesta correcta.' : 'Respuesta incorrecta. Verás la explicación al finalizar.';
+    feedback.toggleAttribute('data-animate', justSubmitted);
+    const heading = element('strong', 'flow-answer-heading');
+    const mark = element('span', 'flow-answer-mark', correct ? '✓' : '×');
+    mark.setAttribute('aria-hidden', 'true');
+    heading.append(mark, correct ? '¡Respuesta correcta!' : 'Respuesta incorrecta');
+    feedback.append(heading, element('p', '', phase === 'Práctica' ? step.explanation : 'Revisa la explicación al terminar la lección.'));
     progress.value = index + 1;
     updateAction();
+    if (justSubmitted) {
+      playFeedback(correct, index);
+      feedback.scrollIntoView({ block: 'nearest' });
+    }
   }
 
-  function showStep(focus = true) {
+  function showStep(focus = true, justSubmitted = false) {
     const step = steps[index];
+    const phase = step.label.split(' · ')[0];
     submitted = false;
     byId('step-kind').textContent = step.label;
+    byId('step-kind').dataset.phase = phase;
     byId('step-title').textContent = step.title || lesson.title;
     const intro = byId('step-intro');
     intro.textContent = step.intro || '';
@@ -101,36 +166,70 @@
     screen.classList.toggle('flow-screen-question', ['choice', 'match'].includes(step.type));
     delete screen.dataset.checked;
     delete feedback.dataset.kind;
-    feedback.textContent = '';
+    feedback.replaceChildren();
+    statusFeedback.textContent = '';
     progress.value = index;
     const values = savedAnswer(index);
     activity = renderActivity(step, byId('step-body'), updateAction, values);
-    if (values) showFeedback(step, values);
-    byId('lesson-step').textContent = 'Paso ' + (index + 1) + ' de ' + steps.length;
+    if (values) showFeedback(step, values, phase, justSubmitted);
+    byId('lesson-step').textContent = 'Paso ' + (index + 1) + ' de ' + steps.length + ' · ' + phase;
     updateAction();
     if (focus) focusHeading(byId('step-title'));
   }
 
-  // Las correcciones se muestran después del último paso para evitar pistas durante la lección.
+  function compareAnswers(value, expected) {
+    const comparison = element('dl', 'flow-review-comparison');
+    for (const [label, answer] of [['Tu respuesta', value], ['Respuesta correcta', expected]]) {
+      const pair = element('div');
+      pair.append(element('dt', '', label), element('dd', '', answer));
+      comparison.append(pair);
+    }
+    return comparison;
+  }
+
+  function reviewAnswer(step, values, correct) {
+    const row = element('li');
+    const details = element('details');
+    details.open = !correct;
+    const summary = element('summary');
+    const status = element('span', 'flow-review-status', correct ? '✓ Correcta' : '× Por revisar');
+    status.dataset.correct = String(correct);
+    summary.append(element('strong', '', step.title), status);
+    details.append(summary);
+    const expected = expectedAnswers(step);
+    if (step.type === 'choice') {
+      details.append(compareAnswers(values[0], expected[0]));
+    } else {
+      const pairs = element('ol', 'flow-review-pairs');
+      expected.forEach((answer, position) => {
+        const pair = element('li');
+        const prompt = step.type === 'match' ? step.matches[position].prompt : 'Posición ' + (position + 1);
+        const matches = values[position] === answer;
+        pair.dataset.correct = String(matches);
+        pair.append(element('strong', '', prompt), element('span', 'flow-pair-status', matches ? '✓ Correcta' : '× Por revisar'),
+          compareAnswers(values[position], answer));
+        pairs.append(pair);
+      });
+      details.append(pairs);
+    }
+    const explanation = element('p', 'flow-review-explanation');
+    explanation.append(element('strong', '', 'Por qué'), ' ' + step.explanation);
+    details.append(explanation);
+    row.append(details);
+    return row;
+  }
+
   function showReview() {
     const rows = [];
     let correct = 0;
     steps.forEach((step, stepIndex) => {
       const values = savedAnswer(stepIndex);
       if (!values) return;
-      if (isCorrect(step, values)) {
-        correct++;
-        return;
-      }
-      const row = document.createElement('li');
-      const title = document.createElement('strong');
-      const explanation = document.createElement('p');
-      title.textContent = step.title;
-      explanation.textContent = step.explanation;
-      row.append(title, explanation);
-      rows.push(row);
+      const answeredCorrectly = isCorrect(step, values);
+      if (answeredCorrectly) correct++;
+      rows.push(reviewAnswer(step, values, answeredCorrectly));
     });
-    const answered = correct + rows.length;
+    const answered = rows.length;
     byId('result-score').hidden = !answered;
     byId('result-score').textContent = correct + ' de ' + answered + ' respuestas registradas fueron correctas.';
     byId('lesson-review').hidden = !rows.length;
@@ -169,11 +268,12 @@
       if (activity && !submitted) {
         if (!activity.ready()) return;
         const attempt = { title: steps[index].title, values: activity.answers() };
+        activateAudio();
         saving = true;
         updateAction();
         attempts[index] = await adapter.recordAttempt(lessonRef, index, attempt);
         if (!savedAnswer(index)) throw Error('Respuesta guardada incompatible');
-        showStep(false);
+        showStep(false, true);
         return;
       }
       if (index + 1 === steps.length) {
@@ -186,13 +286,12 @@
         showStep();
       }
     } catch {
-      delete feedback.dataset.kind;
-      feedback.textContent = 'No se pudo guardar. Comprueba la conexión y vuelve a intentarlo.';
+      statusFeedback.textContent = 'No se pudo guardar. Comprueba la conexión y vuelve a intentarlo.';
     } finally {
       if (saving) {
         saving = false;
         updateAction();
-        if (!form.hidden) action.focus();
+        if (!form.hidden) action.focus({ preventScroll: true });
       }
     }
   });

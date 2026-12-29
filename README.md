@@ -18,7 +18,7 @@ Para probar el guardado de Mi perfil y verlo reflejado en el panel, abre ambas p
 
 Sirve la carpeta del proyecto por HTTP, por ejemplo con Live Server o con `python -m http.server 4174 --bind 127.0.0.1`. Abre `/dashboard.html` y elige uno de los ocho módulos. Cada ruta tiene diez lecciones. Al completar una por primera vez, ganas 10 puntos y se habilita la siguiente lección del módulo.
 
-Cada pregunta admite un envío. El navegador conserva la respuesta enviada al recargar o volver a abrir la lección. Durante la lección solo se indica si la respuesta fue correcta. Al finalizar se muestra el resultado y se explican las respuestas incorrectas. El avance se concede al completar la lección.
+Cada pregunta admite un envío y el navegador conserva la respuesta al volver a abrir la lección. Las prácticas muestran la explicación al responder. Las evaluaciones la muestran en la revisión final, junto a la respuesta enviada y la correcta. El botón **Sonido** permite silenciar los efectos de acierto y error. El avance se concede al completar la lección.
 
 Los ocho módulos usan `pages/lecciones/leccion.html?id=…`. El catálogo define el título y el orden de cada lección. El reproductor descarga el JSON de la lección elegida al abrirla.
 

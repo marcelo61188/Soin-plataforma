@@ -3,6 +3,7 @@
     {
       "type": "reading",
       "label": "Lectura · Un camino o varias ramas",
+      "visual": "circuit",
       "intro": "Para distinguir serie y paralelo en un dibujo, identifica cuántos trayectos completos unen los terminales de la fuente.",
       "concepts": [
         {

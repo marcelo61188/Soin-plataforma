@@ -3,6 +3,7 @@
     {
       "type": "reading",
       "label": "Lectura · Componentes",
+      "visual": "scanning",
       "intro": "Al escanear un formulario, cada componente cumple una función distinta. Sigue el recorrido de la información para ubicar dónde puede fallar.",
       "concepts": [
         {
