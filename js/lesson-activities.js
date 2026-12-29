@@ -7,6 +7,8 @@
   }
 
   function reading(step, body) {
+    if (step.visual === 'scanning') window.SoinLessonVisuals.scanning(step, body);
+    if (step.visual === 'circuit') window.SoinLessonVisuals.circuit(body);
     if (step.timeline) {
       const list = element('ol', 'flow-timeline');
       step.timeline.forEach(({ label, text }, index) => {
@@ -29,7 +31,7 @@
       });
       body.append(list);
     }
-    if (step.concepts) {
+    if (step.concepts && step.visual !== 'scanning') {
       const definitions = element('dl', 'flow-concepts');
       step.concepts.forEach(({ label, text }) => {
         const pair = element('div');
@@ -55,62 +57,93 @@
   }
 
   function match(step, group, selections) {
+    const count = element('p', 'flow-match-count');
+    count.setAttribute('role', 'status');
+    group.append(count);
     const selects = step.matches.map(({ prompt }, index) => {
       const label = element('label', 'flow-match');
       const select = element('select');
       select.add(new Option('Elige una opción', ''));
       step.options.forEach((option) => select.add(new Option(option, option)));
       select.value = selections[index] ?? '';
+      select.addEventListener('change', updateCount);
       label.append(element('span', '', prompt), select);
       group.append(label);
       return select;
     });
-    return () => selects.map((select) => select.value);
+    const answers = () => selects.map((select) => select.value);
+    function updateCount() {
+      const completed = answers().filter(Boolean).length;
+      count.textContent = completed + ' de ' + selects.length + ' asociaciones listas';
+    }
+    updateCount();
+    return answers;
   }
 
   function order(step, group, selections, onChange) {
     const choices = element('div', 'flow-order-choices');
     const board = element('div', 'flow-order-board');
     const slots = element('ol', 'flow-order-slots');
-    const undo = element('button', 'flow-undo', 'Deshacer último');
+    slots.setAttribute('role', 'list');
     const status = element('p', 'flow-visually-hidden');
     status.setAttribute('role', 'status');
-    undo.type = 'button';
-    const picked = [];
+    const picked = [...selections];
     const buttons = step.options.map((option) => {
       const button = element('button', 'flow-option', option);
       button.type = 'button';
       button.addEventListener('click', () => {
-        if (group.disabled || picked.includes(button)) return;
-        picked.push(button);
+        if (group.disabled || picked.includes(option)) return;
+        picked.push(option);
         status.textContent = option + ' en la posición ' + picked.length + '.';
         update();
       });
       choices.append(button);
       return button;
     });
-    picked.push(...selections.map((value) => buttons.find((button) => button.textContent === value)));
+    function editButton(option, index, title, icon, offset) {
+      const button = element('button', 'flow-order-edit', icon);
+      button.type = 'button';
+      button.setAttribute('aria-label', title + ': ' + option);
+      button.dataset.offset = String(offset);
+      const destination = index + offset;
+      button.disabled = destination < 0 || destination >= picked.length;
+      button.addEventListener('click', () => {
+        picked.splice(index, 1);
+        if (offset) picked.splice(destination, 0, option);
+        status.textContent = offset ? option + ' en la posición ' + (destination + 1) + '.' : 'Quitaste ' + option + ' de la secuencia.';
+        update();
+        if (offset) {
+          const moved = slots.children[destination];
+          const nextButton = moved.querySelector('button[data-offset="' + offset + '"]:enabled') ?? moved.querySelector('button:enabled');
+          nextButton.focus();
+        } else {
+          buttons[step.options.indexOf(option)].focus();
+        }
+      });
+      return button;
+    }
+
     function update() {
       slots.replaceChildren(...step.options.map((_, index) => {
         const slot = element('li');
-        slot.append(element('span', '', picked[index]?.textContent ?? 'Posición ' + (index + 1)));
-        slot.toggleAttribute('data-filled', Boolean(picked[index]));
+        const option = picked[index];
+        slot.append(element('span', '', option ?? 'Sin asignar'));
+        if (option) {
+          slot.setAttribute('data-filled', '');
+          const controls = element('div', 'flow-order-edits');
+          controls.append(editButton(option, index, 'Subir', '↑', -1), editButton(option, index, 'Bajar', '↓', 1),
+            editButton(option, index, 'Quitar', '×', 0));
+          slot.append(controls);
+        }
         return slot;
       }));
-      buttons.forEach((button) => button.setAttribute('aria-disabled', String(picked.includes(button))));
-      undo.disabled = !picked.length;
+      buttons.forEach((button, index) => button.setAttribute('aria-disabled', String(picked.includes(step.options[index]))));
       onChange();
     }
-    undo.addEventListener('click', () => {
-      const removed = picked.pop();
-      status.textContent = 'Quitaste ' + removed.textContent + ' de la secuencia.';
-      update();
-      removed.focus();
-    });
-    board.append(element('h2', '', 'Tu secuencia'), slots, undo, status);
+    board.append(element('h2', '', 'Tu secuencia'), slots, status);
     group.append(choices, board);
     update();
-    return () => picked.map((button) => button.textContent);
+    return () => [...picked];
   }
 
   function expectedAnswers(step) {
@@ -143,5 +176,5 @@
     };
   }
 
-  window.SoinLessonActivities = { render, isCorrect };
+  window.SoinLessonActivities = { render, expectedAnswers, isCorrect };
 })();

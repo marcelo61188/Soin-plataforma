@@ -6,12 +6,13 @@
   <meta name="theme-color" content="#261820">
   <title>Lección | Soin</title>
   <link rel="icon" href="../../assets/icons/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="../../css/lesson-flow.css?v=7">
+  <link rel="stylesheet" href="../../css/lesson-flow.css?v=8">
   <script src="../../js/dashboard-data.js?v=ad0e913d7a1c" defer></script>
   <script src="../../js/lesson-storage.js?v=1" defer></script>
   <script src="../../js/progress-data.js?v=4" defer></script>
-  <script src="../../js/lesson-activities.js?v=2" defer></script>
-  <script src="../../js/lesson-player.js?v=4" defer></script>
+  <script src="../../js/lesson-visuals.js?v=1" defer></script>
+  <script src="../../js/lesson-activities.js?v=3" defer></script>
+  <script src="../../js/lesson-player.js?v=5" defer></script>
 </head>
 <body class="lesson-player">
   <header class="flow-header">
@@ -20,7 +21,12 @@
         <img src="../../assets/images/logo.jpg" width="36" height="36" alt="">
         <span><strong>Soin</strong><small id="module-name"></small></span>
       </div>
-      <a class="flow-exit" id="module-link" href="../../dashboard.html#modules-title">← Todos los módulos</a>
+      <div class="flow-toolbar-actions">
+        <button class="flow-sound" id="lesson-sound" type="button" aria-label="Sonidos de respuesta" aria-pressed="false" hidden>
+          <span id="sound-icon" aria-hidden="true">♪</span><span class="flow-sound-label">Sonido</span>
+        </button>
+        <a class="flow-exit" id="module-link" href="../../dashboard.html#modules-title">← Todos los módulos</a>
+      </div>
     </div>
     <div id="flow-progress" class="flow-progress" hidden>
       <div><label for="lesson-progress" id="lesson-number"></label><span id="lesson-step"></span></div>
@@ -40,6 +46,7 @@
           <p class="flow-attempt-note" id="attempt-note" hidden>Tienes un intento. Revisa tu respuesta antes de enviarla.</p>
         </header>
         <div id="step-body"></div>
+        <div class="flow-answer-feedback" id="step-feedback" role="status" aria-atomic="true"></div>
       </section>
     </form>
     <section class="flow-result" id="lesson-result" aria-labelledby="result-title" hidden>

@@ -116,6 +116,10 @@ for (const { id, title, icon, lessons } of modules) {
       assert(step.label && (step.title || !index), 'Falta un encabezado en ' + where);
       if (step.type === 'reading') {
         assert(step.intro || step.timeline?.length || step.diagram?.length || step.concepts?.length, 'Lectura vacía: ' + where);
+        if (step.visual !== undefined) {
+          assert(['scanning', 'circuit'].includes(step.visual), 'Visual desconocido: ' + where);
+          if (step.visual === 'scanning') assert(step.concepts?.length, 'Faltan etapas para el recorrido: ' + where);
+        }
         for (const list of [step.timeline, step.diagram, step.concepts]) {
           if (list) assert(Array.isArray(list) && list.every((item) => item.label && item.text), 'Bloque de lectura inválido: ' + where);
         }
