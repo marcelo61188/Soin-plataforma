@@ -16,7 +16,7 @@ Para probar el guardado de Mi perfil y verlo reflejado en el panel, abre ambas p
 
 ### Probar y añadir lecciones
 
-Sirve la carpeta del proyecto por HTTP, por ejemplo con Live Server o con `python -m http.server 4174 --bind 127.0.0.1`. Abre `/dashboard.html` y elige uno de los módulos con lecciones disponibles. Al completar una por primera vez, ganas 10 puntos y se habilita la siguiente lección publicada del módulo.
+Sirve la carpeta del proyecto por HTTP, por ejemplo con Live Server o con `python -m http.server 4174 --bind 127.0.0.1`. Abre `/dashboard.html` y elige uno de los ocho módulos. Cada ruta tiene diez lecciones. Al completar una por primera vez, ganas 10 puntos y se habilita la siguiente lección del módulo.
 
 Cada pregunta admite un envío. El navegador conserva la respuesta enviada al recargar o volver a abrir la lección. Durante la lección solo se indica si la respuesta fue correcta. Al finalizar se muestra el resultado y se explican las respuestas incorrectas. El avance se concede al completar la lección.
 
@@ -42,6 +42,12 @@ Fuentes complementarias de Redes y conectividad.
 
 - Asignación de parámetros y funciones de transporte. [Opciones de DHCP (RFC 2132)](https://www.rfc-editor.org/info/rfc2132/), [TCP (RFC 9293)](https://www.rfc-editor.org/info/rfc9293/), [UDP (RFC 768)](https://www.rfc-editor.org/info/rfc768/)
 - Cobertura inalámbrica y separación del acceso de invitados. [Referencia Wi-Fi de Cisco](https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/technical-reference/wireless-rf-reference-guide.html), [diseño de redes de invitados de Cisco](https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/cisco-validated-solution-profiles/validated_profile_ites_vertical.html)
+
+Fuentes complementarias de Electricidad y Electrónica.
+
+- Ley de Ohm, potencia y resistencias en serie y paralelo. [OpenStax](https://openstax.org/books/college-physics-2e/pages/21-1-resistors-in-series-and-parallel)
+- Interpretación de continuidad y señales de riesgo en equipos eléctricos. [Fluke](https://www.fluke.com/en-us/learn/blog/electrical/what-is-continuity), [OSHA](https://www.osha.gov/etools/hospitals/facilities-management/electrical-safety)
+- Capacidad, carga y autonomía de un UPS. [Eaton](https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/ups-sizing-guide.html)
 
 ## Estructura
 

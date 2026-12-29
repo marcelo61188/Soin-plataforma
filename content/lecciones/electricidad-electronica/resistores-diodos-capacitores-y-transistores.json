@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Componentes y funciones",
+      "intro": "Lee qué papel tiene cada componente en el esquema del simulador antes de interpretar su resultado.",
+      "concepts": [
+        {
+          "label": "Resistor",
+          "text": "Limita la corriente según su valor y las demás condiciones del circuito."
+        },
+        {
+          "label": "Diodo y LED",
+          "text": "Un diodo favorece el paso en un sentido. El LED emite luz en condiciones adecuadas de polaridad y corriente."
+        },
+        {
+          "label": "Capacitor",
+          "text": "Almacena energía en un campo eléctrico. Puede conservar carga después de retirar la alimentación."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Asocia cada componente con su función",
+      "options": [
+        "Almacenar energía eléctrica",
+        "Emitir luz",
+        "Limitar corriente"
+      ],
+      "matches": [
+        {
+          "prompt": "Resistor usado para limitar la corriente.",
+          "answer": "Limitar corriente"
+        },
+        {
+          "prompt": "LED en condiciones normales.",
+          "answer": "Emitir luz"
+        },
+        {
+          "prompt": "Capacitor cargado.",
+          "answer": "Almacenar energía eléctrica"
+        }
+      ],
+      "explanation": "Cada componente produce un efecto distinto. En un esquema, su posición y sus conexiones determinan cómo participa en el circuito."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Control virtual de una carga",
+      "title": "Separa señal, carga y alimentación",
+      "intro": "En el simulador, un transistor puede hacer que una señal de control cambie el estado de una carga.",
+      "concepts": [
+        {
+          "label": "Control",
+          "text": "Una señal virtual controla la conmutación del transistor."
+        },
+        {
+          "label": "Carga",
+          "text": "El LED representa la salida. El diseño debe respetar la polaridad y la corriente requerida por su ficha."
+        },
+        {
+          "label": "Diagrama",
+          "text": "Si el simulador usa una protoboard virtual, consulta qué orificios están unidos en el dibujo para interpretar las conexiones."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Invertir un LED tiene el mismo efecto que invertir un resistor común.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "El LED es polarizado y puede dejar de emitir al invertirlo. Un resistor común no tiene esa restricción."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "El LED virtual tiene la polaridad correcta, pero la corriente calculada es excesiva.",
+      "intro": "¿Qué elemento permite limitarla en el esquema?",
+      "options": [
+        "Un conductor que puentee el LED",
+        "Un resistor en serie de valor adecuado para el circuito",
+        "Una conexión que retire el resistor que ya existe"
+      ],
+      "answer": "Un resistor en serie de valor adecuado para el circuito",
+      "explanation": "Un resistor en serie puede limitar la corriente para mantener el LED dentro de las condiciones del modelo."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "En la simulación se retira la alimentación de un circuito con un capacitor cargado.",
+      "intro": "¿Qué componente puede conservar energía en ese instante?",
+      "options": [
+        "El interruptor mecánico ideal",
+        "El conductor ideal del diagrama",
+        "El capacitor"
+      ],
+      "answer": "El capacitor",
+      "explanation": "El capacitor almacena energía en su campo eléctrico y puede conservar carga un tiempo tras retirar la alimentación."
+    }
+  ]
+}

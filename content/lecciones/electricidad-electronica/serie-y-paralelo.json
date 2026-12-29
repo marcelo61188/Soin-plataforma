@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Un camino o varias ramas",
+      "intro": "Para distinguir serie y paralelo en un dibujo, identifica cuántos trayectos completos unen los terminales de la fuente.",
+      "concepts": [
+        {
+          "label": "Serie",
+          "text": "Hay un único camino. Por todos los elementos circula la misma corriente y las resistencias se suman."
+        },
+        {
+          "label": "Paralelo",
+          "text": "Las ramas comparten el voltaje entre sus extremos. La corriente total se reparte entre las ramas."
+        },
+        {
+          "label": "Circuito abierto",
+          "text": "Si falta un tramo de retorno, no circula corriente por ese camino."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Asocia la propiedad con la topología",
+      "options": [
+        "Circuito abierto",
+        "Paralelo",
+        "Serie"
+      ],
+      "matches": [
+        {
+          "prompt": "Un solo recorrido para todos los resistores.",
+          "answer": "Serie"
+        },
+        {
+          "prompt": "Varias ramas con el mismo voltaje entre extremos.",
+          "answer": "Paralelo"
+        },
+        {
+          "prompt": "No existe camino de retorno a la fuente.",
+          "answer": "Circuito abierto"
+        }
+      ],
+      "explanation": "Los trayectos muestran qué elementos comparten corriente, cuáles comparten voltaje y cuándo no hay camino completo."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Resistencia equivalente",
+      "title": "Compara los resultados con la misma fuente",
+      "intro": "Con dos resistores iguales, puedes comparar el efecto de colocarlos en un solo camino o en dos ramas en el simulador.",
+      "concepts": [
+        {
+          "label": "En serie",
+          "text": "Dos resistores de 100 Ω dan 200 Ω. Con 6 V, la corriente total es 6 ÷ 200 = 30 mA."
+        },
+        {
+          "label": "En paralelo",
+          "text": "Dos ramas de 100 Ω tienen 50 Ω equivalentes. Con los mismos 6 V, la corriente total es 6 ÷ 50 = 120 mA."
+        },
+        {
+          "label": "Rama abierta",
+          "text": "En el modelo ideal, si se abre una rama en paralelo, las otras pueden conservar su recorrido."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Abrir un punto del único trayecto en serie interrumpe la corriente en todo ese trayecto.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Verdadero",
+      "explanation": "Todos los elementos en serie dependen del mismo camino completo."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Dos resistores de 220 Ω están en serie con una fuente virtual de 8,8 V.",
+      "intro": "¿Qué pareja de valores corresponde al circuito completo?",
+      "options": [
+        "440 Ω y 20 mA",
+        "110 Ω y 80 mA",
+        "220 Ω y 40 mA"
+      ],
+      "answer": "440 Ω y 20 mA",
+      "explanation": "En serie las resistencias suman 440 Ω. La corriente es 8,8 ÷ 440 = 0,02 A, o 20 mA."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Una lámpara queda desconectada en una de dos ramas paralelas ideales.",
+      "intro": "¿Qué puede pasar con la otra lámpara?",
+      "options": [
+        "Se apaga porque ambas ramas quedaron abiertas",
+        "Se apaga porque todo el voltaje se concentra en la rama abierta",
+        "Puede seguir encendida si su recorrido permanece cerrado"
+      ],
+      "answer": "Puede seguir encendida si su recorrido permanece cerrado",
+      "explanation": "La otra lámpara conserva una trayectoria propia a través de la fuente virtual."
+    }
+  ]
+}

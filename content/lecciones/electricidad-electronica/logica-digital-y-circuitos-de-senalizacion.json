@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Entradas y salidas lógicas",
+      "intro": "En un indicador virtual, 0 y 1 representan estados. La puerta lógica define qué salida produce cada combinación.",
+      "concepts": [
+        {
+          "label": "Y",
+          "text": "La salida vale 1 solo cuando ambas entradas valen 1."
+        },
+        {
+          "label": "O inclusivo",
+          "text": "La salida vale 1 cuando al menos una entrada vale 1, incluso si las dos están activas."
+        },
+        {
+          "label": "NO",
+          "text": "Invierte su única entrada. Convierte 0 en 1 y 1 en 0."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Asocia la regla con la puerta lógica",
+      "options": [
+        "O",
+        "NO",
+        "Y"
+      ],
+      "matches": [
+        {
+          "prompt": "Se cumplen los dos requisitos.",
+          "answer": "Y"
+        },
+        {
+          "prompt": "Se cumple al menos un requisito.",
+          "answer": "O"
+        },
+        {
+          "prompt": "Se invierte un único estado.",
+          "answer": "NO"
+        }
+      ],
+      "explanation": "Y requiere ambas condiciones, O admite una o más y NO invierte la señal."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Probar una señal digital",
+      "title": "Comprueba cada combinación de entradas",
+      "intro": "Un indicador virtual de «Listo» exige equipo activo y revisión aprobada. La regla corresponde a Y.",
+      "concepts": [
+        {
+          "label": "0 y 0",
+          "text": "Ninguna condición está activa. Resultado: 0."
+        },
+        {
+          "label": "1 y 0, o 0 y 1",
+          "text": "Solo se cumple una condición. Resultado: 0 en ambos casos."
+        },
+        {
+          "label": "1 y 1",
+          "text": "Las dos condiciones están activas. Resultado: 1."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Con las dos entradas en 1, la puerta O inclusiva devuelve 1.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Verdadero",
+      "explanation": "O inclusivo acepta al menos una entrada activa, lo que incluye el caso en que ambas valen 1."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "El equipo está activo, pero la revisión todavía no está aprobada.",
+      "intro": "La señal «Listo» usa Y. ¿Qué salida corresponde a la entrada (1, 0)?",
+      "options": [
+        "1",
+        "0",
+        "2"
+      ],
+      "answer": "0",
+      "explanation": "Y requiere las dos entradas en 1. La revisión aún vale 0, por eso la salida queda apagada."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "«Listo» se enciende con (1, 0) y el diseño exige las dos entradas activas.",
+      "intro": "¿Qué hipótesis conviene comprobar en el esquema?",
+      "options": [
+        "Que el diseño usa O donde la regla requiere Y",
+        "Que Y funciona igual para (1, 0) y (1, 1)",
+        "Que se necesita NO para invertir siempre la salida"
+      ],
+      "answer": "Que el diseño usa O donde la regla requiere Y",
+      "explanation": "El caso mixto es verdadero con O y falso con Y. Probar todas las combinaciones permite verificar qué puerta sigue el diseño."
+    }
+  ]
+}

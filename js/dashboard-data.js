@@ -78,16 +78,16 @@ window.VUFOX_MODULES = [
     icon: 'spark',
     description: 'Magnitudes eléctricas, componentes y principios de los circuitos.',
     lessons: [
-      { title: "Reconocer riesgos eléctricos" },
-      { title: "Voltaje, corriente y resistencia" },
-      { title: "Circuitos, esquemas y tipos de corriente" },
-      { title: "Serie y paralelo" },
-      { title: "Resistores, diodos, capacitores y transistores" },
-      { title: "Interpretar voltaje y continuidad" },
-      { title: "Potencia, energía y carga de un UPS" },
-      { title: "Protecciones, puesta a tierra e inspección" },
-      { title: "Lógica digital y circuitos de señalización" },
-      { title: "Caso integrador de revisión del laboratorio" }
+      { id: 'reconocer-riesgos-electricos', title: "Reconocer riesgos eléctricos" },
+      { id: 'voltaje-corriente-y-resistencia', title: "Voltaje, corriente y resistencia" },
+      { id: 'circuitos-esquemas-y-tipos-de-corriente', title: "Circuitos, esquemas y tipos de corriente" },
+      { id: 'serie-y-paralelo', title: "Serie y paralelo" },
+      { id: 'resistores-diodos-capacitores-y-transistores', title: "Resistores, diodos, capacitores y transistores" },
+      { id: 'interpretar-voltaje-y-continuidad', title: "Interpretar voltaje y continuidad" },
+      { id: 'potencia-energia-y-carga-de-un-ups', title: "Potencia, energía y carga de un UPS" },
+      { id: 'protecciones-puesta-a-tierra-e-inspeccion', title: "Protecciones, puesta a tierra e inspección" },
+      { id: 'logica-digital-y-circuitos-de-senalizacion', title: "Lógica digital y circuitos de señalización" },
+      { id: 'caso-integrador-de-revision-del-laboratorio', title: "Caso integrador de revisión del laboratorio" }
     ]
   },
   {

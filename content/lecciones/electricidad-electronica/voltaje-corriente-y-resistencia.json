@@ -1,0 +1,107 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Magnitudes y unidades",
+      "intro": "Una lectura eléctrica tiene un valor y una unidad. Identificar la magnitud es el primer paso para interpretar el circuito.",
+      "concepts": [
+        {
+          "label": "Voltaje (V)",
+          "text": "Es la diferencia de potencial entre dos puntos. Se expresa en voltios."
+        },
+        {
+          "label": "Corriente (A)",
+          "text": "Describe el flujo de carga. Se mide en amperios, también expresados en miliamperios cuando el valor es pequeño."
+        },
+        {
+          "label": "Resistencia (Ω)",
+          "text": "Se opone a la corriente. Se expresa en ohmios. Para un resistor ideal, V = I × R."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Relaciona cada magnitud con su unidad",
+      "options": [
+        "Ohmio (Ω)",
+        "Voltio (V)",
+        "Amperio (A)"
+      ],
+      "matches": [
+        {
+          "prompt": "Voltaje.",
+          "answer": "Voltio (V)"
+        },
+        {
+          "prompt": "Corriente.",
+          "answer": "Amperio (A)"
+        },
+        {
+          "prompt": "Resistencia.",
+          "answer": "Ohmio (Ω)"
+        }
+      ],
+      "explanation": "La unidad permite distinguir la diferencia de potencial, el flujo de carga y la oposición a la corriente."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Ley de Ohm",
+      "title": "Predice el cambio antes de simular",
+      "intro": "Para obtener corriente en amperios, divide el voltaje entre la resistencia. Después convierte a miliamperios si hace falta.",
+      "concepts": [
+        {
+          "label": "Cálculo",
+          "text": "Con 6 V y 300 Ω, I = 6 ÷ 300 = 0,02 A."
+        },
+        {
+          "label": "Conversión",
+          "text": "Como 1 A equivale a 1000 mA, 0,02 A equivale a 20 mA."
+        },
+        {
+          "label": "Predicción",
+          "text": "Si se duplica la resistencia y el voltaje se mantiene, la corriente se reduce a la mitad."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Convertir una lectura",
+      "title": "El simulador muestra 0,03 A.",
+      "intro": "¿Qué valor debes anotar si el registro usa miliamperios?",
+      "options": [
+        "3 mA",
+        "300 mA",
+        "30 mA"
+      ],
+      "answer": "30 mA",
+      "explanation": "Para pasar de amperios a miliamperios se multiplica por 1000. Así, 0,03 × 1000 = 30."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "La fuente virtual aplica 9 V a un resistor de 450 Ω.",
+      "intro": "¿Cuál es la corriente esperada?",
+      "options": [
+        "20 mA",
+        "2 mA",
+        "50 mA"
+      ],
+      "answer": "20 mA",
+      "explanation": "I = 9 ÷ 450 = 0,02 A. Al multiplicar por 1000 se obtienen 20 mA."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Mantienes 9 V y cambias el resistor ideal de 450 Ω a 900 Ω.",
+      "intro": "¿Cómo cambia la corriente que antes era 20 mA?",
+      "options": [
+        "Sube a 40 mA",
+        "Baja a 10 mA",
+        "Se mantiene en 20 mA"
+      ],
+      "answer": "Baja a 10 mA",
+      "explanation": "A voltaje fijo, duplicar la resistencia reduce la corriente a la mitad. 9 ÷ 900 = 0,01 A, que equivale a 10 mA."
+    }
+  ]
+}

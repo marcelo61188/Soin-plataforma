@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Reconocer señales sin tocar",
+      "intro": "Antes de usar un puesto, observa desde una posición segura. Un equipo puede seguir funcionando aunque un cable, un conector o el entorno no estén en condiciones seguras.",
+      "concepts": [
+        {
+          "label": "Daño visible",
+          "text": "Un cable con aislamiento roto o un conector deteriorado requiere dejar el puesto fuera de uso y avisar al responsable."
+        },
+        {
+          "label": "Humedad",
+          "text": "Si hay líquido cerca de una toma o conexión eléctrica, aléjate y alerta al responsable sin tocar la toma ni el equipo."
+        },
+        {
+          "label": "Alerta",
+          "text": "Si ves chispas o detectas olor a quemado, interrumpe la actividad, mantén distancia y avisa a quienes estén cerca."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Elige una respuesta para cada observación",
+      "options": [
+        "Avisar desde lejos",
+        "Analizar en simulador",
+        "Reportar y dejar sin uso"
+      ],
+      "matches": [
+        {
+          "prompt": "Cable del equipo con la cubierta dañada.",
+          "answer": "Reportar y dejar sin uso"
+        },
+        {
+          "prompt": "Líquido cerca de una toma de corriente.",
+          "answer": "Avisar desde lejos"
+        },
+        {
+          "prompt": "Esquema didáctico de una lámpara y un interruptor.",
+          "answer": "Analizar en simulador"
+        }
+      ],
+      "explanation": "Una señal física de peligro se reporta sin manipularla. El esquema didáctico permite razonar sobre el circuito en el simulador."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Alcance de la práctica",
+      "title": "Distingue observación, simulación e intervención",
+      "intro": "En este módulo se interpretan esquemas y registros simulados. Las tomas, tableros, fuentes de alimentación y UPS se estudian mediante imágenes o fichas.",
+      "concepts": [
+        {
+          "label": "Estudiante",
+          "text": "Describe el hallazgo y dónde está. Avisa al responsable desde una posición segura."
+        },
+        {
+          "label": "Personal calificado",
+          "text": "Verifica el estado de la instalación y decide cuándo puede volver a utilizarse."
+        },
+        {
+          "label": "Simulación",
+          "text": "Reproduce las condiciones del ejercicio en una pantalla, con componentes virtuales."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Un equipo que enciende puede presentar un peligro si tiene un cable dañado.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Verdadero",
+      "explanation": "El encendido muestra que el equipo recibe energía, pero no comprueba que el cable o su aislamiento estén en buen estado."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "Se observan chispas cerca de una extensión del aula.",
+      "intro": "¿Qué conducta corresponde al estudiante?",
+      "options": [
+        "Esperar junto a la extensión para ver si el fallo se repite",
+        "Alejarse, advertir a los demás y avisar a la persona responsable",
+        "Pedir a otro estudiante que pruebe un equipo distinto allí"
+      ],
+      "answer": "Alejarse, advertir a los demás y avisar a la persona responsable",
+      "explanation": "Mantener distancia y avisar permite activar el protocolo sin exponer a otras personas al riesgo."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "El curso debe interpretar lecturas de voltaje.",
+      "intro": "¿Qué entorno corresponde a esta práctica digital?",
+      "options": [
+        "Una toma energizada del laboratorio",
+        "El interior de una fuente de alimentación del aula",
+        "Un circuito de baja tensión en el simulador"
+      ],
+      "answer": "Un circuito de baja tensión en el simulador",
+      "explanation": "El circuito virtual permite comparar lecturas y razonar sobre el esquema sin manipular una instalación."
+    }
+  ]
+}

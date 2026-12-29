@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "type": "reading",
+      "label": "Lectura · Leer el trayecto",
+      "intro": "En un esquema didáctico, sigue la conexión entre los dos terminales de la fuente y localiza la carga y el interruptor.",
+      "concepts": [
+        {
+          "label": "Fuente",
+          "text": "Entrega energía al circuito. Una pila virtual es un ejemplo de fuente de corriente continua."
+        },
+        {
+          "label": "Carga",
+          "text": "Transforma la energía eléctrica. Una lámpara puede producir luz y calor."
+        },
+        {
+          "label": "Interruptor",
+          "text": "Abre o cierra un tramo. Si se abre el único camino, la corriente de ese camino se interrumpe."
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "label": "Práctica · Asociación",
+      "title": "Relaciona cada elemento con su función",
+      "options": [
+        "Abrir o cerrar el trayecto",
+        "Entregar energía",
+        "Transformar energía"
+      ],
+      "matches": [
+        {
+          "prompt": "Fuente.",
+          "answer": "Entregar energía"
+        },
+        {
+          "prompt": "Carga.",
+          "answer": "Transformar energía"
+        },
+        {
+          "prompt": "Interruptor.",
+          "answer": "Abrir o cerrar el trayecto"
+        }
+      ],
+      "explanation": "La fuente aporta energía, la carga la transforma y el interruptor controla si el recorrido está completo."
+    },
+    {
+      "type": "reading",
+      "label": "Lectura · Continua y alterna",
+      "title": "Distingue el sentido de la corriente",
+      "intro": "El tipo de fuente y la forma del trayecto son características distintas. En los modelos del curso, un cambio en el interruptor no cambia el tipo de fuente.",
+      "concepts": [
+        {
+          "label": "Continua",
+          "text": "La corriente mantiene su sentido en el modelo."
+        },
+        {
+          "label": "Alterna",
+          "text": "La corriente cambia de sentido periódicamente."
+        },
+        {
+          "label": "Cortocircuito",
+          "text": "Un camino de resistencia muy baja puede desviar corriente y elevarla. Este caso se analiza solo como esquema."
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "label": "Práctica · Verdadero o falso",
+      "title": "Un cortocircuito que evita la carga es una forma segura de encenderla.",
+      "options": [
+        "Verdadero",
+        "Falso"
+      ],
+      "answer": "Falso",
+      "explanation": "El camino de baja resistencia puede desviar la corriente de la carga y hacer que la corriente aumente demasiado."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 1 de 2",
+      "title": "El esquema muestra una pila, una lámpara y un interruptor abierto en el único camino.",
+      "intro": "¿Qué indica el modelo?",
+      "options": [
+        "La lámpara recibe más corriente que con el interruptor cerrado",
+        "La lámpara permanece apagada porque el trayecto está abierto",
+        "La apertura convierte la corriente en alterna"
+      ],
+      "answer": "La lámpara permanece apagada porque el trayecto está abierto",
+      "explanation": "El circuito abierto no ofrece un recorrido completo para la corriente de la lámpara."
+    },
+    {
+      "type": "choice",
+      "label": "Evaluación · Pregunta 2 de 2",
+      "title": "Dos esquemas usan la misma lámpara virtual.",
+      "intro": "En uno, la corriente cambia de sentido de forma periódica. ¿Cómo se clasifica ese caso?",
+      "options": [
+        "Corriente alterna",
+        "Corriente continua estable",
+        "Circuito abierto por definición"
+      ],
+      "answer": "Corriente alterna",
+      "explanation": "La clasificación se basa en el cambio periódico de sentido, no en el tipo de carga que aparece en el esquema."
+    }
+  ]
+}
