@@ -6,13 +6,13 @@
   <meta name="theme-color" content="#261820">
   <title>Lección | Soin</title>
   <link rel="icon" href="../../assets/icons/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="../../css/lesson-flow.css?v=8">
+  <link rel="stylesheet" href="../../css/lesson-flow.css?v=9">
   <script src="../../js/dashboard-data.js?v=ad0e913d7a1c" defer></script>
-  <script src="../../js/lesson-storage.js?v=1" defer></script>
-  <script src="../../js/progress-data.js?v=4" defer></script>
+  <script src="../../js/lesson-storage.js?v=2" defer></script>
+  <script src="../../js/progress-data.js?v=6" defer></script>
   <script src="../../js/lesson-visuals.js?v=1" defer></script>
   <script src="../../js/lesson-activities.js?v=3" defer></script>
-  <script src="../../js/lesson-player.js?v=5" defer></script>
+  <script src="../../js/lesson-player.js?v=6" defer></script>
 </head>
 <body class="lesson-player">
   <header class="flow-header">
@@ -43,18 +43,21 @@
           <p class="flow-kind" id="step-kind"></p>
           <h1 id="step-title" tabindex="-1"></h1>
           <p class="flow-prompt" id="step-intro"></p>
-          <p class="flow-attempt-note" id="attempt-note" hidden>Tienes un intento. Revisa tu respuesta antes de enviarla.</p>
+          <p class="flow-attempt-note" id="approval-note" hidden></p>
+          <p class="flow-attempt-note" id="attempt-note" hidden>Revisa tu respuesta antes de enviarla. Solo se puede enviar una vez por intento.</p>
         </header>
         <div id="step-body"></div>
         <div class="flow-answer-feedback" id="step-feedback" role="status" aria-atomic="true"></div>
       </section>
     </form>
     <section class="flow-result" id="lesson-result" aria-labelledby="result-title" hidden>
-      <span class="flow-result-mark" aria-hidden="true">✓</span>
-      <h1 id="result-title" tabindex="-1">¡Lección completada!</h1>
-      <p id="result-score" hidden></p>
-      <p class="flow-result-points" id="result-points"></p>
-      <section class="flow-review" id="lesson-review" aria-labelledby="review-title" hidden>
+      <span class="flow-result-mark" id="result-mark" aria-hidden="true"></span>
+      <h1 id="result-title" tabindex="-1"></h1>
+      <p id="result-score"></p>
+      <p id="result-instruction" hidden></p>
+      <button class="flow-action" id="repeat-lesson" type="button" hidden>Repetir lección</button>
+      <p class="flow-retry-status" id="retry-status" role="status"></p>
+      <section class="flow-review" id="lesson-review" aria-labelledby="review-title">
         <h2 id="review-title">Revisión de respuestas</h2>
         <ul id="review-list"></ul>
       </section>

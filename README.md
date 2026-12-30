@@ -16,9 +16,9 @@ Para probar el guardado de Mi perfil y verlo reflejado en el panel, abre ambas p
 
 ### Probar y añadir lecciones
 
-Sirve la carpeta del proyecto por HTTP, por ejemplo con Live Server o con `python -m http.server 4174 --bind 127.0.0.1`. Abre `/dashboard.html` y elige uno de los ocho módulos. Cada ruta tiene diez lecciones. Al completar una por primera vez, ganas 10 puntos y se habilita la siguiente lección del módulo.
+Sirve la carpeta del proyecto por HTTP, por ejemplo con Live Server o con `python -m http.server 4174 --bind 127.0.0.1`. Abre `/dashboard.html` y elige uno de los ocho módulos. Cada ruta tiene diez lecciones. Al aprobar una, se habilita la siguiente lección del módulo.
 
-Cada pregunta admite un envío y el navegador conserva la respuesta al volver a abrir la lección. Las prácticas muestran la explicación al responder. Las evaluaciones la muestran en la revisión final, junto a la respuesta enviada y la correcta. El botón **Sonido** permite silenciar los efectos de acierto y error. El avance se concede al completar la lección.
+Cada pregunta admite un envío por intento. Para aprobar hay que responder todas las actividades y acertar al menos el 75 %, redondeado hacia arriba. Las lecciones actuales requieren tres aciertos de cuatro entre prácticas y evaluaciones. Si el alumno obtiene menos aciertos, puede revisar sus respuestas y usar **Repetir lección** para volver al primer paso con respuestas nuevas. Las prácticas muestran la explicación al responder y las evaluaciones la muestran en la revisión final. El botón **Sonido** permite silenciar los efectos de acierto y error.
 
 Los ocho módulos usan `pages/lecciones/leccion.html?id=…`. El catálogo define el título y el orden de cada lección. El reproductor descarga el JSON de la lección elegida al abrirla.
 
@@ -116,13 +116,14 @@ Cuando estén disponibles las rachas, pasa `streakDays` y `bestStreakDays` como 
 | Método del adaptador | Resultado |
 | --- | --- |
 | `listCompletions()` | Lista de objetos `{ lessonId, completedAt }` del estudiante. |
-| `complete({ moduleId, lessonId })` | `{ completedAt, created }`. El servidor devuelve la fecha original si la lección ya estaba completada. `created` vale `true` solo al crear el registro. |
-| `listAttempts({ moduleId, lessonId })` | Objeto con los intentos de la lección, indexados por paso desde 0. Devuelve `{}` cuando todavía no hay intentos. |
-| `recordAttempt({ moduleId, lessonId }, stepIndex, { title, values })` | Devuelve el primer intento persistido, `{ title, values }`, incluso cuando llegan dos solicitudes o se reenvía tras un error. `values` es la lista de opciones elegidas en orden. |
+| `complete({ moduleId, lessonId }, round)` | Tras validar que el intento vigente aprobó, devuelve `{ completedAt, created }`. Si la lección ya estaba aprobada, devuelve la fecha original con `created: false`. |
+| `listAttempts({ moduleId, lessonId })` | Devuelve `{ round, answers }`. `round` es el número del intento vigente, empezando en `0`. `answers` es un objeto indexado por paso desde `0`, inicialmente vacío. |
+| `recordAttempt({ moduleId, lessonId }, round, stepIndex, { title, values })` | Devuelve la primera respuesta persistida para ese paso y ese intento, como `{ title, values }`. `values` contiene las opciones elegidas en orden. |
+| `restartAttempt({ moduleId, lessonId }, round)` | Si el intento vigente está completo y quedó bajo el mínimo, abre el siguiente intento y devuelve `{ round, answers: {} }` con el nuevo número. Si la solicitud ya se aplicó, devuelve el intento vigente y sus respuestas. |
 
-Usa milisegundos Unix para `completedAt`. Deriva el estudiante de la sesión en el servidor y verifica que la lección y el paso existan en el catálogo publicado. El servidor debe aplicar el desbloqueo en orden y validar que se registraron las actividades obligatorias antes de marcar una lección como completada. Mantén estables los identificadores y el orden de los pasos publicados. Si cambia el significado de una actividad, usa una versión de contenido y actualiza el contrato de intentos antes de publicar.
+Usa milisegundos Unix para `completedAt`. Deriva el estudiante de la sesión y valida en el servidor que la lección esté disponible, que cada actividad tenga una respuesta válida y que el intento indicado siga vigente. En `complete` y `restartAttempt`, califica las respuestas guardadas contra el catálogo publicado dentro de la misma transacción. Cada actividad solo cuenta como acierto si su respuesta completa coincide con la solución. El mínimo es `Math.ceil(total * 0.75)`, donde `total` abarca todas las actividades de práctica y evaluación. El servidor debe calcularlo a partir del contenido y devolver un error con `code: 'STALE_LESSON_ROUND'` si un envío o una finalización pertenece a un intento anterior. Mantén estables los identificadores y el orden de los pasos publicados. Si cambia el significado de una actividad, versiona su contenido antes de publicarlo.
 
-El esquema mínimo tiene dos tablas. `lesson_completions` usa la clave única `(student_id, lesson_id)` y guarda `completed_at`. `lesson_attempts` usa `(student_id, lesson_id, step_index)` y guarda el título y las opciones elegidas. Aplica la unicidad y la validación en el servidor para que los reenvíos no sumen puntos ni reemplacen el primer intento. Los puntos y las insignias se calculan con las finalizaciones. Los contenidos siguen en los JSON del sitio.
+El esquema puede usar `lesson_runs` para guardar el intento vigente por `(student_id, lesson_id)`, `lesson_attempts` para las respuestas con clave única `(student_id, lesson_id, round, step_index)` y `lesson_completions` para las aprobaciones con clave única `(student_id, lesson_id)`. Serializa las escrituras de una lección por estudiante y aplica esas claves para admitir reenvíos sin duplicar aprobaciones ni reemplazar respuestas. El navegador conserva las lecciones ya completadas en versiones anteriores y lee sus respuestas como el intento `0`.
 
 Una vez configurado el adaptador, un error remoto deja el avance pendiente y permite volver a intentar. El reproductor retoma el avance remoto a partir del último intento guardado. El progreso antiguo del navegador sigue disponible en modo local. Si se quiere llevar ese progreso a una cuenta, la importación será un paso explícito de la integración.
 

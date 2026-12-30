@@ -9,7 +9,6 @@
     { target: 80, name: 'Ruta completa', icon: 'trophy' }
   ];
 
-  const pointsPerLesson = 10;
   const { adapter, isLocal } = window.SoinLessonStorage;
   let completions;
   let loading;
@@ -30,8 +29,8 @@
     return completions?.get(lesson.id) ?? null;
   }
 
-  async function complete(module, lesson) {
-    const result = await adapter.complete({ moduleId: module.id, lessonId: lesson.id });
+  async function complete(module, lesson, round) {
+    const result = await adapter.complete({ moduleId: module.id, lessonId: lesson.id }, round);
     completions.set(lesson.id, result.completedAt);
     return result;
   }
@@ -113,5 +112,5 @@
     return value === 1 ? '1 lección' : value + ' lecciones';
   }
 
-  window.SoinProgress = { count, summarize, describeModule, formatLessons, pointsPerLesson, completedAt, complete, nextLesson, playerPath, refresh, observe };
+  window.SoinProgress = { count, summarize, describeModule, formatLessons, completedAt, complete, nextLesson, playerPath, refresh, observe };
 })();

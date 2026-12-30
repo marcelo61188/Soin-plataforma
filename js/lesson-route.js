@@ -1,7 +1,7 @@
 (() => {
   const route = document.querySelector('[data-module]');
   const module = window.VUFOX_MODULES.find(({ id }) => id === route.dataset.module);
-  const { completedAt, nextLesson, playerPath, pointsPerLesson, observe } = window.SoinProgress;
+  const { completedAt, nextLesson, playerPath, observe } = window.SoinProgress;
 
   function render(availableProgress) {
     const next = nextLesson(module);
@@ -22,7 +22,7 @@
       if (lesson.id) {
         const group = document.createElement('div');
         const status = document.createElement('span');
-        if (availableProgress) status.textContent = done ? 'Completada' : available ? 'Disponible' : 'Completa la lección anterior para desbloquearla';
+        if (availableProgress) status.textContent = done ? 'Aprobada' : available ? 'Disponible' : 'Aprueba la lección anterior para desbloquearla';
         group.append(title, status);
         row.append(group);
       } else {
@@ -37,8 +37,6 @@
     route.querySelector('[data-course-count]').textContent = availableProgress
       ? count + ' de ' + module.lessons.length + ' lecciones completadas'
       : 'No se pudo cargar tu avance. Recarga la página para volver a intentarlo.';
-    route.querySelector('[data-lesson-points]').textContent = !availableProgress ? '' : module.lessons.some((lesson) => lesson.id)
-      ? count * pointsPerLesson + ' puntos' : 'Lecciones en preparación';
     const start = route.querySelector('[data-lesson-start]');
     const target = next || lastCompleted;
     start.href = target ? '../' + playerPath(target) : '#ruta';

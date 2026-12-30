@@ -1,6 +1,6 @@
 (() => {
   const byId = (id) => document.getElementById(id);
-  const { completedAt, complete, nextLesson, playerPath, pointsPerLesson, refresh } = window.SoinProgress;
+  const { completedAt, complete, nextLesson, playerPath, refresh } = window.SoinProgress;
   const { adapter, isLocal } = window.SoinLessonStorage;
   const id = new URLSearchParams(location.search).get('id');
   const module = window.VUFOX_MODULES.find((item) => item.lessons.some((lesson) => lesson.id === id));
@@ -12,6 +12,8 @@
   const feedback = byId('step-feedback');
   const statusFeedback = byId('lesson-feedback');
   const progress = byId('lesson-progress');
+  const resultScreen = byId('lesson-result');
+  const retry = byId('repeat-lesson');
   const soundButton = byId('lesson-sound');
   const soundKey = 'vufox.lesson-sounds.v1';
   const soundBuffers = new Map();
@@ -19,7 +21,9 @@
   let audioContext;
   let steps;
   let index = 0;
-  let attempts = {};
+  let run;
+  let questions;
+  let required;
   let submitted = false;
   let saving = false;
   let activity;
@@ -77,14 +81,15 @@
   }
 
   function resume() {
+    const limit = firstUnanswered();
     if (!isLocal) {
       if (completedAt(module, lesson) !== null) return 0;
       const last = steps.findLastIndex((_, stepIndex) => savedAnswer(stepIndex));
-      return Math.min(last + 1, steps.length - 1);
+      return Math.min(last + 1, steps.length - 1, limit);
     }
     try {
       let saved = sessionStorage.getItem(checkpointKey());
-      if (saved === null && id === 'de-las-primeras-computadoras-a-la-nube') {
+      if (saved === null && run.round === 0 && id === 'de-las-primeras-computadoras-a-la-nube') {
         const legacy = 'vufox.lesson-flow.fundamentos-tic.v1';
         saved = sessionStorage.getItem(legacy);
         if (saved !== null) {
@@ -92,8 +97,10 @@
           sessionStorage.removeItem(legacy);
         }
       }
-      const step = Number(saved);
-      return Number.isInteger(step) && step >= 0 && step < steps.length ? step : 0;
+      const [storedRound, storedStep] = (saved ?? '').split(':');
+      const roundMatches = storedStep === undefined ? run.round === 0 : Number(storedRound) === run.round;
+      const step = Number(storedStep ?? storedRound);
+      return roundMatches && Number.isInteger(step) && step >= 0 && step < steps.length ? Math.min(step, limit) : 0;
     } catch {
       return 0;
     }
@@ -103,7 +110,7 @@
     if (!isLocal) return;
     try {
       if (finished) sessionStorage.removeItem(checkpointKey());
-      else sessionStorage.setItem(checkpointKey(), String(index));
+      else sessionStorage.setItem(checkpointKey(), run.round + ':' + index);
     } catch {
       // La sesión en curso también conserva el paso en memoria.
     }
@@ -111,11 +118,17 @@
 
   function savedAnswer(stepIndex) {
     const step = steps[stepIndex];
-    const attempt = attempts[stepIndex];
+    const attempt = run.answers[stepIndex];
     const values = attempt?.values;
     return step.type !== 'reading' && attempt?.title === step.title &&
-      Array.isArray(values) && values.length && values.every((value) => step.options.includes(value))
+      Array.isArray(values) && values.length === expectedAnswers(step).length && values.every((value) => step.options.includes(value)) &&
+      (step.type !== 'order' || new Set(values).size === values.length)
       ? values : undefined;
+  }
+
+  function firstUnanswered() {
+    const pending = steps.findIndex((step, stepIndex) => step.type !== 'reading' && !savedAnswer(stepIndex));
+    return pending === -1 ? steps.length : pending;
   }
 
   function focusHeading(node) {
@@ -126,7 +139,8 @@
   function updateAction() {
     const answering = Boolean(activity && !submitted);
     action.disabled = saving || (answering && !activity.ready());
-    action.textContent = answering ? 'Enviar respuesta' : 'Continuar';
+    const nextLabel = index + 1 === steps.length ? 'Ver resultado' : 'Continuar';
+    action.textContent = answering ? 'Enviar respuesta' : nextLabel;
     byId('attempt-note').hidden = !answering;
   }
 
@@ -158,6 +172,7 @@
     byId('step-kind').textContent = step.label;
     byId('step-kind').dataset.phase = phase;
     byId('step-title').textContent = step.title || lesson.title;
+    byId('approval-note').hidden = index !== 0;
     const intro = byId('step-intro');
     intro.textContent = step.intro || '';
     intro.hidden = !step.intro;
@@ -219,7 +234,7 @@
     return row;
   }
 
-  function showReview() {
+  function reviewAttempt() {
     const rows = [];
     let correct = 0;
     steps.forEach((step, stepIndex) => {
@@ -229,36 +244,69 @@
       if (answeredCorrectly) correct++;
       rows.push(reviewAnswer(step, values, answeredCorrectly));
     });
-    const answered = rows.length;
-    byId('result-score').hidden = !answered;
-    byId('result-score').textContent = correct + ' de ' + answered + ' respuestas registradas fueron correctas.';
-    byId('lesson-review').hidden = !rows.length;
-    byId('review-list').replaceChildren(...rows);
+    return { correct, rows };
   }
 
   async function finish() {
-    let result;
-    try {
-      result = await complete(module, lesson);
-    } catch (error) {
-      if (!isLocal) throw error;
+    const pending = firstUnanswered();
+    if (pending < steps.length) {
+      index = pending;
+      savePosition(false);
+      showStep();
+      return;
     }
-    savePosition(Boolean(result));
+    const { correct, rows } = reviewAttempt();
+    const passed = correct >= required;
+    if (passed) await complete(module, lesson, run.round);
+    savePosition(passed);
     form.hidden = true;
     byId('lesson-controls').hidden = true;
-    byId('lesson-result').hidden = false;
+    resultScreen.hidden = false;
+    resultScreen.dataset.outcome = passed ? 'passed' : 'retry';
+    byId('result-mark').textContent = passed ? '✓' : '↻';
+    byId('result-title').textContent = passed ? '¡Lección aprobada!' : 'Necesitas repetir la lección';
     progress.value = steps.length;
-    byId('lesson-step').textContent = 'Lección completada';
-    showReview();
-    byId('result-points').textContent = !result ? 'El navegador no pudo guardar tu avance.'
-      : result.created ? 'Ganaste ' + pointsPerLesson + ' puntos.' : 'Tus ' + pointsPerLesson + ' puntos ya están registrados.';
+    byId('lesson-step').textContent = passed ? 'Lección aprobada' : 'Por repetir';
+    byId('result-score').textContent = 'Acertaste ' + correct + ' de ' + questions + ' respuestas.';
+    byId('result-instruction').hidden = passed;
+    byId('result-instruction').textContent = 'Necesitas al menos ' + required + ' aciertos. Revisa tus respuestas y vuelve a empezar.';
+    byId('review-list').replaceChildren(...rows);
+    retry.hidden = passed;
+    byId('result-link').className = passed ? 'flow-action' : 'flow-exit';
     const following = module.lessons[module.lessons.indexOf(lesson) + 1];
-    if (result && following?.id) {
-      byId('next-link').href = '../' + playerPath(following);
-      byId('next-link').hidden = false;
-    }
+    const next = byId('next-link');
+    next.hidden = !passed || !following?.id;
+    if (!next.hidden) next.href = '../' + playerPath(following);
     focusHeading(byId('result-title'));
   }
+
+  function saveError(error) {
+    return error?.code === 'STALE_LESSON_ROUND'
+      ? 'Hay un intento más reciente. Recarga la lección para retomarlo.'
+      : 'No se pudo guardar. Comprueba la conexión y vuelve a intentarlo.';
+  }
+
+  retry.addEventListener('click', async () => {
+    if (saving) return;
+    saving = true;
+    retry.disabled = true;
+    byId('retry-status').textContent = '';
+    try {
+      run = await adapter.restartAttempt(lessonRef, run.round);
+      index = 0;
+      savePosition(false);
+      resultScreen.hidden = true;
+      form.hidden = false;
+      byId('lesson-controls').hidden = false;
+      showStep();
+    } catch (error) {
+      byId('retry-status').textContent = saveError(error);
+    } finally {
+      saving = false;
+      retry.disabled = false;
+      updateAction();
+    }
+  });
 
   form.addEventListener('change', updateAction);
   form.addEventListener('submit', async (event) => {
@@ -271,7 +319,7 @@
         activateAudio();
         saving = true;
         updateAction();
-        attempts[index] = await adapter.recordAttempt(lessonRef, index, attempt);
+        run.answers[index] = await adapter.recordAttempt(lessonRef, run.round, index, attempt);
         if (!savedAnswer(index)) throw Error('Respuesta guardada incompatible');
         showStep(false, true);
         return;
@@ -285,8 +333,8 @@
         savePosition(false);
         showStep();
       }
-    } catch {
-      statusFeedback.textContent = 'No se pudo guardar. Comprueba la conexión y vuelve a intentarlo.';
+    } catch (error) {
+      statusFeedback.textContent = saveError(error);
     } finally {
       if (saving) {
         saving = false;
@@ -313,7 +361,7 @@
     try {
       await refresh();
       if (completedAt(module, lesson) === null && nextLesson(module) !== lesson) {
-        status.textContent = 'Completa la lección anterior en la ruta para desbloquear «' + lesson.title + '».';
+        status.textContent = 'Aprueba la lección anterior en la ruta para desbloquear «' + lesson.title + '».';
         return;
       }
       const [response, savedAttempts] = await Promise.all([
@@ -323,7 +371,10 @@
       if (!response.ok) throw Error('Contenido no disponible');
       steps = (await response.json()).steps;
       if (!Array.isArray(steps) || !steps.length) throw Error('Sin pasos');
-      attempts = savedAttempts;
+      run = savedAttempts;
+      questions = steps.filter((step) => step.type !== 'reading').length;
+      required = Math.ceil(questions * 0.75);
+      byId('approval-note').textContent = 'Para aprobar, necesitas al menos ' + required + ' de ' + questions + ' respuestas correctas.';
       index = resume();
       progress.max = steps.length;
       byId('lesson-number').textContent = 'Lección ' + (module.lessons.indexOf(lesson) + 1) + ' de ' + module.lessons.length;

@@ -432,7 +432,8 @@ a { color: inherit; }
 .flow-action:disabled { border-color: #dce0d8; color: #586055; background: #e8ebe5; cursor: default; }
 .flow-result { max-width: 570px; padding: clamp(20px, 5vw, 38px); border: 1px solid var(--flow-line); border-radius: 17px; background: var(--flow-white); }
 .flow-result-mark { display: grid; width: 57px; height: 57px; margin-bottom: 15px; place-items: center; border-radius: 14px; color: #205c34; background: var(--flow-green); font-size: 1.85rem; font-weight: 800; }
-.flow-result .flow-result-points { color: var(--flow-ink); font-weight: 750; }
+.flow-result[data-outcome="retry"] .flow-result-mark { color: #76323d; background: var(--flow-pink); }
+.flow-result .flow-retry-status:empty { margin: 0; }
 .flow-review { margin-top: 20px; }
 .flow-review h2 { margin: 0; font-size: 1.05rem; }
 .flow-review :is(ul, ol) { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
